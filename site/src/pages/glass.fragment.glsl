@@ -8,6 +8,8 @@ uniform sampler2D clearCity;
 uniform vec2 size;
 uniform vec2 cover;
 uniform float clock;
+uniform float scrollTop;
+uniform float imagePosition;
 varying vec2 viewUV;
 
 float random(vec2 cell) {
@@ -92,8 +94,9 @@ Drop runningWater(vec2 pixel) {
 }
 
 void main() {
-    vec2 pixel = viewUV * size;
+    vec2 pixel = viewUV * size + vec2(0.0, scrollTop);
     vec2 cityUV = (viewUV - 0.5) * cover + 0.5;
+    cityUV.y += (imagePosition - 0.5) * (1.0 - cover.y);
     float wet = wetness(pixel);
     Drop water = strongest(condensation(pixel, wet), beads(pixel + vec2(11.0, 17.0)));
     water = strongest(water, runningWater(pixel + vec2(37.0, 61.0)));

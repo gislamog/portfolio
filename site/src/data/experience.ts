@@ -2,6 +2,7 @@ export const experience = [
   {
     title: 'Software Engineer',
     company: 'EdTech',
+    image: 'rocket-learning-growth-orbit.png',
     period: '2025 to Present',
     // Actual start, kept separately from the year-only `period` shown on the
     // page so the duration below can round up from real elapsed time
@@ -21,6 +22,7 @@ export const experience = [
   {
     title: 'Software Development Intern',
     company: 'Simon Care Management, Corp.',
+    image: 'simon-health.png',
     period: '2024',
     started: '2024-09',
     ended: '2024-12',
@@ -37,6 +39,7 @@ export const experience = [
   {
     title: 'Teaching Assistant',
     company: 'Arizona State University',
+    image: 'asu.png',
     period: '2022',
     started: '2022-10',
     ended: '2022-12',
@@ -50,6 +53,7 @@ export const experience = [
   {
     title: 'Independent Business Owner',
     company: 'Retail & E-Commerce',
+    image: 'game.png',
     period: '2018 to 2021',
     location: 'Torrance, CA',
     highlights: [

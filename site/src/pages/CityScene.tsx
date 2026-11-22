@@ -1,26 +1,79 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { rainDefaults } from './rainSettings';
-import { startGlass } from './renderGlass';
+import { startGlass, type CityBackground, type GlassScroll } from './renderGlass';
 import { startRain } from './renderRain';
 
 const city = `${import.meta.env.BASE_URL}images/city/city-front-on`;
+
+const workBackground = `${import.meta.env.BASE_URL}images/city/work-background.webp`;
+const educationBackground = `${import.meta.env.BASE_URL}images/city/education-background.webp`;
+const workImageZoom = 1.12;
 
 function shouldLimitWeather() {
   return window.matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4;
 }
 
-export function CityScene() {
+export function CityScene({ streetRain, background, viewport }: {
+  streetRain: boolean;
+  background: CityBackground;
+  viewport: HTMLDivElement | null;
+}) {
   const wipeId = useId();
   const canvas = useRef<HTMLCanvasElement>(null);
   const glass = useRef<HTMLCanvasElement>(null);
-  const image = useRef<HTMLImageElement>(null);
+  const cityImage = useRef<HTMLImageElement>(null);
+  const workImage = useRef<HTMLImageElement>(null);
+  const educationImage = useRef<HTMLImageElement>(null);
+  const initialBackground = useRef(background);
   const wipe = useRef<SVGMaskElement>(null);
+  const view = useRef<HTMLDivElement>(null);
+  const scroll = useRef<GlassScroll>({ top: 0, imagePosition: 0, zoom: workImageZoom });
+
+  useLayoutEffect(() => {
+    const pane = view.current;
+    if (background !== 'work' || !pane) return;
+
+    function syncScroll() {
+      const top = Math.max(0, viewport?.scrollTop ?? 0);
+      const distance = viewport ? viewport.scrollHeight - viewport.clientHeight : 0;
+      const imagePosition = distance > 0 ? Math.min(1, top / distance) : 0;
+      scroll.current.top = top;
+      scroll.current.imagePosition = imagePosition;
+      pane!.style.setProperty('--city-image-position', `${imagePosition * 100}%`);
+    }
+
+    pane.style.setProperty('--city-image-zoom', String(workImageZoom));
+    syncScroll();
+    if (!viewport) return;
+    viewport.addEventListener('scroll', syncScroll, { passive: true });
+    const resize = new ResizeObserver(syncScroll);
+    resize.observe(viewport);
+    for (const child of viewport.children) resize.observe(child);
+    return () => {
+      viewport.removeEventListener('scroll', syncScroll);
+      resize.disconnect();
+    };
+  }, [viewport, background]);
+
+  // The DOM background also follows the route when WebGL is unavailable or disabled.
+  function syncStaticBackground() {
+    const pane = view.current;
+    const image = { city: cityImage.current, work: workImage.current, education: educationImage.current }[background];
+    if (!pane || glass.current?.hasAttribute('data-ready') || !image?.complete || !image.naturalWidth) return;
+    pane.dataset.background = background;
+  }
+
+  useLayoutEffect(() => {
+    syncStaticBackground();
+  }, [background]);
 
   useEffect(() => {
     const surface = glass.current;
-    const background = image.current;
+    const city = cityImage.current;
+    const work = workImage.current;
+    const education = educationImage.current;
     const mask = wipe.current;
-    if (!surface || !background || !mask) return;
+    if (!surface || !city || !work || !education || !mask) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let stop: (() => void) | undefined;
 
@@ -29,7 +82,7 @@ export function CityScene() {
       stop = undefined;
       if (motion.matches) return;
       try {
-        stop = startGlass(surface!, background!, mask!, shouldLimitWeather() ? 1 : 1.5);
+        stop = startGlass(surface!, { city: city!, work: work!, education: education! }, mask!, 1, scroll.current);
       } catch (error) {
         console.warn('Rain on glass unavailable', error);
       }
@@ -45,7 +98,7 @@ export function CityScene() {
 
   useEffect(() => {
     const surface = canvas.current;
-    if (!surface) return;
+    if (!streetRain || !surface) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let generation = 0;
     let stop: (() => void) | undefined;
@@ -72,11 +125,11 @@ export function CityScene() {
       stop?.();
       motion.removeEventListener('change', update);
     };
-  }, []);
+  }, [streetRain]);
 
   return (
-    <div className="city-scene">
-      <div className="city-view">
+    <div className="city-scene" aria-hidden="true">
+      <div className="city-view" ref={view} data-background={initialBackground.current}>
         <svg className="city-wipe-definitions" width="0" height="0" aria-hidden="true">
           <defs>
             <path id={`${wipeId}-brush`} d="M-51 -3C-56 -21 -39 -29 -32 -40C-22 -56 -8 -46 7 -50
@@ -104,10 +157,14 @@ export function CityScene() {
         <div className="city-street">
           <picture>
             <source media="(max-width: 700px)" srcSet={`${city}-mobile.webp`} />
-            <img ref={image} id="fallback" src={`${city}.webp`} fetchPriority="high"
-              alt="Illuminated ramen shops lining a rain-slicked Japanese street at night" />
+            <img ref={cityImage} data-city-image="city" src={`${city}.webp`}
+              fetchPriority={background === 'city' ? 'high' : 'low'} onLoad={syncStaticBackground} alt="" />
           </picture>
-          <canvas ref={canvas} className="city-rain" aria-hidden="true" />
+          <img ref={workImage} className="city-work-image" data-city-image="work" src={workBackground}
+            fetchPriority={background === 'work' ? 'high' : 'low'} onLoad={syncStaticBackground} alt="" />
+          <img ref={educationImage} data-city-image="education" src={educationBackground}
+            fetchPriority={background === 'education' ? 'high' : 'low'} onLoad={syncStaticBackground} alt="" />
+          {streetRain && <canvas ref={canvas} className="city-rain" aria-hidden="true" />}
         </div>
         <div className="city-fog" aria-hidden="true" />
         <div className="city-hero-fog" aria-hidden="true" />

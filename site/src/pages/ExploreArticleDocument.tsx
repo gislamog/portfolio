@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { LearningMcsPortfolioArticle } from '../components/LearningMcsPortfolioArticle';
 import { LearningBigDataCertArticle } from '../components/LearningBigDataCertArticle';
 import { exploreArticles, type ExploreArticleId } from '../data/explore';
-import { courseHref, demoHref } from '../data/projects';
+import { demoHref } from '../data/projects';
 
 function KMeansArticle() {
   return (
@@ -46,7 +46,7 @@ export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
         <nav aria-label="Related to this article" className="explore-actions">
           <Link className="portfolio-pill explore-primary" to={demoHref(article.demo)}>Try interactive demo</Link>
           <Link to={`/projects/${article.project}`}>Project case study</Link>
-          <Link to={courseHref(article.course)}>Course · {article.course}</Link>
+          <span>Course · {article.course}</span>
         </nav>
       )}
       {id === 'kmeans-initialization' && <KMeansArticle />}

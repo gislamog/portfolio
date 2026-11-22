@@ -14,15 +14,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
   const isHome = route === '/';
   const isWork = route === '/experience';
+  const background = isWork ? 'work' : route === '/education' ? 'education' : 'city';
   const isInterior = route === '/contact' || route === '/education' || route === '/projects' || route.startsWith('/projects/') || route === '/explore' || route.startsWith('/explore/');
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   const rail = railFor(route);
 
   return (
-    <div className={`app-shell portfolio-shell${isHome ? ' portfolio-home' : isWork ? ' portfolio-interior portfolio-work' : isInterior ? ' portfolio-interior' : ''}`}>
+    <div data-city-background={background} className={`app-shell portfolio-shell${isHome ? ' portfolio-home' : isWork ? ' portfolio-interior portfolio-work' : isInterior ? ' portfolio-interior' : ''}`}>
       <ScrollToTop target={viewport} scrollPath={isExploreModal(state) && route.startsWith('/explore/') ? '/explore' : undefined} />
-      {isHome && <CityScene />}
-      <CityNav animatedGlow={isHome} />
+      <CityScene streetRain={isHome} background={background} viewport={isWork ? viewport : null} />
+      <CityNav />
       <div className="app-body">
         {rail && <SideRail {...rail} scrollRoot={viewport} />}
         <div className="app-stage">

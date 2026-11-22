@@ -1,9 +1,5 @@
 const img = (path: string) => `${import.meta.env.BASE_URL}images/${path}`;
 
-export function courseHref(code: string) {
-  return `/education#course-${code.toLowerCase().replace(/\s+/g, '-')}`;
-}
-
 export function projectHref(id: string) {
   return `/projects#${id}`;
 }

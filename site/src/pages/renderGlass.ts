@@ -19,8 +19,16 @@ function releaseMesh(mesh: Mesh) {
   gl.deleteShader(program.fragmentShader);
 }
 
+export type GlassScroll = {
+  top: number;
+  imagePosition: number;
+  zoom: number;
+};
+
+export type CityBackground = 'city' | 'work' | 'education';
+
 export function startGlass(
-  canvas: HTMLCanvasElement, image: HTMLImageElement, mask: SVGMaskElement, maxDpr: number,
+  canvas: HTMLCanvasElement, images: Record<CityBackground, HTMLImageElement>, mask: SVGMaskElement, maxDpr: number, scroll: GlassScroll,
 ) {
   const renderer = new Renderer({
     canvas,
@@ -34,15 +42,18 @@ export function startGlass(
   canvas.style.removeProperty('width');
   canvas.style.removeProperty('height');
 
-  const clearCity = new Texture(gl, { flipY: false, generateMipmaps: false });
+  const createBackground = () => ({ texture: new Texture(gl, { flipY: false, generateMipmaps: false }), src: '', aspect: 0 });
+  const backgrounds = { city: createBackground(), work: createBackground(), education: createBackground() };
   const view = canvas.parentElement;
   const maskBase = mask.querySelector('rect')!;
   const maskMarks = mask.querySelector('g')!;
   const uniforms = {
-    clearCity: { value: clearCity },
+    clearCity: { value: backgrounds.city.texture },
     size: { value: new Vec2() },
     cover: { value: new Vec2() },
     clock: { value: 0 },
+    scrollTop: { value: 0 },
+    imagePosition: { value: 0.5 },
   };
   const program = new Program(gl, {
     vertex: vertexShader,
@@ -57,29 +68,35 @@ export function startGlass(
   let frame = 0;
   let previous = 0;
   let elapsed = 0;
-  let textureAspect = 0;
+  let activeBackground: CityBackground | undefined;
   let visible = true;
   let lost = false;
-  const scene = canvas.closest<HTMLElement>('.portfolio-home');
+  const scene = canvas.closest<HTMLElement>('.portfolio-shell');
+  const requestedBackground = (): CityBackground => {
+    const requested = scene?.dataset.cityBackground;
+    return requested === 'work' || requested === 'education' ? requested : 'city';
+  };
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let width = 0;
   let height = 0;
   const cursor = new Vec2(-1, -1);
   let drag: { pointerId: number; x: number; y: number; started: boolean } | undefined;
   let lastWipeTime = -Infinity;
-  const wipeTrail: { x: number; y: number; time: number; mark: SVGUseElement }[] = [];
+  const wipeTrail: { x: number; y: number; time: number; mark?: SVGUseElement }[] = [];
   const wipeHold = 2000;
   const wipeFade = 1600;
+  const maskInterval = 1000 / 30;
+  let lastMaskUpdate = -Infinity;
   let maskActive = false;
 
-  function addMark() {
+  function createMark() {
     const mark = document.createElementNS('http://www.w3.org/2000/svg', 'use');
     mark.setAttribute('href', `#${mask.id}-brush`);
-    maskMarks.append(mark);
     return mark;
   }
 
-  const tip = addMark();
+  const tip = createMark();
+  maskMarks.append(tip);
 
   function placeMark(mark: SVGUseElement, x: number, y: number, opacity: number) {
     const transform = `translate(${(x * width).toFixed(1)} ${(y * height).toFixed(1)})`;
@@ -105,19 +122,25 @@ export function startGlass(
 
   function drawWipeMask(now: number) {
     while (wipeTrail.length && now - wipeTrail[0].time >= wipeHold + wipeFade) {
-      wipeTrail.shift()!.mark.remove();
+      wipeTrail.shift()!.mark?.remove();
     }
     if (!wipeTrail.length) {
       if (maskActive) view?.style.removeProperty('--city-wipe-mask');
       maskActive = false;
+      lastMaskUpdate = -Infinity;
       return;
     }
     if (!maskActive) {
       view?.style.setProperty('--city-wipe-mask', `url("#${mask.id}")`);
       maskActive = true;
     }
-    for (const { x, y, time, mark } of wipeTrail) {
-      placeMark(mark, x, y, markOpacity(now, time));
+    for (const point of wipeTrail) {
+      const mark = point.mark ?? createMark();
+      placeMark(mark, point.x, point.y, markOpacity(now, point.time));
+      if (!point.mark) {
+        maskMarks.append(mark);
+        point.mark = mark;
+      }
     }
     const last = wipeTrail[wipeTrail.length - 1];
     const tipOpacity = last.x === cursor.x && last.y === cursor.y ? 0 : markOpacity(now, lastWipeTime);
@@ -125,8 +148,10 @@ export function startGlass(
   }
 
   function startDrag(event: PointerEvent) {
-    if (!finePointer.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
-    if (event.target instanceof Element && event.target.closest('a, button, input, textarea, select, [contenteditable]')) return;
+    if (!scene?.classList.contains('portfolio-home') || !finePointer.matches ||
+      event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.target instanceof Element &&
+      event.target.closest('a, button, input, textarea, select, summary, label, [role="button"], [contenteditable]')) return;
     const point = panePoint(event);
     if (point) drag = { ...point, pointerId: event.pointerId, started: false };
   }
@@ -136,7 +161,8 @@ export function startGlass(
   }
 
   function followPointer(event: PointerEvent) {
-    if (!drag || drag.pointerId !== event.pointerId || (event.buttons & 1) === 0) return;
+    if (!drag || !scene?.classList.contains('portfolio-home') ||
+      drag.pointerId !== event.pointerId || (event.buttons & 1) === 0) return;
     const point = panePoint(event);
     const previousPoint = drag.started ? cursor : drag;
     if (!point || (point.x === previousPoint.x && point.y === previousPoint.y)) return;
@@ -151,7 +177,7 @@ export function startGlass(
         const t = i / steps;
         const x = origin.x + (point.x - origin.x) * t;
         const y = origin.y + (point.y - origin.y) * t;
-        wipeTrail.push({ x, y, time: now, mark: addMark() });
+        wipeTrail.push({ x, y, time: now });
       }
     } else {
       last.time = now;
@@ -169,12 +195,36 @@ export function startGlass(
     const step = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
     elapsed += step;
     previous = now;
-    // Match the centered object-fit crop.
-    const ratio = width / height / textureAspect;
-    uniforms.cover.value.set(Math.min(1, ratio), Math.min(1, 1 / ratio));
+    const requested = requestedBackground();
+    if (backgrounds[requested].aspect) activeBackground = requested;
+    if (activeBackground) {
+      const { texture, aspect } = backgrounds[activeBackground];
+      const ratio = width / height / aspect;
+      const work = activeBackground === 'work';
+      const zoom = work ? scroll.zoom : 1;
+      uniforms.clearCity.value = texture;
+      uniforms.cover.value.set(Math.min(1, ratio) / zoom, Math.min(1, 1 / ratio) / zoom);
+      uniforms.scrollTop.value = work ? scroll.top : 0;
+      uniforms.imagePosition.value = work ? scroll.imagePosition : 0.5;
+    }
     uniforms.clock.value = elapsed;
-    drawWipeMask(now);
+    if (drag || maskActive || wipeTrail.length) {
+      if (!scene?.classList.contains('portfolio-home')) {
+        drag = undefined;
+        wipeTrail.length = 0;
+        maskMarks.replaceChildren(tip);
+        drawWipeMask(now);
+      } else if ((maskActive || wipeTrail.length) && now - lastMaskUpdate >= maskInterval) {
+        // Update the SVG filters at a lower cadence than the droplets.
+        lastMaskUpdate = now;
+        drawWipeMask(now);
+      }
+    }
     renderer.render({ scene: glass, frustumCull: false });
+    // Commit the DOM image only after its matching glass frame has rendered.
+    if (view && activeBackground && view.dataset.background !== activeBackground) {
+      view.dataset.background = activeBackground;
+    }
     if (!canvas.hasAttribute('data-ready')) canvas.setAttribute('data-ready', '');
     frame = requestAnimationFrame(render);
   }
@@ -186,7 +236,7 @@ export function startGlass(
     height = canvas.clientHeight;
     maskBase.setAttribute('width', String(width));
     maskBase.setAttribute('height', String(height));
-    if (!textureAspect || !width || !height || !visible || lost || document.hidden) return;
+    if (!(activeBackground || backgrounds[requestedBackground()].aspect) || !width || !height || !visible || lost || document.hidden) return;
     renderer.dpr = Math.min(devicePixelRatio, maxDpr);
     renderer.setSize(width, height);
     // CSS owns the layout size so preview resizing stays responsive.
@@ -197,13 +247,22 @@ export function startGlass(
     else render(performance.now());
   }
 
-  function loadImage() {
-    if (!image.complete || !image.naturalWidth || lost) return;
-    textureAspect = image.naturalWidth / image.naturalHeight;
-    clearCity.image = image;
-    clearCity.needsUpdate = true;
-    update();
+  function loadImage(key: CityBackground) {
+    const image = images[key];
+    const background = backgrounds[key];
+    if (!image.complete || !image.naturalWidth || image.currentSrc === background.src || lost) return;
+    background.texture.image = image;
+    background.texture.needsUpdate = true;
+    background.texture.update();
+    background.src = image.currentSrc;
+    background.aspect = image.naturalWidth / image.naturalHeight;
+    if (!canvas.hasAttribute('data-ready')) update();
   }
+
+  const imageListeners = (Object.keys(images) as CityBackground[]).map((key) => ({
+    image: images[key],
+    load: () => loadImage(key),
+  }));
 
   function contextLost() {
     lost = true;
@@ -219,20 +278,20 @@ export function startGlass(
     update();
   });
   intersection.observe(canvas);
-  image.addEventListener('load', loadImage);
+  for (const { image, load } of imageListeners) image.addEventListener('load', load);
   document.addEventListener('visibilitychange', visibilityChanged);
   scene?.addEventListener('pointerdown', startDrag);
   scene?.addEventListener('pointermove', followPointer, { passive: true });
   window.addEventListener('pointerup', endDrag, true);
   window.addEventListener('pointercancel', endDrag, true);
   canvas.addEventListener('webglcontextlost', contextLost);
-  loadImage();
+  for (const { load } of imageListeners) load();
 
   return () => {
     cancelAnimationFrame(frame);
     resize.disconnect();
     intersection.disconnect();
-    image.removeEventListener('load', loadImage);
+    for (const { image, load } of imageListeners) image.removeEventListener('load', load);
     document.removeEventListener('visibilitychange', visibilityChanged);
     scene?.removeEventListener('pointerdown', startDrag);
     scene?.removeEventListener('pointermove', followPointer);
@@ -243,6 +302,6 @@ export function startGlass(
     view?.style.removeProperty('--city-wipe-mask');
     maskMarks.replaceChildren();
     releaseMesh(glass);
-    gl.deleteTexture(clearCity.texture);
+    for (const { texture } of Object.values(backgrounds)) gl.deleteTexture(texture.texture);
   };
 }

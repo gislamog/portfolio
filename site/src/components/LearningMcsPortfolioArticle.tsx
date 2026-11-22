@@ -1,5 +1,4 @@
 import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
 import {
   portfolioMeta,
   portfolioPapers,
@@ -14,7 +13,6 @@ import {
   type ReportPaper,
   type ReportSection,
 } from '../data/mcsPortfolio';
-import { courseHref } from '../data/projects';
 import { useHashScrollFlash } from '../hooks/useHashScrollFlash';
 import './LearningMcsPortfolioArticle.css';
 
@@ -254,9 +252,7 @@ function Paper({ paper, flashHeading }: { paper: ReportPaper; flashHeading: (id:
         <p className="report-affiliation">{portfolioMeta.address}</p>
         <p className="report-affiliation report-email">{portfolioMeta.email}</p>
         <p className="report-course">
-          <Link to={courseHref(paper.courseCode)}>
-            {paper.courseCode} - {paper.course}
-          </Link>
+          {paper.courseCode} - {paper.course}
         </p>
       </header>
 

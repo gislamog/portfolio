@@ -13,10 +13,11 @@ void main() {
 
 export function startCityNavGlow(canvas: HTMLCanvasElement) {
   const nav = canvas.closest<HTMLElement>('.city-nav');
-  const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
-  const street = nav?.parentElement?.querySelector('.city-street');
-  const image = street?.querySelector<HTMLImageElement>('img');
-  if (!nav || !active || !image) return;
+  const shell = nav?.parentElement;
+  const view = shell?.querySelector<HTMLElement>('.city-view');
+  const images = Array.from(view?.querySelectorAll<HTMLImageElement>('img[data-city-image]') ?? []);
+  const viewport = shell?.querySelector('.app-viewport');
+  if (!nav || !view || !images.length) return;
 
   const renderer = new Renderer({
     canvas, alpha: true, depth: false, premultipliedAlpha: true, autoClear: false,
@@ -27,9 +28,11 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
     generateMipmaps: renderer.isWebgl2,
     minFilter: renderer.isWebgl2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR,
   };
-  const texture = new Texture(gl, options);
+  const backgrounds = new Map(images.map((image) => [
+    image, { texture: new Texture(gl, options), src: '' },
+  ]));
   const uniforms = {
-    city: { value: texture },
+    city: { value: backgrounds.get(images[0])!.texture },
     size: { value: new Vec2() },
     imageOrigin: { value: new Vec2() },
     imageSpan: { value: new Vec2() },
@@ -44,6 +47,7 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
   canvas.style.removeProperty('height');
 
   let frame = 0;
+  let scrollTimer = 0;
   let lost = false;
 
   function tabGeometry(link: HTMLElement, bounds: DOMRect) {
@@ -68,11 +72,19 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
   }
 
   function draw() {
-    if (lost || !image!.complete || !image!.naturalWidth) return;
+    if (lost) return;
+    const active = nav!.querySelector<HTMLElement>('[aria-current="page"]');
+    const image = images.find((candidate) => candidate.dataset.cityImage === view!.dataset.background);
+    const background = image && backgrounds.get(image);
+    if (!active || !image || !background?.src) {
+      canvas.removeAttribute('data-ready');
+      nav!.style.removeProperty('--city-nav-light');
+      return;
+    }
     const bounds = canvas.getBoundingClientRect();
     const { width, height, left, top } = bounds;
-    const city = image!.getBoundingClientRect();
-    if (!width || !height || !city.width || !city.height) return;
+    const imageBounds = image.getBoundingClientRect();
+    if (!width || !height || !imageBounds.width || !imageBounds.height) return;
     const dpr = Math.min(window.devicePixelRatio, 2);
     if (renderer.width !== width || renderer.height !== height || renderer.dpr !== dpr) {
       renderer.dpr = dpr;
@@ -81,20 +93,24 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
       canvas.style.removeProperty('height');
     }
 
-    const scale = Math.max(city.width / image!.naturalWidth, city.height / image!.naturalHeight);
-    const imageWidth = image!.naturalWidth * scale;
-    const imageHeight = image!.naturalHeight * scale;
-    const imageLeft = city.left + (city.width - imageWidth) / 2;
-    const imageTop = city.top + (city.height - imageHeight) / 2;
+    const scale = Math.max(imageBounds.width / image.naturalWidth, imageBounds.height / image.naturalHeight);
+    const imageWidth = image.naturalWidth * scale;
+    const imageHeight = image.naturalHeight * scale;
+    const imagePosition = getComputedStyle(image).objectPosition;
+    const [, vertical] = imagePosition.split(' ');
+    const imageLeft = imageBounds.left + (imageBounds.width - imageWidth) / 2;
+    const imageTop = imageBounds.top + (imageBounds.height - imageHeight) * (parseFloat(vertical) / 100);
+    uniforms.city.value = background.texture;
     uniforms.size.value.set(width, height);
     uniforms.imageOrigin.value.set((left - imageLeft) / imageWidth, (top - imageTop) / imageHeight);
     uniforms.imageSpan.value.set(width / imageWidth, height / imageHeight);
-    uniforms.tab.value = tabGeometry(active!, bounds);
+    uniforms.tab.value = tabGeometry(active, bounds);
     uniforms.bottom.value = nav!.clientHeight - 0.5;
     renderer.render({ scene: mesh, frustumCull: false });
 
     // Match the active link text to the underline drawn by the shader.
-    if (sampleTint(uniforms.tab.value, '--city-nav-light')) canvas.setAttribute('data-ready', '');
+    if (!sampleTint(uniforms.tab.value, '--city-nav-light')) nav!.style.removeProperty('--city-nav-light');
+    canvas.setAttribute('data-ready', '');
   }
 
   function update() {
@@ -102,10 +118,22 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
     frame = requestAnimationFrame(draw);
   }
 
-  function loadImage() {
-    texture.image = image!;
-    texture.needsUpdate = true;
+  function loadImage(image: HTMLImageElement) {
+    const background = backgrounds.get(image)!;
+    if (lost || !image.complete || !image.naturalWidth || image.currentSrc === background.src) return;
+    background.texture.image = image;
+    background.texture.needsUpdate = true;
+    background.texture.update();
+    background.src = image.currentSrc;
     update();
+  }
+
+  const imageListeners = images.map((image) => ({ image, load: () => loadImage(image) }));
+
+  function scrollSettled() {
+    if (view!.dataset.background !== 'work') return;
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(update, 100);
   }
 
   function contextLost() {
@@ -116,16 +144,25 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
 
   const resize = new ResizeObserver(update);
   resize.observe(nav);
-  resize.observe(active);
-  resize.observe(image);
-  image.addEventListener('load', loadImage);
+  for (const link of nav.querySelectorAll('a')) resize.observe(link);
+  for (const image of images) resize.observe(image);
+
+  const changes = new MutationObserver(update);
+  changes.observe(nav, { subtree: true, attributeFilter: ['aria-current'] });
+  changes.observe(view, { attributeFilter: ['data-background'] });
+
+  for (const { image, load } of imageListeners) image.addEventListener('load', load);
+  viewport?.addEventListener('scroll', scrollSettled, { passive: true });
   canvas.addEventListener('webglcontextlost', contextLost);
-  if (image.complete && image.naturalWidth) loadImage();
+  for (const { load } of imageListeners) load();
 
   return () => {
     cancelAnimationFrame(frame);
+    window.clearTimeout(scrollTimer);
     resize.disconnect();
-    image.removeEventListener('load', loadImage);
+    changes.disconnect();
+    for (const { image, load } of imageListeners) image.removeEventListener('load', load);
+    viewport?.removeEventListener('scroll', scrollSettled);
     canvas.removeEventListener('webglcontextlost', contextLost);
     canvas.removeAttribute('data-ready');
     nav.style.removeProperty('--city-nav-light');
@@ -133,6 +170,6 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
     program.remove();
     gl.deleteShader(program.vertexShader);
     gl.deleteShader(program.fragmentShader);
-    gl.deleteTexture(texture.texture);
+    for (const { texture } of backgrounds.values()) gl.deleteTexture(texture.texture);
   };
 }

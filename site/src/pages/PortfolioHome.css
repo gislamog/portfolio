@@ -22,14 +22,8 @@
 
 .portfolio-shell .city-nav {
   flex: none;
-  background-color: rgb(15 16 26 / 42%);
+  z-index: 5;
 }
-
-.portfolio-shell:not(.portfolio-home, .portfolio-interior) .city-nav {
-  background-color: #151623;
-}
-
-.portfolio-shell .city-nav { z-index: 5; }
 
 .portfolio-home,
 .portfolio-interior {
@@ -64,6 +58,7 @@
 
 .city-nav {
   --city-nav-light: var(--city-accent-light);
+  --city-nav-side-fade: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
   position: relative;
   z-index: 1;
   display: grid;
@@ -76,9 +71,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(14 17 26 / 20%);
+  background: rgb(15 16 26 / 54%);
   backdrop-filter: blur(4px);
-  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
+  mask-image: var(--city-nav-side-fade),
     linear-gradient(180deg, transparent, #000b 52%, #000 100%);
   mask-composite: intersect;
   pointer-events: none;
@@ -90,7 +85,8 @@
   inset: auto 0 0;
   height: 11px;
   background: linear-gradient(90deg, transparent, #a3a4c254 50%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000);
+  mask-image: var(--city-nav-side-fade), linear-gradient(180deg, transparent, #000);
+  mask-composite: intersect;
   pointer-events: none;
 }
 
@@ -100,6 +96,7 @@
   display: block;
   width: 100%;
   height: calc(100% + 14px);
+  mask-image: var(--city-nav-side-fade);
   visibility: hidden;
   pointer-events: none;
 }
@@ -726,6 +723,22 @@
   object-fit: cover;
 }
 
+.city-street { overflow: hidden; }
+
+.city-street img[data-city-image] { visibility: hidden; }
+
+.city-view[data-background='city'] [data-city-image='city'],
+.city-view[data-background='work'] [data-city-image='work'],
+.city-view[data-background='education'] [data-city-image='education'] {
+  visibility: visible;
+}
+
+.city-street .city-work-image {
+  object-position: center var(--city-image-position, 0%);
+  transform: scale(var(--city-image-zoom, 1.12));
+  transform-origin: center var(--city-image-position, 0%);
+}
+
 .city-wipe-definitions {
   position: absolute;
 }
@@ -737,6 +750,19 @@
       rgb(11 10 20 / 73%), rgb(11 10 20 / 58%) 32%, rgb(11 10 20 / 21%) 68%, transparent 100%),
     linear-gradient(#10101b7a, #10101b65 13%, transparent 36%, #10101b68);
 }
+
+.portfolio-shell:is([data-city-background='work'], [data-city-background='education']) {
+  --interior-city-shade:
+    radial-gradient(ellipse at 27% 29%, rgb(13 17 27 / 68%), transparent 58%),
+    linear-gradient(180deg, rgb(13 17 27 / 24%), rgb(13 17 27 / 50%));
+}
+
+.portfolio-shell:not(.portfolio-home) .city-scene::after {
+  background: var(--interior-city-shade,
+    linear-gradient(180deg, rgb(13 17 27 / 38%), rgb(13 17 27 / 58%)));
+}
+
+.portfolio-shell:not(.portfolio-home) .city-hero-fog { display: none; }
 
 .city-street {
   z-index: 0;
@@ -827,12 +853,6 @@
   z-index: 0;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .city-view {
-    transform: scale(1.04);
-  }
-}
-
 .portfolio-interior {
   --interior-peach: #ffc0a3;
   --interior-muted: #e2d4d7;
@@ -841,17 +861,6 @@
   user-select: auto;
   -webkit-user-select: auto;
   caret-color: auto;
-}
-
-.portfolio-interior::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 32%, rgb(13 16 26 / 82%), rgb(14 16 27 / 58%) 85%),
-    url('/images/city/city-front-on.webp') center / cover no-repeat;
 }
 
 .portfolio-interior .app-viewport > main {
@@ -882,11 +891,4 @@
   border-radius: 1.125rem;
   background: linear-gradient(145deg, rgb(40 42 54 / 93%), rgb(29 31 41 / 94%));
   box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 12px 36px rgb(9 10 16 / 19%);
-}
-
-@media (max-width: 760px) {
-  .portfolio-interior::before {
-    background-image: linear-gradient(rgb(14 16 27 / 70%), rgb(14 16 27 / 81%)),
-      url('/images/city/city-front-on-mobile.webp');
-  }
 }

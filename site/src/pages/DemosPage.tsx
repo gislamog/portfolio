@@ -11,7 +11,7 @@ import { KMeansDemo } from '../demos/KMeansDemo';
 // import { StableMatchingDemo } from '../demos/StableMatchingDemo';
 // import { LexerDemo } from '../demos/LexerDemo';
 // import { GlucoseDemo } from '../demos/GlucoseDemo';
-import { courseHref, REPO_COLLISION_PREDICTOR } from '../data/projects';
+import { REPO_COLLISION_PREDICTOR } from '../data/projects';
 import '../demos/Demos.css';
 import { useEffect } from 'react';
 
@@ -170,7 +170,7 @@ export function DemosPage() {
                 <p className="demo-desc">{description}</p>
                 {(courseCode || repoUrl) && (
                   <p className="demo-links">
-                    {courseCode && <Link to={courseHref(courseCode)}>{courseCode}</Link>}
+                    {courseCode && <span>{courseCode}</span>}
                     {repoUrl && (
                       <Link
                         to={requestAccessHref(title, repoUrl)}

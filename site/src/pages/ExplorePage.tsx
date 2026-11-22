@@ -1,9 +1,10 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { FiActivity, FiArrowLeft, FiAward, FiBookOpen, FiPlay, FiX } from 'react-icons/fi';
-import { experiments, exploreArticles, featuredExploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
+import { FiActivity, FiArrowLeft, FiAward, FiBookOpen, FiCpu, FiPlay, FiX } from 'react-icons/fi';
+import { experiments, exploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
 import { demoHref } from '../data/projects';
 import { ExploreArticleDocument } from './ExploreArticleDocument';
+import { ClusterPreview } from './ProjectGalleryPreview';
 import './ExplorePage.css';
 
 const demoComponents = {
@@ -31,59 +32,68 @@ function useExploreMetadata(title: string, description: string) {
   }, [title, description]);
 }
 
-function ArticleLink({ id, label, children }: { id: ExploreArticleId; label?: string; children: ReactNode }) {
-  return <Link className="portfolio-pill explore-primary" aria-label={label} to={`/explore/${id}`} state={{ exploreModal: modalSession }}>{children}</Link>;
+function ArticleLink({ id, children }: { id: ExploreArticleId; children: ReactNode }) {
+  return <Link className="portfolio-pill" to={`/explore/${id}`} state={{ exploreModal: modalSession }}>{children}</Link>;
 }
 
 function ExploreGallery() {
+  const clustering = exploreArticles['kmeans-initialization'];
+  const robot = exploreArticles['robot-collision-prediction'];
   return (
-    <div className="portfolio-content explore-page">
-      <header className="portfolio-section-intro">
-        <p className="portfolio-eyebrow">The Engineering Notebook</p>
-        <h1>Explore</h1>
-        <p className="portfolio-summary">Ideas, experiments &amp; discoveries.</p>
-      </header>
-      <section className="explore-featured" aria-label="Featured discoveries">
-        {featuredExploreArticles.map((id) => {
-          const article = exploreArticles[id];
+    <div className="portfolio-content explore-page explore-index">
+      <div className="explore-lead">
+        <header className="portfolio-section-intro explore-intro">
+          <p className="portfolio-eyebrow">The Engineering Notebook</p>
+          <h1>Explore</h1>
+          <p className="portfolio-summary">Small experiments, curious questions, and things worth trying.</p>
+        </header>
+        <article className="portfolio-card explore-feature" aria-labelledby="explore-clustering-title">
+          <div className="explore-cluster-visual"><ClusterPreview /></div>
+          <div className="explore-feature-copy">
+            <h2 id="explore-clustering-title">K-Means Explorer</h2>
+            <p>{clustering.question}</p>
+            <div className="explore-actions">
+              <Link className="portfolio-pill explore-primary" to={demoHref(clustering.demo)}>
+                <FiPlay aria-hidden="true" /> Try clustering
+              </Link>
+              <ArticleLink id="kmeans-initialization">Read the investigation</ArticleLink>
+            </div>
+          </div>
+        </article>
+      </div>
+      <section className="explore-collection" aria-label="More to explore">
+        <article className="portfolio-card explore-entry explore-robot">
+          <div>
+            <h2><FiCpu aria-hidden="true" /> Robot Collision Predictor</h2>
+            <p>{robot.question}</p>
+            <div className="explore-actions">
+              <Link className="portfolio-pill explore-primary" to={demoHref(robot.demo)}>
+                <FiPlay aria-hidden="true" /> Try the simulator
+              </Link>
+              <ArticleLink id="robot-collision-prediction">Read the investigation</ArticleLink>
+            </div>
+          </div>
+          <img src={robot.image} alt={robot.alt} decoding="async" />
+        </article>
+        <article className="portfolio-card explore-entry explore-fractal">
+          <p className="explore-kind"><FiActivity aria-hidden="true" /> Interactive experiment</p>
+          <h2>{experiments.sierpinski.title}</h2>
+          <p>{experiments.sierpinski.description}</p>
+          <Link className="portfolio-pill" to={demoHref('sierpinski')}>Build the triangle</Link>
+        </article>
+        {(['mcs-portfolio', 'big-data-cert'] as const).map((id) => {
+          const entry = exploreArticles[id];
+          const isReport = id === 'mcs-portfolio';
+          const Icon = isReport ? FiBookOpen : FiAward;
           return (
-            <article className="portfolio-card explore-feature" key={id}>
-              <img src={article.image} alt={article.alt} width="640" height="360" />
-              <div className="explore-feature-copy">
-                <p className="explore-kind"><FiPlay aria-hidden="true" /> Interactive experiment</p>
-                <h2>{article.title}</h2>
-                <p>{article.question}</p>
-                <div className="explore-actions">
-                  <ArticleLink id={id} label={`Read the investigation: ${article.title}`}>Read the investigation</ArticleLink>
-                  <Link to={demoHref(article.demo)}>{id === 'kmeans-initialization' ? 'Try clustering' : 'Try the simulator'}</Link>
-                </div>
-              </div>
+            <article className={`portfolio-card explore-entry ${isReport ? 'explore-report' : 'explore-certificate'}`} key={id}>
+              <p className="explore-kind"><Icon aria-hidden="true" />{isReport ? 'Research' : 'Completed credential'}</p>
+              <h2>{entry.title}</h2>
+              <p>{entry.description}</p>
+              <ArticleLink id={id}>{isReport ? 'Read the report' : 'View the certificate'}</ArticleLink>
             </article>
           );
         })}
-      </section>
-      <section className="explore-collection" aria-labelledby="explore-collection-title">
-        <h2 id="explore-collection-title">More to explore</h2>
-        <div className="explore-collection-grid">
-          <article className="portfolio-card explore-entry">
-            <p className="explore-kind"><FiActivity aria-hidden="true" /> Interactive experiment</p>
-            <h3>{experiments.sierpinski.title}</h3>
-            <p>{experiments.sierpinski.description}</p>
-            <Link className="portfolio-pill" to={demoHref('sierpinski')}>Build the triangle</Link>
-          </article>
-          {(['mcs-portfolio', 'big-data-cert'] as const).map((id) => {
-            const entry = exploreArticles[id];
-            const Icon = id === 'mcs-portfolio' ? FiBookOpen : FiAward;
-            return (
-              <article className="portfolio-card explore-entry" key={id}>
-                <p className="explore-kind"><Icon aria-hidden="true" />{id === 'mcs-portfolio' ? 'Research · July 2026' : 'Completed credential'}</p>
-                <h3>{entry.title}</h3>
-                <p>{entry.description}</p>
-                <ArticleLink id={id}>{id === 'mcs-portfolio' ? 'Read the report' : 'View the certificate'}</ArticleLink>
-              </article>
-            );
-          })}
-        </div>
       </section>
       <Link className="explore-about" to="/about">About Gulsum</Link>
     </div>
