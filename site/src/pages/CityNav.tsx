@@ -13,7 +13,7 @@ const links = [
   { to: '/explore', label: 'Explore', icon: FiCompass },
 ];
 
-export function CityNav({ animatedGlow = true }: { animatedGlow?: boolean }) {
+export function CityNav() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
   const activeTab = (exploreRoutes.includes(route) || route.startsWith('/explore/')) ? '/explore' : route.startsWith('/projects/') ? '/projects' : route;
@@ -26,7 +26,7 @@ export function CityNav({ animatedGlow = true }: { animatedGlow?: boolean }) {
 
   useEffect(() => {
     const canvas = glow.current;
-    if (!animatedGlow || !canvas) return;
+    if (!canvas) return;
     const desktop = window.matchMedia('(width > 760px)');
     let stop: (() => void) | undefined;
 
@@ -48,7 +48,7 @@ export function CityNav({ animatedGlow = true }: { animatedGlow?: boolean }) {
       desktop.removeEventListener('change', update);
       stop?.();
     };
-  }, [animatedGlow]);
+  }, []);
 
   return (
     <nav
@@ -60,7 +60,7 @@ export function CityNav({ animatedGlow = true }: { animatedGlow?: boolean }) {
         menuButton.current?.focus();
       }}
     >
-      {animatedGlow && <canvas ref={glow} className="city-nav-glow" aria-hidden="true" />}
+      <canvas ref={glow} className="city-nav-glow" aria-hidden="true" />
       <Link className="city-nav-brand" to="/" aria-label="Gulsum, home" onClick={() => setMenuOpen(false)}>
         <img src={`${import.meta.env.BASE_URL}avatar-cat.jpg`} alt="" width={32} height={32} />
         Gulsum
@@ -99,7 +99,7 @@ export function CityNav({ animatedGlow = true }: { animatedGlow?: boolean }) {
         </div>
         <Link className="city-nav-contact" to="/contact" aria-current={route === '/contact' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
           <FiMail className="city-nav-menu-icon" aria-hidden="true" focusable="false" />
-          Contact
+          <span className="city-nav-label">Contact</span>
         </Link>
       </div>
     </nav>

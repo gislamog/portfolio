@@ -1,11 +1,5 @@
-import { Link } from 'react-router-dom';
 import { bigDataCertificate as cert } from '../data/bigDataCertificate';
 import './LearningBigDataCertArticle.css';
-
-/** Matches the anchor ids CourseCard renders on the Education page. */
-function courseHref(code: string) {
-  return `/education#course-${code.toLowerCase().replace(/\s+/g, '-')}`;
-}
 
 const ASU_PROGRAM_URL =
   'https://degrees.asu.edu/masters-phd/major/ASU00/ESBDTAGRCT/big-data-graduate-certificate#quick-facts';
@@ -36,15 +30,9 @@ export function LearningBigDataCertArticle({ includeTitle = true }: { includeTit
         <ul className="cert-course-list">
           {cert.courses.map((c) => (
             <li key={c.code} className={c.completed ? 'completed' : 'not-taken'}>
-              {c.completed ? (
-                <Link className="cert-course-pill" to={courseHref(c.code)}>
-                  <strong>{c.code}</strong> {c.title}
-                </Link>
-              ) : (
-                <span className="cert-course-pill">
-                  <strong>{c.code}</strong> {c.title}
-                </span>
-              )}
+              <span className="cert-course-pill">
+                <strong>{c.code}</strong> {c.title}
+              </span>
             </li>
           ))}
         </ul>

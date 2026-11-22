@@ -52,6 +52,14 @@ export const projectStudies: Record<string, ProjectStudy> = {
       { title: 'Train and evaluate the classifier', text: 'I trained a supervised PyTorch network with 64- and 32-unit hidden layers to score collision risk. The report records one false positive and five missed collisions in 1,000 test cases from the simulated environment.' },
     ],
   },
+  'mcs-crypto': {
+    summary: 'A collection of small experiments in hashing, textbook RSA, and image steganography.',
+    role: 'Built educational examples that expose intermediate results so each transformation can be inspected.',
+    sections: [
+      { title: 'Compare hashing and encryption', text: 'The hashing exercise uses truncated digests to make collisions observable. The RSA exercise follows a message through encryption and decryption and exposes the role of the modular inverse.' },
+      { title: 'Inspect changes to an image', text: 'The steganography exercise embeds and recovers a short message using the least significant bits of image pixels. The examples are designed for learning and use deliberately small parameters.' },
+    ],
+  },
   'mcs-kmeans': {
     summary: 'A comparison of clustering initialization strategies on a 300-point dataset.',
     role: 'Implemented and compared initialization approaches and analyzed their convergence and clustering loss.',
