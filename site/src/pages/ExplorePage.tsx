@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { FiActivity, FiArrowLeft, FiAward, FiBookOpen, FiCpu, FiPlay, FiX } from 'react-icons/fi';
+import { FiActivity, FiArrowLeft, FiCpu, FiPlay, FiX } from 'react-icons/fi';
 import { experiments, exploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
 import { demoHref } from '../data/projects';
 import { ExploreArticleDocument } from './ExploreArticleDocument';
@@ -81,21 +81,7 @@ function ExploreGallery() {
           <p>{experiments.sierpinski.description}</p>
           <Link className="portfolio-pill" to={demoHref('sierpinski')}>Build the triangle</Link>
         </article>
-        {(['mcs-portfolio', 'big-data-cert'] as const).map((id) => {
-          const entry = exploreArticles[id];
-          const isReport = id === 'mcs-portfolio';
-          const Icon = isReport ? FiBookOpen : FiAward;
-          return (
-            <article className={`portfolio-card explore-entry ${isReport ? 'explore-report' : 'explore-certificate'}`} key={id}>
-              <p className="explore-kind"><Icon aria-hidden="true" />{isReport ? 'Research' : 'Completed credential'}</p>
-              <h2>{entry.title}</h2>
-              <p>{entry.description}</p>
-              <ArticleLink id={id}>{isReport ? 'Read the report' : 'View the certificate'}</ArticleLink>
-            </article>
-          );
-        })}
       </section>
-      <Link className="explore-about" to="/about">About Gulsum</Link>
     </div>
   );
 }
@@ -147,13 +133,14 @@ function ExperimentWorkspace({ id }: { id: ExperimentId }) {
   const Demo = demoComponents[id];
   return (
     <div className="portfolio-content explore-page explore-workspace">
-      <Link className="explore-back" to="/explore"><FiArrowLeft aria-hidden="true" /> Back to Explore</Link>
       <header className="portfolio-section-intro">
-        <p className="portfolio-eyebrow">Interactive Experiment</p>
+        <div className="explore-workspace-links">
+          <Link className="explore-back" to="/explore"><FiArrowLeft aria-hidden="true" /> Back to Explore</Link>
+          {'article' in experiment && <Link to={`/explore/${experiment.article}`}>Read the investigation</Link>}
+        </div>
         <h1>{experiment.title}</h1>
         <p className="portfolio-summary">{experiment.description}</p>
       </header>
-      {'article' in experiment && <Link className="explore-about" to={`/explore/${experiment.article}`}>Read the investigation</Link>}
       <div className="portfolio-card explore-demo">
         <DemoErrorBoundary key={id}>
           <Suspense fallback={<p role="status">Loading experiment…</p>}><Demo /></Suspense>

@@ -3,7 +3,7 @@ import { FiBookOpen, FiBriefcase, FiChevronRight, FiCompass, FiHome, FiLayers, F
 import { Link, useLocation } from 'react-router-dom';
 import { startCityNavGlow } from './renderCityNavGlow';
 
-const exploreRoutes = ['/explore', '/about', '/learning', '/demos'];
+const exploreRoutes = ['/explore', '/learning', '/demos'];
 
 const links = [
   { to: '/', label: 'Home', icon: FiHome },
@@ -99,7 +99,7 @@ export function CityNav() {
         </div>
         <Link className="city-nav-contact" to="/contact" aria-current={route === '/contact' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
           <FiMail className="city-nav-menu-icon" aria-hidden="true" focusable="false" />
-          <span className="city-nav-label">Contact</span>
+          Contact
         </Link>
       </div>
     </nav>

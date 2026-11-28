@@ -66,6 +66,9 @@ export const experience = [
 
 export type Experience = (typeof experience)[number];
 
+export const jobId = (job: { company: string; title: string }) =>
+  'job-' + `${job.company}-${job.title}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 /** Parses "YYYY-MM"; falls back to January of that year when only a bare
     year is given (the Retail & E-Commerce entry has no month precision). */
 function parseMonth(raw: string, fallbackMonth: number): Date {

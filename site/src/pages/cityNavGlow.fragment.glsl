@@ -5,6 +5,7 @@ uniform vec2 size;
 uniform vec2 imageOrigin;
 uniform vec2 imageSpan;
 uniform vec3 tab;
+uniform float tabIntensity;
 uniform float bottom;
 varying mediump vec2 viewUV;
 
@@ -59,6 +60,6 @@ void main() {
     float haze = (0.025 + local.a * 0.10) * exp(-rise * 0.062 - spill * 0.34);
     float separator = fade * (core + bloom + haze);
 
-    vec4 light = underline(pixel, tab, 1.0);
+    vec4 light = underline(pixel, tab, tabIntensity);
     gl_FragColor = light + vec4(local.rgb, 1.0) * separator * (1.0 - light.a);
 }

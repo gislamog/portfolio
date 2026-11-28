@@ -86,8 +86,7 @@
 
 .explore-actions a,
 .explore-entry a,
-.explore-back,
-.explore-about {
+.explore-back {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -119,7 +118,7 @@
 
 .explore-robot {
   display: grid;
-  grid-column: 1 / -1;
+  grid-column: span 7;
   grid-template-columns: minmax(0, 1fr) minmax(8rem, 0.38fr);
   gap: 0.85rem;
   align-items: center;
@@ -137,9 +136,6 @@
 }
 
 .explore-fractal { grid-column: span 5; }
-.explore-report { grid-column: span 4; }
-.explore-certificate { grid-column: span 3; }
-.explore-about { margin-block-start: 0.75rem; }
 
 .explore-reading {
   --text: #fcf2eb;
@@ -229,6 +225,123 @@
   min-width: 0;
   margin-block-start: 1rem;
   padding: clamp(0.65rem, 2vw, 1.2rem);
+}
+
+.portfolio-interior .app-viewport > main:has(> .explore-workspace) {
+  flex: 0 0 100cqh;
+  height: 100cqh;
+  min-height: 0;
+  padding-block: 0.45rem 0.75rem;
+}
+
+.app-viewport > main:has(> .explore-workspace) + .portfolio-footer { display: none; }
+
+.explore-workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.45rem;
+  height: 100%;
+  max-width: 82rem;
+}
+
+.explore-workspace .portfolio-section-intro { margin: 0; }
+.explore-workspace .portfolio-section-intro h1 {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.55rem, 3.7vw, 2.8rem);
+}
+
+.explore-workspace .portfolio-summary {
+  padding-inline-start: 0;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.explore-workspace .portfolio-summary::before { content: none; }
+
+.explore-workspace-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.explore-workspace-links a { color: var(--interior-peach); }
+.explore-workspace-links .explore-back { margin: 0; }
+
+.explore-workspace .explore-demo {
+  container-type: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(0.45rem, 1.2vw, 0.85rem);
+}
+
+.explore-workspace .demo-wrap { margin: 0 auto; }
+.explore-workspace .demo-canvas { height: auto; }
+.explore-workspace .demo-controls { gap: 0.35rem; margin-block-start: 0.4rem; }
+.explore-workspace :is(.demo-controls, .kmx-controls) .btn { padding: 0.35rem 0.65rem; }
+.explore-workspace .demo-note { margin-block: 0.4rem 0; }
+
+.explore-workspace .kmx { gap: 0.35rem; }
+.explore-workspace .kmx-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.explore-workspace .kmx-col { padding: 0.45rem; }
+.explore-workspace .kmx-col-head { margin-block-end: 0.25rem; }
+.explore-workspace .kmx-col-sub { min-height: 0; }
+.explore-workspace .kmx-canvas { min-width: 0; width: clamp(90px, 100cqh - 27rem, 19rem); max-width: 100%; }
+.explore-workspace .kmx-chart { width: min(100%, 27rem); margin-inline: auto; }
+.explore-workspace .kmx-loss-label { margin-block-start: 0.35rem; }
+.explore-workspace .kmx-legend { gap: 0.25rem; }
+.explore-workspace .kmx-chart svg { max-height: 7rem; }
+.explore-workspace .kmx-methods summary { cursor: pointer; color: var(--interior-peach); font-size: 0.8rem; }
+
+.explore-workspace .robot-lab { gap: 0.45rem; }
+.explore-workspace .robot-stage {
+  width: clamp(120px, (100cqh - 8rem) * 1.238, 520px);
+  max-width: 100%;
+}
+.explore-workspace .robot-steering-controls { gap: 0.3rem; padding-block: 0.25rem; }
+.explore-workspace .csv-panel { min-width: 0; min-height: 0; padding: 0.55rem; }
+.explore-workspace .csv-table-wrap { overflow: auto; max-height: min(36cqh, 14rem); }
+.explore-workspace .demo-test-result { margin: 0; }
+.explore-workspace .drive-hint, .explore-workspace .drive-note { margin: 0; }
+
+.explore-workspace .sierpinski-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.55fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0.55rem 1rem;
+  max-width: 58rem;
+}
+
+.explore-workspace .sierpinski-canvas {
+  grid-row: 1 / -1;
+  width: min(100%, max(100px, 100cqh), 520px);
+  justify-self: center;
+}
+
+.explore-workspace .sierpinski-lab .demo-controls { margin: 0; }
+.explore-workspace .check-label { margin-block-start: 0; }
+
+@media (max-width: 899px) {
+  .explore-workspace .robot-lab { grid-template-columns: minmax(0, 1fr); }
+  .explore-workspace .robot-stage { width: clamp(120px, (100cqh - 17rem) * 1.238, 420px); margin-inline: auto; }
+}
+
+@media (max-width: 620px) {
+  .explore-workspace .sierpinski-lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .explore-workspace .sierpinski-canvas { grid-row: auto; width: min(100%, max(90px, 100cqh - 12rem), 380px); }
+  .explore-workspace .demo-fields input[type='number'] { width: 5.25rem; }
+  .explore-workspace .kmx-panel-label { gap: 0.1rem 0.25rem; line-height: 1.2; }
+  .explore-workspace .kmx-shift { padding: 0.3rem; gap: 0.2rem; margin-block-start: 0.35rem; }
+  .explore-workspace .kmx-shift-label, .explore-workspace .kmx-shift-tol { font-size: 0.65rem; line-height: 1.2; }
+  .explore-workspace .kmx-shift-value { min-width: 0; font-size: 0.82rem; }
+  .explore-workspace .kmx-legend { font-size: 0.6rem; line-height: 1.15; }
+  .explore-workspace .kmx-empty { font-size: 0.64rem; line-height: 1.2; padding: 0.2rem; }
 }
 
 .robot-steering-controls {

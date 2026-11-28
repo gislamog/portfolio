@@ -34,23 +34,12 @@
   gap: 0.45rem;
 }
 
-.cert-course-pill {
-  display: inline-block;
+.cert-course-pill.portfolio-pill {
+  flex-wrap: wrap;
   font-size: 0.82rem;
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  text-decoration: none !important;
-  transition: border-color 0.15s, color 0.15s;
 }
 .cert-course-pill strong { color: var(--text); font-weight: 600; }
-
-a.cert-course-pill:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-a.cert-course-pill:hover strong { color: var(--accent); }
 
 .cert-course-list .not-taken .cert-course-pill {
   opacity: 0.5;

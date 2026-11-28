@@ -25,11 +25,8 @@ body,
   min-height: 0;
 }
 
-/* The one scroll area for every page. The header is no longer over the
-   content, so anchors only need a small gap: zeroing --nav-h here fixes
-   every scroll-margin-top below. */
+/* The header sits outside the page scroll area. */
 .app-viewport {
-  --nav-h: 0px;
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -42,6 +39,61 @@ body,
   scroll-behavior: smooth;
 }
 .app-viewport > main { flex: 1 0 auto; }
+
+.app-shell:has(> .app-scrollbar) .app-viewport { scrollbar-width: none; }
+.app-shell:has(> .app-scrollbar) .app-viewport::-webkit-scrollbar { display: none; }
+
+.app-scrollbar {
+  --scroll-thumb-height: 28px;
+  --scroll-thumb: linear-gradient(90deg, #e1e7fb, #f4e3e5 72%, #fff0e7);
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 0 auto;
+  width: 0.85rem;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: ltr;
+  background: transparent;
+  cursor: default;
+  touch-action: none;
+}
+
+.app-scrollbar[hidden] { display: none; }
+
+.app-scrollbar::-webkit-slider-runnable-track { height: 100%; }
+.app-scrollbar::-webkit-slider-thumb {
+  appearance: none;
+  width: 7px;
+  height: var(--scroll-thumb-height);
+  border: 1px solid rgb(255 224 209 / 40%);
+  border-radius: 999px;
+  background: var(--scroll-thumb);
+  box-shadow: 0 0 7px rgb(255 207 185 / 19%), inset 0 0 2px rgb(255 242 229 / 48%);
+}
+
+.app-scrollbar::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 7px;
+  height: var(--scroll-thumb-height);
+  border: 1px solid rgb(255 224 209 / 40%);
+  border-radius: 999px;
+  background: var(--scroll-thumb);
+  box-shadow: 0 0 7px rgb(255 207 185 / 19%), inset 0 0 2px rgb(255 242 229 / 48%);
+}
+
+.app-scrollbar:is(:focus, :active, [data-scrolling]) {
+  --scroll-thumb: linear-gradient(90deg, #c5cee8, #e0c6ca 72%, #efcfbe);
+}
+.app-scrollbar:focus-visible { outline: 1px solid #ffc0a3; outline-offset: -1px; }
+
+@media (forced-colors: active) {
+  .app-scrollbar, .app-scrollbar:is(:focus, :active, [data-scrolling]) { forced-color-adjust: none; --scroll-thumb: ButtonText; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .app-viewport { scroll-behavior: auto; }

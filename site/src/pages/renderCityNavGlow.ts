@@ -37,6 +37,7 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
     imageOrigin: { value: new Vec2() },
     imageSpan: { value: new Vec2() },
     tab: { value: [0, 0, 0] },
+    tabIntensity: { value: 1 },
     bottom: { value: 0 },
   };
   const program = new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false, cullFace: false });
@@ -104,12 +105,14 @@ export function startCityNavGlow(canvas: HTMLCanvasElement) {
     uniforms.size.value.set(width, height);
     uniforms.imageOrigin.value.set((left - imageLeft) / imageWidth, (top - imageTop) / imageHeight);
     uniforms.imageSpan.value.set(width / imageWidth, height / imageHeight);
-    uniforms.tab.value = tabGeometry(active, bounds);
+    const bordered = active.classList.contains('city-nav-contact');
+    uniforms.tabIntensity.value = bordered ? 0 : 1;
+    if (!bordered) uniforms.tab.value = tabGeometry(active, bounds);
     uniforms.bottom.value = nav!.clientHeight - 0.5;
     renderer.render({ scene: mesh, frustumCull: false });
 
     // Match the active link text to the underline drawn by the shader.
-    if (!sampleTint(uniforms.tab.value, '--city-nav-light')) nav!.style.removeProperty('--city-nav-light');
+    if (bordered || !sampleTint(uniforms.tab.value, '--city-nav-light')) nav!.style.removeProperty('--city-nav-light');
     canvas.setAttribute('data-ready', '');
   }
 

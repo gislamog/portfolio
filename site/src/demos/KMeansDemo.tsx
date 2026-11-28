@@ -677,12 +677,15 @@ export function KMeansDemo() {
         ))}
       </div>
 
-      <p className="demo-note kmx-note">
-        Data: the 300 two-dimensional samples from the course assignment. <strong>Loss</strong> is the sum of
-        squared distances from every point to its centroid. A run stops when no centroid coordinate moves more
-        than 10<sup>-4</sup> in an iteration, the <code>np.allclose(atol=1e-4)</code> test from the original
-        Python.
-      </p>
+      <details className="kmx-methods">
+        <summary>Data and convergence criteria</summary>
+        <p className="demo-note kmx-note">
+          Data: the 300 two-dimensional samples from the course assignment. <strong>Loss</strong> is the sum of
+          squared distances from every point to its centroid. A run stops when no centroid coordinate moves more
+          than 10<sup>-4</sup> in an iteration, the <code>np.allclose(atol=1e-4)</code> test from the original
+          Python.
+        </p>
+      </details>
     </div>
   );
 }
