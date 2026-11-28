@@ -32,7 +32,7 @@ export function PortfolioHome() {
       </div>
       <ul className="portfolio-tech" aria-label="Technologies">
         {profile.tech.map((technology) => (
-          <li className="portfolio-pill" key={technology} data-brand={technology}>
+          <li className="portfolio-pill portfolio-pill--static" key={technology} data-brand={technology}>
             <TechnologyIcon technology={technology} className="portfolio-tech-icon" />
             <span>{technology}</span>
           </li>

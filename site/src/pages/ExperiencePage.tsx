@@ -2,9 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FiActivity, FiBarChart2, FiCheckCircle, FiArrowRight, FiTool } from 'react-icons/fi';
 import { SiPosthog } from 'react-icons/si';
-import { experience } from '../data/experience';
+import { experience, jobId } from '../data/experience';
 import { projectHref } from '../data/projects';
-import { jobId } from '../data/rails';
 import './ExperiencePage.css';
 
 const roleIds = experience.map(jobId);
@@ -22,8 +21,8 @@ function WorkImage({ image }: { image: string }) {
       className="work-role-image"
       src={`${import.meta.env.BASE_URL}images/work/${image}`}
       alt=""
-      width={1254}
-      height={1254}
+      width={380}
+      height={380}
       decoding="async"
     />
   );
@@ -237,9 +236,9 @@ export function ExperiencePage() {
                   <div>
                     <h2 id={`${id}-title`}>{job.company}</h2>
                     <p className="work-position">{job.title}</p>
-                    <p className="work-meta">{current ? 'March 2025 – Present' : formatPeriod(job.period)} <span>{job.location}</span></p>
+                    <p className="work-meta">{formatPeriod(job.period)} <span>{job.location}</span></p>
                   </div>
-                  {current && <span className="work-current-status">Current</span>}
+                  {current && <span className="portfolio-pill portfolio-pill--static work-current-status">Current</span>}
                 </header>
                 {current ? (
                   <>
@@ -257,7 +256,7 @@ export function ExperiencePage() {
                 )}
                 {!!technologies?.length && (
                   <ul className="work-stack" aria-label="Technologies">
-                    {technologies.map((tech) => <li className="portfolio-pill" key={tech}>{tech}</li>)}
+                    {technologies.map((tech) => <li className="portfolio-pill portfolio-pill--static" key={tech}>{tech}</li>)}
                   </ul>
                 )}
                 {current && <SelectedWork />}

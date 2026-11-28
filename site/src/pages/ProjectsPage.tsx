@@ -100,7 +100,7 @@ function ProjectMedia({ project }: { project: Project }) {
     return (
       <figure className="projects-diagram">
         <figcaption>How local branches stay isolated</figcaption>
-        <div className="portfolio-pill">Bash CLI generates routes and mounts</div>
+        <div className="portfolio-pill portfolio-pill--static">Bash CLI generates routes and mounts</div>
         <div className="projects-diagram-branches">
           <div><strong>Frontend worktree</strong><span>Local hostname → Caddy → branch port</span></div>
           <div><strong>PHP worktree</strong><span>Local hostname → nginx → branch application</span></div>
@@ -115,9 +115,9 @@ function ProjectMedia({ project }: { project: Project }) {
       <figure className="projects-diagram">
         <figcaption>Assignment workflow</figcaption>
         <ol className="projects-workflow">
-          <li className="portfolio-pill">Administrator assigns reviews</li>
-          <li className="portfolio-pill">Scheduling checks absences and conflicts</li>
-          <li className="portfolio-pill">Employee sees assigned work</li>
+          <li className="portfolio-pill portfolio-pill--static">Administrator assigns reviews</li>
+          <li className="portfolio-pill portfolio-pill--static">Scheduling checks absences and conflicts</li>
+          <li className="portfolio-pill portfolio-pill--static">Employee sees assigned work</li>
         </ol>
       </figure>
     );
@@ -131,7 +131,7 @@ function ProjectMedia({ project }: { project: Project }) {
 }
 
 function ProjectTags({ project }: { project: Project }) {
-  return <ul className="projects-tags" aria-label="Technologies and topics">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>;
+  return <ul className="projects-tags" aria-label="Technologies and topics">{project.tags.map((tag) => <li className="portfolio-pill portfolio-pill--static" key={tag}>{tag}</li>)}</ul>;
 }
 
 function GalleryCard({ project, description, tags }: {
@@ -149,7 +149,7 @@ function GalleryCard({ project, description, tags }: {
         <h3 id={`${project.id}-title`}>{project.title}</h3>
         <p>{description}</p>
         <ul className="projects-tags" aria-label="Technologies and topics">
-          {tags.map((tag) => <li key={tag}>{tag}</li>)}
+          {tags.map((tag) => <li className="portfolio-pill portfolio-pill--static" key={tag}>{tag}</li>)}
         </ul>
         <div className="projects-card-actions">
           <Link className="projects-card-link" to={`/projects/${project.id}`} aria-label={`View case study: ${project.title}`}>

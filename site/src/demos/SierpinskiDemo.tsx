@@ -168,7 +168,7 @@ export function SierpinskiDemo() {
   };
 
   return (
-    <div className="demo-wrap">
+    <div className="demo-wrap sierpinski-lab">
       <canvas
         ref={canvasRef}
         width={SIZE}

@@ -30,7 +30,7 @@ export function LearningBigDataCertArticle({ includeTitle = true }: { includeTit
         <ul className="cert-course-list">
           {cert.courses.map((c) => (
             <li key={c.code} className={c.completed ? 'completed' : 'not-taken'}>
-              <span className="cert-course-pill">
+              <span className="portfolio-pill portfolio-pill--static cert-course-pill">
                 <strong>{c.code}</strong> {c.title}
               </span>
             </li>

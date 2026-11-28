@@ -177,12 +177,8 @@
 .work-meta > span::before { content: ' · '; }
 .work-overview { margin: 0; color: #fcf2eb; }
 
-.work-current-status {
+.work-current-status.portfolio-pill {
   padding: 0.22rem 0.58rem;
-  border: 1px solid rgb(255 172 139 / 46%);
-  border-radius: 0.55rem;
-  background: rgb(255 172 139 / 8%);
-  color: #ffd0ba;
   font-size: 0.78rem;
 }
 

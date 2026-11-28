@@ -16,6 +16,7 @@ const server = await createServer({
   mode: 'production',
   base,
   plugins: [react()],
+  optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
 });
@@ -24,9 +25,37 @@ function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
 
+async function writeRoute(route, title, description, body = '') {
+  const html = template
+    .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(title)} | Gulsum Islamoglu</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${escapeHtml(description)}" />`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  const directory = resolve(output, route);
+  await mkdir(directory, { recursive: true });
+  await writeFile(resolve(directory, 'index.html'), html);
+}
+
 try {
-  const { exploreArticles } = await server.ssrLoadModule('/src/data/explore.ts');
+  const { exploreArticles, experiments } = await server.ssrLoadModule('/src/data/explore.ts');
+  const { projects } = await server.ssrLoadModule('/src/data/projects.ts');
   const { ExploreArticleDocument } = await server.ssrLoadModule('/src/pages/ExploreArticleDocument.tsx');
+  const routeShells = [
+    ['experience', 'Work', 'Software development, QA, and production engineering across analytics and education.'],
+    ['education', 'Education', 'Graduate computer science, software engineering, and technical areas of focus.'],
+    ['education/mcs-portfolio', exploreArticles['mcs-portfolio'].title, exploreArticles['mcs-portfolio'].description],
+    ['education/big-data', exploreArticles['big-data-cert'].title, exploreArticles['big-data-cert'].description],
+    ['projects', 'Projects', 'Production features, independent applications, and interactive experiments.'],
+    ['explore', 'Explore', 'Small experiments, curious questions, and things worth trying.'],
+    ['contact', 'Contact', 'Get in touch with Gulsum Islamoglu.'],
+    ['about', 'About Gulsum Islamoglu', 'Gulsum Islamoglu, software engineer.'],
+    ['demos', 'Interactive experiments', 'Explore interactive experiments and investigations.'],
+    ['learning', 'Explore', 'Explore experiments and investigations.'],
+    ...projects.map(({ id, title, description }) => [`projects/${id}`, title, description]),
+    ...Object.entries(experiments).map(([id, { title, description }]) => [`explore/experiments/${id}`, title, description]),
+  ];
+
+  for (const [route, title, description] of routeShells) await writeRoute(route, title, description);
+
   for (const [id, article] of Object.entries(exploreArticles)) {
     const route = `explore/${id}`;
     const body = renderToStaticMarkup(React.createElement(
@@ -37,16 +66,10 @@ try {
         React.createElement(ExploreArticleDocument, { id }),
       ),
     ));
-    const html = template
-      .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(article.title)} | Gulsum Islamoglu</title>`)
-      .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${escapeHtml(article.description)}" />`)
-      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
-    const directory = resolve(output, route);
-    await mkdir(directory, { recursive: true });
-    await writeFile(resolve(directory, 'index.html'), html);
+    await writeRoute(route, article.title, article.description, body);
   }
   await copyFile(resolve(output, 'index.html'), resolve(output, '404.html'));
-  console.log(`Prerendered ${Object.keys(exploreArticles).length} Explore articles.`);
+  console.log(`Generated ${routeShells.length} route pages and prerendered ${Object.keys(exploreArticles).length} Explore articles.`);
 } finally {
   await server.close();
 }

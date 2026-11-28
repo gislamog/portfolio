@@ -80,7 +80,7 @@ export function startGlass(
   let width = 0;
   let height = 0;
   const cursor = new Vec2(-1, -1);
-  let drag: { pointerId: number; x: number; y: number; started: boolean } | undefined;
+  let drag: number | undefined;
   let lastWipeTime = -Infinity;
   const wipeTrail: { x: number; y: number; time: number; mark?: SVGUseElement }[] = [];
   const wipeHold = 2000;
@@ -153,22 +153,25 @@ export function startGlass(
     if (event.target instanceof Element &&
       event.target.closest('a, button, input, textarea, select, summary, label, [role="button"], [contenteditable]')) return;
     const point = panePoint(event);
-    if (point) drag = { ...point, pointerId: event.pointerId, started: false };
+    if (!point) return;
+    const now = performance.now();
+    drag = event.pointerId;
+    wipeTrail.push({ ...point, time: now });
+    cursor.set(point.x, point.y);
+    lastWipeTime = now;
   }
 
   function endDrag(event: PointerEvent) {
-    if (drag?.pointerId === event.pointerId) drag = undefined;
+    if (drag === event.pointerId) drag = undefined;
   }
 
   function followPointer(event: PointerEvent) {
-    if (!drag || !scene?.classList.contains('portfolio-home') ||
-      drag.pointerId !== event.pointerId || (event.buttons & 1) === 0) return;
+    if (drag !== event.pointerId || !scene?.classList.contains('portfolio-home') || (event.buttons & 1) === 0) return;
     const point = panePoint(event);
-    const previousPoint = drag.started ? cursor : drag;
-    if (!point || (point.x === previousPoint.x && point.y === previousPoint.y)) return;
-    const last = drag.started ? wipeTrail[wipeTrail.length - 1] : undefined;
+    if (!point || (point.x === cursor.x && point.y === cursor.y)) return;
+    const last = wipeTrail[wipeTrail.length - 1];
     const now = performance.now();
-    const origin = last ?? previousPoint;
+    const origin = last ?? cursor;
     const distance = Math.hypot((point.x - origin.x) * width, (point.y - origin.y) * height);
     if (!last || distance >= 18) {
       // Fill gaps within this drag without joining it to the previous stroke.
@@ -182,7 +185,6 @@ export function startGlass(
     } else {
       last.time = now;
     }
-    drag.started = true;
     cursor.set(point.x, point.y);
     lastWipeTime = now;
   }
@@ -208,7 +210,7 @@ export function startGlass(
       uniforms.imagePosition.value = work ? scroll.imagePosition : 0.5;
     }
     uniforms.clock.value = elapsed;
-    if (drag || maskActive || wipeTrail.length) {
+    if (drag !== undefined || maskActive || wipeTrail.length) {
       if (!scene?.classList.contains('portfolio-home')) {
         drag = undefined;
         wipeTrail.length = 0;
