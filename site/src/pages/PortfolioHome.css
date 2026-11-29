@@ -635,6 +635,9 @@
   transition: filter 180ms ease;
 }
 
+.portfolio-tag { gap: 0.4rem; }
+.portfolio-tag .portfolio-tech-icon { width: 1.3em; height: 1.3em; }
+
 .portfolio-tech [data-brand='JavaScript'] { --tech-icon-color: #eed477; }
 .portfolio-tech [data-brand='Python'] { --tech-icon-color: #9bbbe7; }
 .portfolio-tech [data-brand='React'] { --tech-icon-color: #a1d7e8; }
@@ -872,8 +875,10 @@
   padding: clamp(1.4rem, 3vw, 2.5rem) clamp(1rem, 5vw, 5rem) 2.5rem;
 }
 
+/* One content width for every interior page (Home has its own layout).
+   Pages with less content center a narrower column inside this width. */
 .portfolio-content {
-  max-width: 72rem;
+  max-width: 80rem;
   margin-inline: auto;
 }
 
@@ -891,8 +896,8 @@
 }
 
 .portfolio-card {
-  border: 1px solid var(--interior-line);
+  border: 1px solid rgb(255 236 228 / 8%);
   border-radius: 1.125rem;
-  background: linear-gradient(145deg, rgb(40 42 54 / 93%), rgb(29 31 41 / 94%));
-  box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 12px 36px rgb(9 10 16 / 19%);
+  background: linear-gradient(180deg, rgb(24 23 31 / 86%), rgb(15 15 21 / 90%));
+  box-shadow: inset 0 1px rgb(255 240 232 / 7%), 0 22px 50px rgb(4 5 10 / 38%);
 }

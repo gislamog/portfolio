@@ -54,7 +54,7 @@ export const projects: Project[] = [
   {
     id: 'academic-quintiles',
     title: 'Selectivity by Quintiles',
-    tags: ['Nuxt', 'Data Visualization', 'EdTech'],
+    tags: ['Nuxt', 'Vue', 'TypeScript', 'Data Visualization'],
     tone: 'teal',
     images: [
       img('projects/academic-quintiles/overview.png'),
@@ -62,28 +62,38 @@ export const projects: Project[] = [
       img('projects/academic-quintiles/details.png'),
     ],
     description:
-      'Built a new CK360 visualization from a design handoff, with no legacy implementation to reference. The page combines three stacked-bar charts and a 13-column detail table to show how applications, admissions, and enrollments are distributed across five college-selectivity bands for each WGPA quintile.',
+      'An admissions analytics feature that shows schools how students with similar academic records did at colleges of different selectivity.',
     highlights: [
-      'Served as the technical lead, organizing and leading design meetings with the CEO, Product, and Support teams to shape the visualization, define requirements, and resolve design decisions',
-      'Designed separate filtering behavior for the charts and table: selectivity filters dim chart segments to preserve the full distribution, while all active filters narrow the application-level table',
-      'Built a custom DOM-based chart component to support stacked bars alongside per-quintile WGPA and course-rigor ranges - layout requirements that did not fit the existing Chart.js components',
-      'Caught two errors in the design handoff before release, including swapped admit-rate ranges for two selectivity bands, by validating the mockup against the application’s source-of-truth category data',
-      'Wrote 78 Playwright end-to-end tests covering chart calculations, shared filters, expansion controls, and the detail table; a final whole-feature review uncovered 14 integration defects missed during task-level reviews',
-      'Verified the visualization in-browser against a production-scale cohort containing 14,875 applications',
+      'Led the project from defining the problem to building and validating the feature',
+      'Made it easier to compare results across colleges without losing sight of the overall picture',
+      'Checked the results against the original records',
+    ],
+  },
+  {
+    id: 'departmental-data',
+    title: 'Department-Level Reporting',
+    tags: ['Nuxt', 'Vue', 'TypeScript', 'MySQL', 'Vitest'],
+    tone: 'teal',
+    description:
+      'Admissions reporting for individual schools and programs within a university, so counselors can see results for a specific program instead of only the university overall.',
+    highlights: [
+      'Owned the feature across filters, charts, results tables, admission statistics, and CSV export',
+      'Designed a layered fallback that matched every unmapped application in a real import to the right university, and defers to official mappings as soon as they exist',
+      'Added 72 unit tests and checked the layout across screen sizes in Chromium and Firefox',
     ],
   },
   {
     id: 'analytics-viz',
-    title: 'Analytics Visualizations',
-    tags: ['Product', 'Data Platform', 'EdTech'],
+    title: 'Analytics Platform Rebuild',
+    tags: ['Nuxt', 'Vue', 'PHP', 'Data Visualization'],
     tone: 'teal',
     image: img('projects/analytics-visualizations.jpg'),
     description:
-      'Contributed development and led QA on an internal analytics visualization refactor. Helped define requirements and validated calculation logic for a platform that reconciles historical multi-year records with live role-based accounts.',
+      'A full rebuild of a company’s analytics and visualization system, moving it from a legacy PHP app to Nuxt. I was the lead QA engineer and a developer on the project.',
     highlights: [
-      'Contributed development alongside QA ownership for requirements and validation',
-      'Helped define how historical and live account state should be joined for accurate reporting',
-      'Validated calculation logic with Product Engineering against operational edge cases',
+      'Planned and ran all testing for the rebuild, and checked the new calculations against the old system',
+      'Built features, and found and fixed legacy bugs and data inconsistencies',
+      'Worked alongside a senior engineer through a large refactor',
     ],
   },
   {

@@ -45,7 +45,7 @@ export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
       {'demo' in article && (
         <nav aria-label="Related to this article" className="explore-actions">
           <Link className="portfolio-pill explore-primary" to={demoHref(article.demo)}>Try interactive demo</Link>
-          <Link to={`/projects/${article.project}`}>Project case study</Link>
+          <Link to={`/projects/${article.project}`}>View the project</Link>
           <span>Course · {article.course}</span>
         </nav>
       )}
