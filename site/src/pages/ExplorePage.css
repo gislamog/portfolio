@@ -4,7 +4,6 @@
   outline-offset: 3px;
 }
 
-.explore-index { max-width: 82rem; }
 
 .explore-lead {
   display: grid;
@@ -241,7 +240,6 @@
   grid-template-rows: auto minmax(0, 1fr);
   gap: 0.45rem;
   height: 100%;
-  max-width: 82rem;
 }
 
 .explore-workspace .portfolio-section-intro { margin: 0; }

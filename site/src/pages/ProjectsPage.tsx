@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { FiArrowLeft, FiArrowRight, FiChevronDown, FiMaximize2, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiBriefcase, FiChevronDown, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { experience, jobId } from '../data/experience';
 import { demoHref, projectHref, projects, requestAccessHref, type Project } from '../data/projects';
 import { projectStudies } from '../data/projectStudies';
 import { ProjectGalleryPreview } from './ProjectGalleryPreview';
+import { TagPill } from '../components/technologyIcons';
 import { getExperiment, experiments } from '../data/explore';
 import './ProjectsPage.css';
 
@@ -16,7 +18,11 @@ const gallery = [
   { id: 'mcs-kmeans', description: 'Explore how centroid initialization changes the clusters a model finds.', tags: ['Python', 'Clustering'] },
   { id: 'mcs-crypto', description: 'Small experiments with hashing, RSA encryption, and hiding messages in images.', tags: ['C#', 'RSA', 'Hashing'] },
 ];
-const archive = projects.filter(({ id }) => id !== featured.id && !gallery.some((entry) => entry.id === id));
+const workProjects = new Set(['academic-quintiles', 'departmental-data', 'analytics-viz', 'git-worktrees']);
+const diagramProjects = new Set(['git-worktrees', 'capstone']);
+const shown = (id: string) => id === featured.id || gallery.some((entry) => entry.id === id);
+const moreWork = projects.filter(({ id }) => workProjects.has(id) && !shown(id));
+const archive = projects.filter(({ id }) => !workProjects.has(id) && !shown(id));
 
 const screenshotCaptions: Record<string, string[]> = {
   'academic-quintiles': ['Selectivity by Quintiles overview', 'Selectivity filters applied to the charts', 'Quintile application details'],
@@ -40,7 +46,9 @@ function useProjectHashTarget() {
   }, [hash, key]);
 }
 
-function ProjectActions({ project }: { project: Project }) {
+const workRoleId = jobId(experience[0]);
+
+function ProjectActions({ project, fromWork }: { project: Project; fromWork: boolean }) {
   const accessHref = requestAccessHref(project);
   const liveDemo = project.demoId && getExperiment(project.demoId);
   return (
@@ -49,49 +57,58 @@ function ProjectActions({ project }: { project: Project }) {
       {liveDemo && <Link className="portfolio-pill" to={demoHref(liveDemo)}>Try {experiments[liveDemo].title}</Link>}
       {projectStudies[project.id]?.report && <Link className="portfolio-pill" to="/explore/mcs-portfolio">Read MCS report</Link>}
       {accessHref && <Link className="portfolio-pill" to={accessHref}>Request repository access</Link>}
-      {project.id === 'analytics-viz' && <Link className="portfolio-pill" to="/experience">Related experience</Link>}
+      {workProjects.has(project.id) && (fromWork
+        ? <Link className="portfolio-pill" to="/projects">Browse all projects <FiArrowRight aria-hidden="true" /></Link>
+        : <Link className="portfolio-pill" to={`/experience#${workRoleId}`}><FiBriefcase aria-hidden="true" /> See the EdTech role on the Work page</Link>)}
     </div>
   );
 }
+
+const SLIDE_MS = 5000;
 
 function ProjectMedia({ project }: { project: Project }) {
   const captions = screenshotCaptions[project.id];
   const screenshots = project.images ?? (project.image ? [project.image] : []);
   const [index, setIndex] = useState(project.id === 'piano-pogo' ? 1 : 0);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [paused, setPaused] = useState(false);
+  const count = screenshots.length;
+  const step = (delta: number) => setIndex((i) => (i + delta + count) % count);
 
-  if (captions && screenshots.length) {
+  useEffect(() => {
+    if (paused || count < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => setIndex((i) => (i + 1) % count), SLIDE_MS);
+    return () => clearInterval(timer);
+  }, [paused, count, index]);
+
+  if (captions && count) {
     return (
       <figure className="projects-media">
-        <button className="projects-image-button" type="button" aria-label={`Enlarge ${captions[index]}`} onClick={() => dialog.current?.showModal()}>
-          <img loading="lazy" src={screenshots[index]} alt={captions[index]} />
-          <FiMaximize2 aria-hidden="true" />
-        </button>
-        <figcaption aria-live="polite">{captions[index]}</figcaption>
-        {screenshots.length > 1 && (
-          <div className="projects-gallery-controls" aria-label="Choose screenshot" role="group">
-            {captions.map((caption, i) => (
-              <button key={caption} type="button" aria-label={caption} aria-pressed={index === i} onClick={() => setIndex(i)}>{i + 1}</button>
+        <div className="projects-carousel" aria-roledescription="carousel" aria-label={`${project.title} screenshots`}
+          onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+          <div className="projects-carousel-track">
+            {screenshots.map((src, i) => (
+              <img key={src} src={src} alt={captions[i]} aria-hidden={i !== index} data-active={i === index || undefined}
+                loading={i === index ? 'eager' : 'lazy'} />
             ))}
           </div>
-        )}
-        <dialog ref={dialog} className="projects-image-dialog" aria-label={`${project.title} screenshots`}>
-          <button type="button" aria-label="Close screenshot" onClick={() => dialog.current?.close()}><FiX aria-hidden="true" /></button>
-          <img loading="lazy" src={screenshots[index]} alt={captions[index]} />
-          <div className="projects-dialog-caption">
-            {screenshots.length > 1 && (
-              <button type="button" aria-label="Previous screenshot" onClick={() => setIndex((i) => (i + screenshots.length - 1) % screenshots.length)}>
-                <FiArrowLeft aria-hidden="true" />
+          {count > 1 && (
+            <>
+              <button className="projects-carousel-arrow projects-carousel-arrow--prev" type="button" aria-label="Previous screenshot" onClick={() => step(-1)}>
+                <FiChevronLeft aria-hidden="true" />
               </button>
-            )}
-            <span aria-live="polite">{captions[index]} ({index + 1} of {screenshots.length})</span>
-            {screenshots.length > 1 && (
-              <button type="button" aria-label="Next screenshot" onClick={() => setIndex((i) => (i + 1) % screenshots.length)}>
-                <FiArrowRight aria-hidden="true" />
+              <button className="projects-carousel-arrow projects-carousel-arrow--next" type="button" aria-label="Next screenshot" onClick={() => step(1)}>
+                <FiChevronRight aria-hidden="true" />
               </button>
-            )}
-          </div>
-        </dialog>
+              <div className="projects-carousel-dots" role="group" aria-label="Choose screenshot">
+                {captions.map((caption, i) => (
+                  <button key={caption} type="button" aria-label={caption} aria-pressed={index === i} onClick={() => setIndex(i)} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <figcaption aria-live="polite">{captions[index]}</figcaption>
       </figure>
     );
   }
@@ -131,7 +148,7 @@ function ProjectMedia({ project }: { project: Project }) {
 }
 
 function ProjectTags({ project }: { project: Project }) {
-  return <ul className="projects-tags" aria-label="Technologies and topics">{project.tags.map((tag) => <li className="portfolio-pill portfolio-pill--static" key={tag}>{tag}</li>)}</ul>;
+  return <ul className="projects-tags" aria-label="Technologies and topics">{project.tags.map((tag) => <TagPill tag={tag} key={tag} />)}</ul>;
 }
 
 function GalleryCard({ project, description, tags }: {
@@ -149,11 +166,11 @@ function GalleryCard({ project, description, tags }: {
         <h3 id={`${project.id}-title`}>{project.title}</h3>
         <p>{description}</p>
         <ul className="projects-tags" aria-label="Technologies and topics">
-          {tags.map((tag) => <li className="portfolio-pill portfolio-pill--static" key={tag}>{tag}</li>)}
+          {tags.map((tag) => <TagPill tag={tag} key={tag} />)}
         </ul>
         <div className="projects-card-actions">
-          <Link className="projects-card-link" to={`/projects/${project.id}`} aria-label={`View case study: ${project.title}`}>
-            View case study <FiArrowRight aria-hidden="true" />
+          <Link className="projects-card-link" to={`/projects/${project.id}`} aria-label={`View project: ${project.title}`}>
+            View project <FiArrowRight aria-hidden="true" />
           </Link>
           {demo && <Link className="projects-demo-link" to={demoHref(demo)} aria-label={`Try demo: ${project.title}`}>Try demo</Link>}
           {project.liveUrl && <a className="projects-demo-link" href={project.liveUrl}>Play game</a>}
@@ -177,14 +194,14 @@ export function ProjectsPage() {
           <div className="projects-opening-feature">
             <p className="projects-feature-label">Featured project</p>
             <h2 id={`${featured.id}-title`}>{featured.title}</h2>
-            <p>A production dashboard that compares application, admission, and enrollment patterns across GPA quintiles.</p>
+            <p>{featured.description}</p>
             <ProjectTags project={featured} />
           </div>
         </div>
         <article className="portfolio-card projects-featured" id={featured.id} tabIndex={-1} aria-labelledby={`${featured.id}-title`}>
-          <Link className="projects-featured-link" to={`/projects/${featured.id}`} aria-label={`View case study: ${featured.title}`}>
+          <Link className="projects-featured-link" to={`/projects/${featured.id}`} aria-label={`View project: ${featured.title}`}>
             <ProjectGalleryPreview project={featured} />
-            <span>View case study <FiArrowRight aria-hidden="true" /></span>
+            <span>View project <FiArrowRight aria-hidden="true" /></span>
           </Link>
         </article>
       </div>
@@ -196,6 +213,21 @@ export function ProjectsPage() {
             <GalleryCard key={id} project={projects.find((project) => project.id === id)!} description={description} tags={tags} />
           ))}
         </div>
+      </section>
+
+      <section className="projects-section" aria-labelledby="more-work-title">
+        <h2 id="more-work-title">More work projects</h2>
+        <ul className="projects-work-list">
+          {moreWork.map((project) => (
+            <li key={project.id}>
+              <Link id={project.id} to={`/projects/${project.id}`}>
+                <strong>{project.title}</strong>
+                <span>{project.description}</span>
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <details className="projects-more" id="more-projects" tabIndex={-1}>
@@ -214,6 +246,9 @@ export function ProjectsPage() {
 
 export function ProjectStudyPage() {
   const { projectId } = useParams();
+  const { state } = useLocation();
+  const from = (state as { from?: string; role?: string } | null) ?? {};
+  const fromWork = from.from === 'work';
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -222,43 +257,49 @@ export function ProjectStudyPage() {
   const study = project ? projectStudies[project.id] : undefined;
 
   if (!project) {
-    return <section className="portfolio-content projects-page"><h1>Case study unavailable</h1><Link className="portfolio-pill" to="/projects">Browse projects</Link></section>;
+    return <section className="portfolio-content projects-page"><h1>Project not found</h1><Link className="portfolio-pill" to="/projects">Browse projects</Link></section>;
   }
 
+  const hasMedia = !!(project.images?.length || project.image || diagramProjects.has(project.id));
+
   return (
-    <article className="portfolio-content projects-page projects-study">
-      <Link className="projects-back" to={projectHref(project.id)}><FiArrowLeft aria-hidden="true" /> Back to Projects</Link>
-      <header className="portfolio-section-intro">
-        <p className="portfolio-eyebrow">Engineering Case Study</p>
+    <article className={`portfolio-content projects-page projects-study projects-study-layout${hasMedia ? '' : ' projects-study-layout--text'}`}>
+      <p className="projects-study-crumb">
+        {fromWork
+          ? <Link className="projects-back" to={`/experience#${from.role ?? workRoleId}`}><FiArrowLeft aria-hidden="true" /> Back to Work</Link>
+          : <Link className="projects-back" to={projectHref(project.id)}><FiArrowLeft aria-hidden="true" /> Back to Projects</Link>}
+        <span className="portfolio-eyebrow">{workProjects.has(project.id) ? 'Work project' : 'Project'}</span>
+      </p>
+      <header className="portfolio-section-intro projects-study-header">
         <h1 ref={heading} tabIndex={-1}>{project.title}</h1>
         <p className="portfolio-summary">{study?.summary ?? project.description}</p>
+        <ProjectTags project={project} />
       </header>
-      <div className={`portfolio-card projects-study-overview${project.images?.length || project.image ? "" : " projects-study-overview--text"}`}>
-        <div>
+      <div className="portfolio-card projects-study-body">
           {study ? (
             <>
-              <h2>My contribution</h2>
-              <p>{study.role}</p>
+              <section>
+                <h2>My role</h2>
+                <p>{study.role}</p>
+              </section>
+              {study.sections.map(({ title, text }) => (
+                <section key={title}>
+                  <h2>{title}</h2>
+                  <p>{text}</p>
+                </section>
+              ))}
             </>
           ) : (
-            <>
-              <h2>Project highlights</h2>
+            <section>
+              <h2>Highlights</h2>
               <ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-            </>
-          )}
-          <ProjectTags project={project} />
-          <ProjectActions project={project} />
-        </div>
-        <ProjectMedia key={project.id} project={project} />
-      </div>
-      {study && (
-        <div className="projects-study-sections">
-          {study.sections.map(({ title, text }) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <p>{text}</p>
             </section>
-          ))}
+          )}
+          <ProjectActions project={project} fromWork={fromWork} />
+      </div>
+      {hasMedia && (
+        <div className="projects-study-aside">
+          <ProjectMedia key={project.id} project={project} />
         </div>
       )}
     </article>

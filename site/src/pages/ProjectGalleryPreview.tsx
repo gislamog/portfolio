@@ -83,7 +83,7 @@ export function ProjectGalleryPreview({ project }: { project: Project }) {
       const featured = project.id === 'academic-quintiles';
       preview = <img
         src={project.images?.[piano ? 1 : 0] ?? project.image}
-        alt={featured ? 'EdTech dashboard with stacked bars comparing applications, admissions, and enrollments by GPA quintile' : piano ? 'Colorful Piano Pogo lesson roadmap' : 'Nash Healthcare Consulting application home screen'}
+        alt={featured ? 'Admissions dashboard with stacked bars comparing applications, admissions, and enrollments by GPA quintile' : piano ? 'Colorful Piano Pogo lesson roadmap' : 'Nash Healthcare Consulting application home screen'}
         fetchPriority={featured ? 'high' : 'auto'}
         decoding="async"
       />;

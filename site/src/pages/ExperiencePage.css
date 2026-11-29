@@ -1,10 +1,7 @@
 .portfolio-work .app-viewport > main {
   --work-top: clamp(1.65rem, 3.8vw, 3.6rem);
-  padding-inline: clamp(1rem, 4.9vw, 5rem);
   padding-block-start: var(--work-top);
 }
-
-.work-page { max-width: 96rem; }
 
 .work-layout {
   display: grid;
@@ -40,7 +37,7 @@
 
 .work-intro .portfolio-summary::before { content: none; }
 
-.work-timeline, .work-stack, .work-metrics {
+.work-timeline, .work-stack {
   list-style: none;
   padding: 0;
   color: inherit;
@@ -62,10 +59,17 @@
   inset-inline-start: var(--thread-x);
 }
 
+/* The thread runs past the first and last roles and fades out, so it always
+   reads as continuing and the marker's glow never overshoots a hard end. */
+.work-timeline {
+  --thread-tail: 1.8rem;
+}
+
 .work-timeline::before {
-  inset-block: var(--thread-start, 2rem) var(--thread-end, 2rem);
+  inset-block: calc(var(--thread-start, 2rem) - var(--thread-tail)) calc(var(--thread-end, 2rem) - var(--thread-tail));
   width: 1px;
-  background: rgb(222 211 228 / 43%);
+  background: linear-gradient(transparent, rgb(222 211 228 / 43%) var(--thread-tail),
+    rgb(222 211 228 / 43%) calc(100% - var(--thread-tail)), transparent);
 }
 
 .work-timeline > li { position: relative; margin: 0; min-width: 0; }
@@ -206,37 +210,6 @@
   font-size: 0.78rem;
 }
 
-.work-metrics > li { margin: 0; }
-
-.work-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.35rem;
-  margin: 0;
-}
-
-.work-metrics li {
-  padding: 0.48rem 0.62rem;
-  border-radius: 0.55rem;
-  background: rgb(255 224 209 / 7%);
-}
-
-.work-metrics strong {
-  display: block;
-  color: var(--interior-peach);
-  font-size: 1.18rem;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.work-metrics span {
-  display: block;
-  margin-block-start: 0.18rem;
-  font-size: 0.82rem;
-  color: var(--interior-muted);
-  line-height: 1.25;
-}
-
 .work-selected {
   border-block-start: 1px solid var(--interior-line);
   padding-block-start: 0.9rem;
@@ -267,6 +240,8 @@
   line-height: 1.45;
 }
 
+.work-case-studies section:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .work-case-studies p { margin: 0; }
 
 .work-case-studies h4 {
@@ -287,6 +262,48 @@
 }
 
 .work-case-studies strong { color: #fcf2eb; }
+
+.work-focus-logo {
+  flex: none;
+  align-self: flex-start;
+  width: 1.15em;
+  height: 1.15em;
+  margin-block-start: 0.05em;
+  object-fit: contain;
+}
+
+.work-focus-points {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.work-focus-points li { margin: 0; }
+.work-focus-points li::marker { color: var(--interior-peach); }
+
+.work-focus-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-start: auto;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid var(--interior-line);
+}
+
+.work-case-studies .work-focus-links-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-basis: 100%;
+  color: var(--interior-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.work-focus-links-label svg { color: var(--interior-peach); }
 
 .work-inline-brand { white-space: nowrap; }
 
@@ -330,7 +347,6 @@
 @media (max-width: 620px) {
   .work-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-timeline-link { min-height: 3.15rem; padding: 0.42rem 0.5rem; }
-  .work-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-case-studies { grid-template-columns: minmax(0, 1fr); }
   .work-role-heading { grid-template-columns: auto minmax(0, 1fr); }
   .work-current-status { grid-column: 2; justify-self: start; }

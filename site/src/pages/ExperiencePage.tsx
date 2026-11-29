@@ -1,19 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FiActivity, FiBarChart2, FiCheckCircle, FiArrowRight, FiTool } from 'react-icons/fi';
-import { SiPosthog } from 'react-icons/si';
-import { experience, jobId } from '../data/experience';
-import { projectHref } from '../data/projects';
+import { FiBarChart2, FiArrowRight, FiFolder, FiRefreshCw, FiTool } from 'react-icons/fi';
+import playwrightLogo from '../assets/brands/playwright.png';
+import { TagPill } from '../components/technologyIcons';
+import { experience, jobId, type FocusArea } from '../data/experience';
 import './ExperiencePage.css';
 
 const roleIds = experience.map(jobId);
-
-const metrics = [
-  { value: '1,700+', label: 'Playwright tests' },
-  { value: '78', label: 'Selectivity by Quintiles tests' },
-  { value: '14,875', label: 'Applications validated' },
-  { value: '8', label: 'Analytics visualization refactors' },
-];
 
 function WorkImage({ image }: { image: string }) {
   return (
@@ -28,61 +21,40 @@ function WorkImage({ image }: { image: string }) {
   );
 }
 
-function SelectedWork() {
+const focusIcons = { analytics: FiBarChart2, rebuild: FiRefreshCw, tooling: FiTool };
+
+function FocusIcon({ icon }: { icon: FocusArea['icon'] }) {
+  if (icon === 'testing') return <img className="work-focus-logo" src={playwrightLogo} alt="" />;
+  const Icon = focusIcons[icon];
+  return <Icon aria-hidden="true" />;
+}
+
+function FocusAreas({ areas }: { areas: FocusArea[] }) {
   return (
-    <section className="work-selected" id="edtech-engineering" tabIndex={-1} aria-labelledby="work-selected-title">
-      <h3 id="work-selected-title">Selected engineering work</h3>
+    <section className="work-selected" aria-labelledby="work-focus-title">
+      <h3 id="work-focus-title">What I work on</h3>
       <div className="work-case-studies">
-        <section>
-          <h4><FiBarChart2 aria-hidden="true" /> Feature development and technical ownership</h4>
-          <p>
-            Led <strong>Selectivity by Quintiles</strong> from requirements through release with leadership,
-            Product, and Support. The feature groups applications, admissions, and enrollments by selectivity and GPA quintile.
-          </p>
-          <p>
-            Built a <strong>custom chart</strong> pairing stacked bars with GPA and course-rigor ranges.
-            Selectivity filters dim unmatched bars while the detail table applies all filters.
-            Source-data validation uncovered <strong>two handoff errors</strong>.
-          </p>
-          <Link className="portfolio-pill work-project-link" to={projectHref('academic-quintiles')}>View the Selectivity by Quintiles project <FiArrowRight aria-hidden="true" /></Link>
-        </section>
-        <section>
-          <h4><FiCheckCircle aria-hidden="true" /> Test automation and quality engineering</h4>
-          <p>
-            Made multi-user tests repeatable with separate sign-ins and isolated data.
-            Internal APIs reset test organizations without direct database access.
-            Plan Sharing tests caught <strong>12 defects</strong> before release.
-          </p>
-          <p>
-            Tested Selectivity by Quintiles calculations, filters, expansion controls, and table behavior.
-            Checked the browser results against application records.
-          </p>
-        </section>
-        <section>
-          <h4><FiActivity aria-hidden="true" /> Production debugging across the stack</h4>
-          <p>
-            Traced rendering errors, type mismatches, and data mutations through the UI, API, and database using
-            <strong className="work-inline-brand"><SiPosthog aria-hidden="true" />PostHog</strong> replays, code review, and local reproduction.
-            Fixed crashes caused by incomplete student data and verified deployments with live SQL queries.
-          </p>
-          <p>
-            Shipped counselor-facing features and implemented redirects during the EdTech migration to Nuxt.
-          </p>
-        </section>
-        <section>
-          <h4><FiTool aria-hidden="true" /> Developer tooling for parallel branches</h4>
-          <p>
-            Built a <strong>Bash CLI</strong> that assigns each Git worktree a hostname and port.
-            It generates proxy routes and Docker bind mounts so branches can run side by side.
-          </p>
-          <Link className="portfolio-pill work-project-link" to={projectHref('git-worktrees')}>View the Git worktree tooling project <FiArrowRight aria-hidden="true" /></Link>
-        </section>
+        {areas.map(({ icon, title, text, points, links }) => (
+          <section key={title}>
+            <h4><FocusIcon icon={icon} /> {title}</h4>
+            <p>{text}</p>
+            {points && <ul className="work-focus-points">{points.map((point) => <li key={point}>{point}</li>)}</ul>}
+            {links && (
+              <div className="work-focus-links">
+                <p className="work-focus-links-label"><FiFolder aria-hidden="true" /> More in Projects</p>
+                {links.map(({ to, label }) => (
+                  <Link className="portfolio-pill work-project-link" to={to} key={to} state={{ from: 'work', role: roleIds[0] }}>
+                    {label} <FiArrowRight aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
       </div>
     </section>
   );
 }
-
-const currentTechnologies = ['Nuxt', 'Vue', 'Playwright', 'PHP', 'Docker'];
 
 function formatPeriod(period: string) {
   return period.replace(' to ', ' – ');
@@ -200,9 +172,9 @@ export function ExperiencePage() {
       <div className="work-layout">
         <aside className="work-sidebar" aria-label="Work experience">
           <header className="portfolio-section-intro work-intro">
-            <p className="portfolio-eyebrow">Work Experience</p>
+            <p className="portfolio-eyebrow">Experience</p>
             <h1>Work</h1>
-            <p className="portfolio-summary">Software development, QA, and production engineering across analytics and education.</p>
+            <p className="portfolio-summary">Full-stack development and test automation, most recently on an analytics platform for schools.</p>
           </header>
           <nav aria-label="Experience timeline">
             <ol className="work-timeline" ref={timeline}>
@@ -227,7 +199,7 @@ export function ExperiencePage() {
           {experience.map((job, index) => {
             const id = roleIds[index];
             const current = index === 0;
-            const technologies = current ? currentTechnologies : job.stack?.filter((tech) => tech !== 'ASU');
+            const technologies = job.stack;
             return (
               <article className="portfolio-card work-role-card" id={id} tabIndex={-1} key={id}
                 aria-labelledby={`${id}-title`} data-active={activeRole === index || undefined}>
@@ -240,26 +212,18 @@ export function ExperiencePage() {
                   </div>
                   {current && <span className="portfolio-pill portfolio-pill--static work-current-status">Current</span>}
                 </header>
-                {current ? (
-                  <>
-                    <p className="work-overview">I build and validate EdTech features that support college counselors and reporting teams.</p>
-                    <ul className="work-metrics" aria-label="Engineering outcomes">
-                      {metrics.map(({ value, label }) => (
-                        <li key={label}><strong>{value}</strong><span>{label}</span></li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
+                <p className="work-overview">{job.summary}</p>
+                {!!job.highlights?.length && (
                   <ul className="work-history-highlights">
                     {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
                 )}
                 {!!technologies?.length && (
                   <ul className="work-stack" aria-label="Technologies">
-                    {technologies.map((tech) => <li className="portfolio-pill portfolio-pill--static" key={tech}>{tech}</li>)}
+                    {technologies.map((tech) => <TagPill tag={tech} key={tech} />)}
                   </ul>
                 )}
-                {current && <SelectedWork />}
+                {job.focus && <FocusAreas areas={job.focus} />}
               </article>
             );
           })}

@@ -7,18 +7,36 @@ export interface ProjectStudy {
 
 export const projectStudies: Record<string, ProjectStudy> = {
   'academic-quintiles': {
-    summary: 'A EdTech analytics feature that compares applications, admissions, and enrollments across college selectivity bands and weighted GPA quintiles.',
-    role: 'Technical lead from requirements through release, working with leadership, Product, and Support.',
+    summary: 'An admissions analytics feature that shows schools how students with similar academic records did at colleges of different selectivity.',
+    role: 'I worked with leadership, product, and support to define what counselors needed to learn from the data, then led development of the feature.',
     sections: [
-      { title: 'From design handoff to a reporting feature', text: 'The feature needed to show three distributions alongside a 13-column application detail table. I led requirements and design discussions and checked the proposed selectivity bands against the source category data. That review found two handoff errors, including swapped admit-rate ranges.' },
-      { title: 'Why I built a custom chart', text: 'Existing Chart.js components could not accommodate the required layout of stacked bars alongside weighted GPA and course-rigor ranges for each quintile. I built a DOM-based chart with room for both the distributions and their academic context.' },
-      { title: 'Two ways to filter the same data', text: 'A selectivity filter dims chart segments so the full distribution remains visible for comparison. The application-level table uses all active filters to show only matching records. That distinction keeps the charts useful for context and the table useful for inspection.' },
-      { title: 'Validation at production scale', text: 'I wrote 78 Playwright end-to-end tests for calculations, shared filters, expansion controls, and the detail table. A final whole-feature review uncovered 14 integration defects missed during task-level reviews. I verified the visualization in the browser against a cohort of 14,875 applications.' },
+      { title: 'Compare similar students', text: 'I grouped students with similar academic records so users could see how they fared at colleges with different levels of selectivity.' },
+      { title: 'Keep the bigger picture in view', text: 'Users can focus on a group of colleges while still seeing the overall pattern, then look at the individual records behind the results.' },
+      { title: 'Check the results', text: 'I checked the design against the source data and validated the finished view against the original application records.' },
+    ],
+  },
+  'departmental-data': {
+    summary: 'Admissions reporting for individual schools and programs within a university, built into an analytics platform for high school counselors.',
+    role: 'I owned the feature from the filter through every view that uses it: charts, results tables, admission statistics, and CSV export.',
+    sections: [
+      { title: 'Answer a more specific question', text: 'Counselors could see how their students did at a university overall. At universities that admit by school or program, they also needed to know how students did when applying to one program, such as engineering. I added a department filter and carried the selection through the chart, results table, statistics, and export, including how it behaves when a counselor switches between saved groups of colleges.' },
+      { title: 'Handle data that does not map cleanly', text: 'Some imported applications name a college and major that have not been mapped to a department yet. I analyzed the existing data and designed a layered fallback that matches each one to the right university, so it still counts toward that university’s totals and appears under “No department.” It resolved all 719 unmapped names in a real import, and a final catch-all handles new data that does not match any known pattern. The fallback lives only in the interface, so as soon as an official mapping is added to the database, the view picks it up automatically.' },
+      { title: 'Keep the numbers comparable', text: 'When a program does not have enough data, the view falls back to university-wide statistics. Related figures always come from the same population, so counselors are never comparing a program rate against a university rate by accident.' },
+      { title: 'Test before it ships', text: 'I added 72 Vitest unit tests, verified the database change in a test environment, and checked the layout at four screen widths in Chromium and Firefox. I also demoed the feature to the team that supports schools.' },
+    ],
+  },
+  'analytics-viz': {
+    summary: 'A full rebuild of a company’s analytics and visualization system, moving it from a legacy PHP app to Nuxt.',
+    role: 'I led QA and built features on the project, working alongside the senior developer who led the rebuild.',
+    sections: [
+      { title: 'Own quality for the whole rebuild', text: 'I planned and ran all of the testing for the project and checked that the rebuilt charts and calculations matched the old system, including the edge cases real accounts run into.' },
+      { title: 'Build and fix along the way', text: 'Alongside testing, I built features, and found and fixed legacy bugs and data inconsistencies.' },
+      { title: 'Learn from a large refactor', text: 'Working next to a senior engineer through a rebuild of this size gave me a close look at how a large migration is planned and carried out.' },
     ],
   },
   'git-worktrees': {
     summary: 'A Bash CLI that lets several branches of an application run locally at once, each through its own hostname and port.',
-    role: 'Built the CLI and automated local routing, container mounts, and worktree setup.',
+    role: 'I built the CLI and automated local routing, container mounts, and worktree setup.',
     sections: [
       { title: 'Make parallel checkouts runnable', text: 'Checking out multiple branches is only part of running them in parallel. Each branch also needs a hostname, upstream port, and checkout path. I put those details under the same CLI so branch setup did not depend on manually editing proxy configuration.' },
       { title: 'Route each branch to its own environment', text: 'Caddy handles frontends that do not execute PHP, while nginx serves PHP applications. The CLI generates nginx configuration fragments that Docker Compose bind-mounts into the container. nginx can then reload its routes without hardcoded paths for each branch.' },

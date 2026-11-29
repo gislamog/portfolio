@@ -40,7 +40,7 @@ try {
   const { projects } = await server.ssrLoadModule('/src/data/projects.ts');
   const { ExploreArticleDocument } = await server.ssrLoadModule('/src/pages/ExploreArticleDocument.tsx');
   const routeShells = [
-    ['experience', 'Work', 'Software development, QA, and production engineering across analytics and education.'],
+    ['experience', 'Work', 'Full-stack development and test automation, most recently on an analytics platform for schools.'],
     ['education', 'Education', 'Graduate computer science, software engineering, and technical areas of focus.'],
     ['education/mcs-portfolio', exploreArticles['mcs-portfolio'].title, exploreArticles['mcs-portfolio'].description],
     ['education/big-data', exploreArticles['big-data-cert'].title, exploreArticles['big-data-cert'].description],
