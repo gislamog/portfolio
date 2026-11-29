@@ -6,7 +6,8 @@ import { demoHref, projectHref, projects, requestAccessHref, type Project } from
 import { projectStudies } from '../data/projectStudies';
 import { ProjectGalleryPreview } from './ProjectGalleryPreview';
 import { TagPill } from '../components/technologyIcons';
-import { getExperiment, experiments } from '../data/explore';
+import { educationDocuments, getExperiment, experiments } from '../data/explore';
+import { BackLink, backState } from '../components/BackLink';
 import './ProjectsPage.css';
 
 const featured = projects.find(({ id }) => id === 'academic-quintiles')!;
@@ -51,11 +52,12 @@ const workRoleId = jobId(experience[0]);
 function ProjectActions({ project, fromWork }: { project: Project; fromWork: boolean }) {
   const accessHref = requestAccessHref(project);
   const liveDemo = project.demoId && getExperiment(project.demoId);
+  const fromProject = backState(`/projects/${project.id}`, project.title);
   return (
     <div className="projects-actions">
       {project.liveUrl && <a className="portfolio-pill" href={project.liveUrl}>Visit {project.title}</a>}
-      {liveDemo && <Link className="portfolio-pill" to={demoHref(liveDemo)}>Try {experiments[liveDemo].title}</Link>}
-      {projectStudies[project.id]?.report && <Link className="portfolio-pill" to="/explore/mcs-portfolio">Read MCS report</Link>}
+      {liveDemo && <Link className="portfolio-pill" to={demoHref(liveDemo)} state={fromProject}>Try {experiments[liveDemo].title}</Link>}
+      {projectStudies[project.id]?.report && <Link className="portfolio-pill" to={educationDocuments['mcs-portfolio']} state={fromProject}>Read MCS report</Link>}
       {accessHref && <Link className="portfolio-pill" to={accessHref}>Request repository access</Link>}
       {workProjects.has(project.id) && (fromWork
         ? <Link className="portfolio-pill" to="/projects">Browse all projects <FiArrowRight aria-hidden="true" /></Link>
@@ -172,7 +174,7 @@ function GalleryCard({ project, description, tags }: {
           <Link className="projects-card-link" to={`/projects/${project.id}`} aria-label={`View project: ${project.title}`}>
             View project <FiArrowRight aria-hidden="true" />
           </Link>
-          {demo && <Link className="projects-demo-link" to={demoHref(demo)} aria-label={`Try demo: ${project.title}`}>Try demo</Link>}
+          {demo && <Link className="projects-demo-link" to={demoHref(demo)} state={backState(projectHref(project.id), 'Projects')} aria-label={`Try demo: ${project.title}`}>Try demo</Link>}
           {project.liveUrl && <a className="projects-demo-link" href={project.liveUrl}>Play game</a>}
         </div>
       </div>
@@ -267,7 +269,7 @@ export function ProjectStudyPage() {
       <p className="projects-study-crumb">
         {fromWork
           ? <Link className="projects-back" to={`/experience#${from.role ?? workRoleId}`}><FiArrowLeft aria-hidden="true" /> Back to Work</Link>
-          : <Link className="projects-back" to={projectHref(project.id)}><FiArrowLeft aria-hidden="true" /> Back to Projects</Link>}
+          : <BackLink className="projects-back" fallback={{ to: projectHref(project.id), label: 'Projects' }} />}
         <span className="portfolio-eyebrow">{workProjects.has(project.id) ? 'Work project' : 'Project'}</span>
       </p>
       <header className="portfolio-section-intro projects-study-header">

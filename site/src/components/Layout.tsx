@@ -71,8 +71,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
   const isHome = route === '/';
   const isWork = route === '/experience';
-  const background = isWork ? 'work' : route === '/education' ? 'education' : 'city';
-  const isInterior = route === '/contact' || route === '/education' || route === '/projects' || route.startsWith('/projects/') || route === '/explore' || route.startsWith('/explore/');
+  const isEducation = route === '/education' || route.startsWith('/education/');
+  const background = isWork ? 'work' : isEducation ? 'education' : 'city';
+  const isInterior = route === '/contact' || isEducation || route === '/projects' || route.startsWith('/projects/') || route === '/explore' || route.startsWith('/explore/');
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
 
   return (
