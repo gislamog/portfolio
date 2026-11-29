@@ -35,6 +35,16 @@ export const exploreArticles = {
 };
 
 export type ExploreArticleId = keyof typeof exploreArticles;
+
+/** Degree documents shown on the Education page, not in Explore. */
+export const educationDocuments = {
+  'mcs-portfolio': '/education/mcs-portfolio',
+  'big-data-cert': '/education/big-data',
+} as const satisfies Partial<Record<ExploreArticleId, string>>;
+
+export function educationDocumentHref(id: ExploreArticleId): string | undefined {
+  return (educationDocuments as Partial<Record<ExploreArticleId, string>>)[id];
+}
 export const featuredExploreArticles = ['kmeans-initialization', 'robot-collision-prediction'] as const;
 
 export function getExploreArticle(id: string): ExploreArticleId | undefined {

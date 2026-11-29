@@ -1,7 +1,8 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { FiActivity, FiArrowLeft, FiCpu, FiPlay, FiX } from 'react-icons/fi';
-import { experiments, exploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
+import { educationDocumentHref, experiments, exploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
+import { BackLink } from '../components/BackLink';
 import { demoHref } from '../data/projects';
 import { ExploreArticleDocument } from './ExploreArticleDocument';
 import { ClusterPreview } from './ProjectGalleryPreview';
@@ -135,7 +136,7 @@ function ExperimentWorkspace({ id }: { id: ExperimentId }) {
     <div className="portfolio-content explore-page explore-workspace">
       <header className="portfolio-section-intro">
         <div className="explore-workspace-links">
-          <Link className="explore-back" to="/explore"><FiArrowLeft aria-hidden="true" /> Back to Explore</Link>
+          <BackLink className="explore-back" fallback={{ to: '/explore', label: 'Explore' }} />
           {'article' in experiment && <Link to={`/explore/${experiment.article}`}>Read the investigation</Link>}
         </div>
         <h1>{experiment.title}</h1>
@@ -161,6 +162,8 @@ export function ExplorePage() {
   const modalOpen = Boolean(articleId && isExploreModal(state));
   useExploreMetadata(metadata?.title ?? 'Explore', metadata?.description ?? exploreDescription);
 
+  const educationHref = articleId && educationDocumentHref(articleId);
+  if (educationHref) return <Navigate to={educationHref} replace />;
   if (experimentId) return <ExperimentWorkspace id={experimentId} />;
   if (articleId && !modalOpen) {
     return (

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { LearningMcsPortfolioArticle } from '../components/LearningMcsPortfolioArticle';
 import { LearningBigDataCertArticle } from '../components/LearningBigDataCertArticle';
-import { exploreArticles, type ExploreArticleId } from '../data/explore';
+import { educationDocuments, exploreArticles, type ExploreArticleId } from '../data/explore';
+import { backState } from '../components/BackLink';
 import { demoHref } from '../data/projects';
 
 function KMeansArticle() {
@@ -35,6 +36,7 @@ function RobotArticle() {
 
 export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
   const article = exploreArticles[id];
+  const fromArticle = backState(`/explore/${id}`, article.title);
   return (
     <article className="explore-reading">
       <header>
@@ -45,7 +47,7 @@ export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
       {'demo' in article && (
         <nav aria-label="Related to this article" className="explore-actions">
           <Link className="portfolio-pill explore-primary" to={demoHref(article.demo)}>Try interactive demo</Link>
-          <Link to={`/projects/${article.project}`}>View the project</Link>
+          <Link to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
           <span>Course · {article.course}</span>
         </nav>
       )}
@@ -54,7 +56,7 @@ export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
       {id === 'mcs-portfolio' && <LearningMcsPortfolioArticle includeTitle={false} />}
       {id === 'big-data-cert' && <LearningBigDataCertArticle includeTitle={false} />}
       {'demo' in article && (
-        <p className="explore-article-source">Full methods and results in the <Link to="/explore/mcs-portfolio">MCS Portfolio Report</Link>.</p>
+        <p className="explore-article-source">Full methods and results in the <Link to={educationDocuments['mcs-portfolio']} state={fromArticle}>MCS Portfolio Report</Link>.</p>
       )}
     </article>
   );

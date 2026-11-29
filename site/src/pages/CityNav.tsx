@@ -16,7 +16,7 @@ const links = [
 export function CityNav() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
-  const activeTab = (exploreRoutes.includes(route) || route.startsWith('/explore/')) ? '/explore' : route.startsWith('/projects/') ? '/projects' : route;
+  const activeTab = (exploreRoutes.includes(route) || route.startsWith('/explore/')) ? '/explore' : route.startsWith('/projects/') ? '/projects' : route.startsWith('/education/') ? '/education' : route;
   const glow = useRef<HTMLCanvasElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuId = useId();

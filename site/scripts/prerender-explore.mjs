@@ -36,14 +36,12 @@ async function writeRoute(route, title, description, body = '') {
 }
 
 try {
-  const { exploreArticles, experiments } = await server.ssrLoadModule('/src/data/explore.ts');
+  const { educationDocuments, exploreArticles, experiments } = await server.ssrLoadModule('/src/data/explore.ts');
   const { projects } = await server.ssrLoadModule('/src/data/projects.ts');
   const { ExploreArticleDocument } = await server.ssrLoadModule('/src/pages/ExploreArticleDocument.tsx');
   const routeShells = [
     ['experience', 'Work', 'Full-stack development and test automation, most recently on an analytics platform for schools.'],
-    ['education', 'Education', 'Graduate computer science, software engineering, and technical areas of focus.'],
-    ['education/mcs-portfolio', exploreArticles['mcs-portfolio'].title, exploreArticles['mcs-portfolio'].description],
-    ['education/big-data', exploreArticles['big-data-cert'].title, exploreArticles['big-data-cert'].description],
+    ['education', 'Education', 'A master’s in computer science, finished while working full time as a software engineer, built on a degree in software engineering.'],
     ['projects', 'Projects', 'Production features, independent applications, and interactive experiments.'],
     ['explore', 'Explore', 'Small experiments, curious questions, and things worth trying.'],
     ['contact', 'Contact', 'Get in touch with Gulsum Islamoglu.'],
@@ -56,20 +54,23 @@ try {
 
   for (const [route, title, description] of routeShells) await writeRoute(route, title, description);
 
+  // Degree documents live under Education; the rest are Explore articles.
   for (const [id, article] of Object.entries(exploreArticles)) {
-    const route = `explore/${id}`;
+    const educationPath = educationDocuments[id];
+    const route = educationPath ? educationPath.slice(1) : `explore/${id}`;
+    const [backPath, backLabel] = educationPath ? ['education', 'Education'] : ['explore', 'Explore'];
     const body = renderToStaticMarkup(React.createElement(
       StaticRouter,
       { basename: base, location: `${base}${route}` },
       React.createElement('main', null,
-        React.createElement('a', { href: `${base}explore`, className: 'explore-back' }, 'Back to Explore'),
+        React.createElement('a', { href: `${base}${backPath}`, className: 'explore-back' }, `Back to ${backLabel}`),
         React.createElement(ExploreArticleDocument, { id }),
       ),
     ));
     await writeRoute(route, article.title, article.description, body);
   }
   await copyFile(resolve(output, 'index.html'), resolve(output, '404.html'));
-  console.log(`Generated ${routeShells.length} route pages and prerendered ${Object.keys(exploreArticles).length} Explore articles.`);
+  console.log(`Generated ${routeShells.length} route pages and prerendered ${Object.keys(exploreArticles).length} articles.`);
 } finally {
   await server.close();
 }
