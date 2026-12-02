@@ -11,19 +11,27 @@ import { BackLink, backState } from '../components/BackLink';
 import './ProjectsPage.css';
 
 const featured = projects.find(({ id }) => id === 'academic-quintiles')!;
-const gallery = [
-  { id: 'piano-pogo', description: 'A colorful piano-learning game that turns note reading into lessons and mini-games.', tags: ['JavaScript', 'Music education'] },
-  { id: 'git-worktrees', description: 'Run parallel branches locally with isolated environments and automatic routing.', tags: ['Git', 'Docker', 'Bash'] },
-  { id: 'mcs-collision', description: 'Predict robot collisions from five distance sensors and a steering action.', tags: ['PyTorch', 'Machine learning'] },
-  { id: 'capstone', description: 'Replaced healthcare assessment documents and email with shared scheduling and role-based access.', tags: ['React', 'Spring Boot'] },
-  { id: 'mcs-kmeans', description: 'Explore how centroid initialization changes the clusters a model finds.', tags: ['Python', 'Clustering'] },
-  { id: 'mcs-crypto', description: 'Small experiments with hashing, RSA encryption, and hiding messages in images.', tags: ['C#', 'RSA', 'Hashing'] },
+type CardEntry = { id: string; description: string; tags: string[]; label?: string };
+
+// Index groups. Every card says what the project is, in the same voice.
+const workList = [
+  { id: 'departmental-data', description: 'Admissions reporting for a single school or program within a university, not only the university overall.' },
+  { id: 'analytics-viz', description: 'A rebuild of a company’s analytics system from a legacy PHP app to Nuxt, as lead QA and a developer.' },
+  { id: 'git-worktrees', description: 'A Bash CLI that runs several branches of a large app side by side, each with its own hostname and port.' },
+];
+// Personal and course projects share one gallery; each card's label says which it is.
+const otherProjects: CardEntry[] = [
+  { id: 'piano-pogo', label: 'Personal project', description: 'A piano-learning game for kids, with a lesson roadmap for reading notes, six mini games, and a daily challenge.', tags: ['JavaScript', 'Game'] },
+  { id: 'mcs-collision', description: 'A PyTorch model that predicts robot collisions from five distance sensors and a steering action.', tags: ['PyTorch', 'Machine Learning'] },
+  { id: 'mcs-kmeans', description: 'A comparison of K-Means seeding strategies on 300 points, with a browser demo that runs them side by side.', tags: ['Python', 'Clustering'] },
+  { id: 'capstone', description: 'A React and Spring Boot platform for a healthcare consulting client, replacing Word-and-email assessments with scheduling and role-based access.', tags: ['React', 'Spring Boot'] },
+  { id: 'mcs-crypto', description: 'Hashing, RSA encryption, and image steganography, rebuilt as small experiments.', tags: ['C#', 'RSA', 'Hashing'] },
 ];
 const workProjects = new Set(['academic-quintiles', 'departmental-data', 'analytics-viz', 'git-worktrees']);
 const diagramProjects = new Set(['git-worktrees', 'capstone']);
-const shown = (id: string) => id === featured.id || gallery.some((entry) => entry.id === id);
-const moreWork = projects.filter(({ id }) => workProjects.has(id) && !shown(id));
-const archive = projects.filter(({ id }) => !workProjects.has(id) && !shown(id));
+const shownIds = new Set([featured.id, ...workList.map(({ id }) => id), ...otherProjects.map(({ id }) => id)]);
+const archive = projects.filter(({ id }) => !shownIds.has(id));
+const byId = (id: string) => projects.find((project) => project.id === id)!;
 
 const screenshotCaptions: Record<string, string[]> = {
   'academic-quintiles': ['Selectivity by Quintiles overview', 'Selectivity filters applied to the charts', 'Quintile application details'],
@@ -153,11 +161,13 @@ function ProjectTags({ project }: { project: Project }) {
   return <ul className="projects-tags" aria-label="Technologies and topics">{project.tags.map((tag) => <TagPill tag={tag} key={tag} />)}</ul>;
 }
 
-function GalleryCard({ project, description, tags }: {
+function GalleryCard({ project, description, tags, label }: {
   project: Project;
   description: string;
   tags: string[];
+  label?: string;
 }) {
+  const cardLabel = label ?? project.courseCode;
   const demo = project.demoId && getExperiment(project.demoId);
 
   return (
@@ -165,6 +175,7 @@ function GalleryCard({ project, description, tags }: {
       id={project.id} tabIndex={-1} aria-labelledby={`${project.id}-title`}>
       <ProjectGalleryPreview project={project} />
       <div className="projects-card-copy">
+        {cardLabel && <p className="projects-card-course">{cardLabel}</p>}
         <h3 id={`${project.id}-title`}>{project.title}</h3>
         <p>{description}</p>
         <ul className="projects-tags" aria-label="Technologies and topics">
@@ -186,45 +197,33 @@ export function ProjectsPage() {
   useProjectHashTarget();
   return (
     <div className="portfolio-content projects-page projects-index">
-      <div className="projects-opening">
-        <div className="portfolio-card projects-opening-copy">
-          <header className="portfolio-section-intro">
-            <p className="portfolio-eyebrow">Selected engineering work</p>
-            <h1>Projects</h1>
-            <p className="portfolio-summary">Production features, independent applications, and interactive experiments.</p>
-          </header>
-          <div className="projects-opening-feature">
-            <p className="projects-feature-label">Featured project</p>
-            <h2 id={`${featured.id}-title`}>{featured.title}</h2>
-            <p>{featured.description}</p>
-            <ProjectTags project={featured} />
-          </div>
+      {/* Title on the background like every other page; the featured project is one panel. */}
+      <header className="portfolio-section-intro projects-intro">
+        <p className="portfolio-eyebrow">Selected engineering work</p>
+        <h1>Projects</h1>
+        <p className="portfolio-summary">Features in production at an EdTech company, a piano game for kids, and the course projects behind my master’s.</p>
+      </header>
+      <article className="portfolio-card projects-featured" id={featured.id} tabIndex={-1} aria-labelledby={`${featured.id}-title`}>
+        <div className="projects-opening-feature">
+          <p className="projects-feature-label">Featured project</p>
+          <h2 id={`${featured.id}-title`}>{featured.title}</h2>
+          <p>{featured.description}</p>
+          <ProjectTags project={featured} />
         </div>
-        <article className="portfolio-card projects-featured" id={featured.id} tabIndex={-1} aria-labelledby={`${featured.id}-title`}>
-          <Link className="projects-featured-link" to={`/projects/${featured.id}`} aria-label={`View project: ${featured.title}`}>
-            <ProjectGalleryPreview project={featured} />
-            <span>View project <FiArrowRight aria-hidden="true" /></span>
-          </Link>
-        </article>
-      </div>
+        <Link className="projects-featured-link" to={`/projects/${featured.id}`} aria-label={`View project: ${featured.title}`}>
+          <ProjectGalleryPreview project={featured} />
+          <span>View project <FiArrowRight aria-hidden="true" /></span>
+        </Link>
+      </article>
 
-      <section className="projects-section" aria-labelledby="project-gallery-title">
-        <h2 id="project-gallery-title">Project gallery</h2>
-        <div className="projects-gallery">
-          {gallery.map(({ id, description, tags }) => (
-            <GalleryCard key={id} project={projects.find((project) => project.id === id)!} description={description} tags={tags} />
-          ))}
-        </div>
-      </section>
-
-      <section className="projects-section" aria-labelledby="more-work-title">
-        <h2 id="more-work-title">More work projects</h2>
+      <section className="projects-section" aria-labelledby="work-projects-title">
+        <h2 id="work-projects-title">From work</h2>
         <ul className="projects-work-list">
-          {moreWork.map((project) => (
-            <li key={project.id}>
-              <Link id={project.id} to={`/projects/${project.id}`}>
-                <strong>{project.title}</strong>
-                <span>{project.description}</span>
+          {workList.map(({ id, description }) => (
+            <li key={id}>
+              <Link id={id} to={`/projects/${id}`}>
+                <strong>{byId(id).title}</strong>
+                <span>{description}</span>
                 <FiArrowRight aria-hidden="true" />
               </Link>
             </li>
@@ -232,8 +231,15 @@ export function ProjectsPage() {
         </ul>
       </section>
 
+      <section className="projects-section" aria-labelledby="other-projects-title">
+        <h2 id="other-projects-title">Personal and course projects</h2>
+        <div className="projects-gallery projects-gallery--others">
+          {otherProjects.map(({ id, ...card }) => <GalleryCard key={id} project={byId(id)} {...card} />)}
+        </div>
+      </section>
+
       <details className="projects-more" id="more-projects" tabIndex={-1}>
-        <summary>More experiments <FiChevronDown aria-hidden="true" /></summary>
+        <summary>More projects <FiChevronDown aria-hidden="true" /></summary>
         <ul>
           {archive.map((project) => (
             <li key={project.id}>

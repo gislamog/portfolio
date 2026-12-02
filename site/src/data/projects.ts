@@ -89,7 +89,7 @@ export const projects: Project[] = [
     tone: 'teal',
     image: img('projects/analytics-visualizations.jpg'),
     description:
-      'A full rebuild of a company’s analytics and visualization system, moving it from a legacy PHP app to Nuxt. I was the lead QA engineer and a developer on the project.',
+      'A rebuild of a company’s analytics system from a legacy PHP app to Nuxt, as lead QA and a developer.',
     highlights: [
       'Planned and ran all testing for the rebuild, and checked the new calculations against the old system',
       'Built features, and found and fixed legacy bugs and data inconsistencies',
@@ -99,7 +99,7 @@ export const projects: Project[] = [
   {
     id: 'piano-pogo',
     title: 'Piano Pogo',
-    tags: ['JavaScript', 'Game', 'Music Education'],
+    tags: ['JavaScript', 'Game'],
     tone: 'coral',
     images: [
       img('projects/piano-pogo/home.jpg'),
@@ -138,6 +138,7 @@ export const projects: Project[] = [
     tags: ['React', 'Full-Stack', 'Capstone'],
     tone: 'navy',
     image: img('projects/healthcare.png'),
+    courseCode: 'SER 401/402',
     description:
       'Primary frontend developer on a two-semester Nash Consulting capstone. React and Spring Boot platform that replaced Word-and-email workflows for healthcare regulatory assessments.',
     highlights: [
@@ -150,7 +151,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mcs-collision',
-    title: 'Neural Network Collision Prediction',
+    title: 'Robot Collision Predictor',
     tags: ['PyTorch', 'Machine Learning', 'CSE 571'],
     tone: 'violet',
     images: [
@@ -170,7 +171,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mcs-kmeans',
-    title: 'K-Means Clustering Strategy',
+    title: 'K-Means vs. K-Means++',
     tags: ['Python', 'Unsupervised Learning', 'CSE 575'],
     tone: 'gold',
     image: img('projects/kmeans-clustering.png'),
