@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
 import type { IconType } from 'react-icons';
 import {
-  SiCaddy, SiDocker, SiExpo, SiGit, SiGnubash, SiJavascript, SiMysql, SiNestjs, SiNginx, SiNuxt, SiPhp,
+  SiCaddy, SiDocker, SiDotnet, SiExpo, SiGit, SiGnubash, SiJavascript, SiMysql, SiNestjs, SiNginx, SiNuxt, SiPhp,
   SiProcessingfoundation, SiPython, SiPytorch, SiReact, SiSpringboot, SiTypeorm, SiTypescript, SiVitest, SiVuedotjs,
 } from 'react-icons/si';
 import {
-  TbBinaryTree, TbBrain, TbBrandCSharp, TbBrandReactNative, TbChartDots3, TbChartHistogram, TbCode, TbDeviceGamepad2,
+  TbBinaryTree, TbBrain, TbBrandReactNative, TbChartDots3, TbChartHistogram, TbCode, TbDeviceGamepad2,
   TbFileTypeXls, TbHash, TbKey, TbLayersIntersect, TbLock, TbMusic, TbNetwork, TbRobot, TbSchool, TbStack2,
 } from 'react-icons/tb';
 import godotLogo from '../assets/brands/godot.png';
@@ -44,7 +44,8 @@ const tagIcons: Record<string, TagIcon> = {
   NestJS: SiNestjs,
   TypeORM: SiTypeorm,
   Vitest: SiVitest,
-  'C#': TbBrandCSharp,
+  // The C# brand mark is the text "C#", which doubled the label; use .NET instead.
+  'C#': SiDotnet,
   Processing: SiProcessingfoundation,
   VBA: TbFileTypeXls,
   Excel: TbFileTypeXls,

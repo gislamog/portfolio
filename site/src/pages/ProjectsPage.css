@@ -46,6 +46,8 @@
 .projects-study-crumb .portfolio-eyebrow { margin: 0; }
 .projects-study-header { margin-block-end: 1.1rem; }
 .projects-study-header h1 { margin-block-end: 0.5rem; font-size: clamp(2.1rem, 3.3vw, 3.15rem); }
+/* The title takes focus on page load for screen readers; it is not a control, so no outline. */
+.projects-study-header h1:focus { outline: none; }
 
 @media (min-width: 801px) {
   .projects-study-layout--text .projects-study-body {
@@ -160,12 +162,17 @@
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-@media (min-width: 1051px) {
-  .projects-gallery .projects-card--piano-pogo,
-  .projects-gallery .projects-card--mcs-kmeans { grid-column: span 5; }
+/* Five cards: two wide ones, then a row of three. Narrower screens go two
+   to a row, with a lone last card spanning the row. */
+.projects-index .projects-gallery--others .projects-card:nth-child(-n + 2) { grid-column: span 6; }
 
-  .projects-gallery .projects-card--git-worktrees,
-  .projects-gallery .projects-card--mcs-crypto { grid-column: span 3; }
+@media (max-width: 1000px) {
+  .projects-index .projects-gallery--others .projects-card { grid-column: span 6; }
+  .projects-index .projects-gallery--others .projects-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 570px) {
+  .projects-index .projects-gallery--others .projects-card:nth-child(n) { grid-column: 1 / -1; }
 }
 
 .projects-card:is(:hover, :focus-within) {
@@ -173,33 +180,9 @@
   box-shadow: 0 0 24px rgb(255 170 133 / 12%);
 }
 
-.projects-opening {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-  gap: clamp(0.7rem, 1.4vw, 1rem);
-}
+.projects-intro { margin-block-end: clamp(0.9rem, 1.8vw, 1.3rem); }
 
-.projects-index :is(.projects-opening-copy, .projects-featured) {
-  min-width: 0;
-  padding: clamp(1rem, 2vw, 1.55rem);
-}
-
-.projects-opening-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: left;
-}
-
-.projects-opening-copy .portfolio-section-intro { margin: 0; }
-.projects-opening-copy h1 { font-size: clamp(3.2rem, 5.3vw, 5.35rem); }
-.projects-opening-copy .portfolio-summary { margin-block-end: 0; }
-
-.projects-opening-feature {
-  margin-block-start: 1rem;
-  padding-block-start: 0.9rem;
-  border-block-start: 1px solid var(--interior-line);
-}
+.projects-opening-feature { min-width: 0; }
 
 .projects-opening-feature h2 {
   margin: 0.3rem 0;
@@ -219,7 +202,10 @@
 
 .projects-index .projects-featured {
   display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
   align-items: center;
+  padding: clamp(1rem, 2vw, 1.55rem);
   border-color: rgb(255 192 163 / 40%);
 }
 
@@ -258,6 +244,14 @@
 }
 
 .projects-card-copy p { margin: 0.35rem 0 0.52rem; line-height: 1.4; font-size: 0.92rem; }
+
+.projects-card-copy .projects-card-course {
+  margin: 0 0 0.2rem;
+  color: var(--interior-peach);
+  font: 600 0.72rem/1.2 var(--interior-mono, ui-monospace, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
 .projects-card-copy .projects-tags { margin: 0 0 0.4rem; gap: 0.3rem 0.5rem; }
 
@@ -423,7 +417,7 @@
 
 .projects-work-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.7rem, 1.4vw, 1rem);
   margin: 0;
   padding: 0;
@@ -451,7 +445,7 @@
 .projects-work-list span { grid-column: 1; font-size: 0.9rem; line-height: 1.45; }
 .projects-work-list svg { grid-area: 1 / 2 / 3; align-self: center; color: var(--interior-peach); }
 
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
   .projects-work-list { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -705,7 +699,7 @@
 }
 
 @media (max-width: 800px) {
-  .projects-opening { grid-template-columns: minmax(0, 1fr); }
+  .projects-index .projects-featured { grid-template-columns: minmax(0, 1fr); }
   .projects-study-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -713,9 +707,6 @@
   }
   .projects-study-layout--text { grid-template-areas: 'crumb' 'header' 'body'; }
   .projects-study-aside { position: static; margin-block-end: 1.1rem; }
-  .projects-index .projects-gallery .projects-card {
-    grid-column: span 6;
-  }
 }
 
 @media (max-width: 570px) {
