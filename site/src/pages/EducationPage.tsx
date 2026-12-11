@@ -7,6 +7,7 @@ import { bachelorsDegree, mastersDegree, type Degree } from '../data/education';
 import { educationDocuments, exploreArticles, type ExploreArticleId } from '../data/explore';
 import { projects } from '../data/projects';
 import { BackLink, backState } from '../components/BackLink';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { ExploreArticleDocument } from './ExploreArticleDocument';
 import './EducationPage.css';
 import './ExplorePage.css';
@@ -72,6 +73,7 @@ function DegreeCard({ degree }: { degree: Degree }) {
 }
 
 export function EducationPage() {
+  usePageTitle('Education');
   const { hash } = useLocation();
   const navigate = useNavigate();
 
@@ -99,10 +101,10 @@ export function EducationPage() {
         <DegreeCard degree={mastersDegree} />
         <DegreeCard degree={bachelorsDegree} />
         <Link className="portfolio-card education-certificate" id="big-data-cert" to={certificateHref}
-          aria-label="View the Big Data graduate certificate from Arizona State University">
+          aria-label="View the Big Data Professional Certification from Arizona State University">
           <FiAward className="education-certificate-mark" aria-hidden="true" />
           <div>
-            <p className="education-level">Graduate certificate · {bigDataCertificate.term}</p>
+            <p className="education-level">Professional certification · {bigDataCertificate.term}</p>
             <h2>Big Data</h2>
             <p className="education-school">Data mining, machine learning, and data visualization</p>
           </div>
@@ -139,11 +141,7 @@ export function EducationPage() {
 /** The MCS report and Big Data certificate, shown as Education pages. */
 export function EducationDocumentPage({ id }: { id: ExploreArticleId }) {
   const article = exploreArticles[id];
-  useEffect(() => {
-    const oldTitle = document.title;
-    document.title = `${article.title} | Gulsum Islamoglu`;
-    return () => { document.title = oldTitle; };
-  }, [article.title]);
+  usePageTitle(article.title);
 
   return (
     <div className="portfolio-content explore-page">

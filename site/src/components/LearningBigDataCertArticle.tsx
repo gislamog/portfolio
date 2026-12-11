@@ -1,9 +1,6 @@
 import { bigDataCertificate as cert } from '../data/bigDataCertificate';
 import './LearningBigDataCertArticle.css';
 
-const ASU_PROGRAM_URL =
-  'https://degrees.asu.edu/masters-phd/major/ASU00/ESBDTAGRCT/big-data-graduate-certificate#quick-facts';
-
 export function LearningBigDataCertArticle({ includeTitle = true }: { includeTitle?: boolean }) {
   return (
     <article className="art-body cert-article">
@@ -14,10 +11,7 @@ export function LearningBigDataCertArticle({ includeTitle = true }: { includeTit
       </p>
 
       <p className="cert-actions">
-        <a className="btn btn-primary" href={ASU_PROGRAM_URL} target="_blank" rel="noreferrer">
-          ASU Program Page
-        </a>
-        <a className="btn btn-ghost" href={cert.imageUrl} target="_blank" rel="noreferrer">
+        <a className="btn btn-primary" href={cert.imageUrl} target="_blank" rel="noreferrer">
           Original Certificate
         </a>
         <span className="cert-awarded">{cert.term}</span>

@@ -29,7 +29,7 @@
 
 .work-intro .portfolio-summary {
   margin: 0.55rem 0 0;
-  max-width: 33ch;
+  max-width: none;
   padding-inline-start: 0;
   color: #fcf2eb;
   text-shadow: 0 2px 8px #10111b;
@@ -72,7 +72,9 @@
     rgb(222 211 228 / 43%) calc(100% - var(--thread-tail)), transparent);
 }
 
-.work-timeline > li { position: relative; margin: 0; min-width: 0; }
+/* Each link fills its row, so cards in one row share a height even when a title wraps. */
+.work-timeline > li { position: relative; display: flex; margin: 0; min-width: 0; }
+.work-timeline > li > .work-timeline-link { flex: 1; min-width: 0; }
 
 .work-timeline > li::before {
   content: '';
@@ -172,7 +174,7 @@
 
 .work-role-heading h2 {
   margin: 0;
-  font: 400 clamp(1.9rem, 3.45vw, 3.1rem)/1 var(--interior-serif);
+  font: 400 clamp(1.55rem, 2.4vw, 2.15rem)/1.05 var(--interior-serif);
   letter-spacing: -0.025em;
 }
 
@@ -223,7 +225,7 @@
 
 .work-case-studies {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -240,7 +242,6 @@
   line-height: 1.45;
 }
 
-.work-case-studies section:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .work-case-studies p { margin: 0; }
 
@@ -347,7 +348,6 @@
 @media (max-width: 620px) {
   .work-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-timeline-link { min-height: 3.15rem; padding: 0.42rem 0.5rem; }
-  .work-case-studies { grid-template-columns: minmax(0, 1fr); }
   .work-role-heading { grid-template-columns: auto minmax(0, 1fr); }
   .work-current-status { grid-column: 2; justify-self: start; }
 }

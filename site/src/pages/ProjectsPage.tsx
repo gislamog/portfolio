@@ -8,6 +8,7 @@ import { ProjectGalleryPreview } from './ProjectGalleryPreview';
 import { TagPill } from '../components/technologyIcons';
 import { educationDocuments, getExperiment, experiments } from '../data/explore';
 import { BackLink, backState } from '../components/BackLink';
+import { usePageTitle } from '../hooks/usePageTitle';
 import './ProjectsPage.css';
 
 const featured = projects.find(({ id }) => id === 'academic-quintiles')!;
@@ -194,6 +195,7 @@ function GalleryCard({ project, description, tags, label }: {
 }
 
 export function ProjectsPage() {
+  usePageTitle('Projects');
   useProjectHashTarget();
   return (
     <div className="portfolio-content projects-page projects-index">
@@ -263,6 +265,7 @@ export function ProjectStudyPage() {
   }, [projectId]);
   const project = projects.find(({ id }) => id === projectId);
   const study = project ? projectStudies[project.id] : undefined;
+  usePageTitle(project?.title ?? 'Project not found');
 
   if (!project) {
     return <section className="portfolio-content projects-page"><h1>Project not found</h1><Link className="portfolio-pill" to="/projects">Browse projects</Link></section>;

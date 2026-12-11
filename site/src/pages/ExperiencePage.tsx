@@ -4,6 +4,7 @@ import { FiBarChart2, FiArrowRight, FiFolder, FiRefreshCw, FiTool } from 'react-
 import playwrightLogo from '../assets/brands/playwright.png';
 import { TagPill } from '../components/technologyIcons';
 import { experience, jobId, type FocusArea } from '../data/experience';
+import { usePageTitle } from '../hooks/usePageTitle';
 import './ExperiencePage.css';
 
 const roleIds = experience.map(jobId);
@@ -61,6 +62,7 @@ function formatPeriod(period: string) {
 }
 
 export function ExperiencePage() {
+  usePageTitle('Work');
   const { hash, key } = useLocation();
   const page = useRef<HTMLDivElement>(null);
   const timeline = useRef<HTMLOListElement>(null);
@@ -184,8 +186,8 @@ export function ExperiencePage() {
                     aria-current={activeRole === index ? 'location' : undefined}>
                     <WorkImage image={job.image} />
                     <span className="work-timeline-copy">
-                      <strong>{job.company}</strong>
-                      <span className="work-timeline-title">{job.title}</span>
+                      <strong>{job.title}</strong>
+                      <span className="work-timeline-title">{job.company}</span>
                       <span className="work-timeline-period">{formatPeriod(job.period)}</span>
                     </span>
                   </Link>
@@ -206,8 +208,8 @@ export function ExperiencePage() {
                 <header className="work-role-heading">
                   <WorkImage image={job.image} />
                   <div>
-                    <h2 id={`${id}-title`}>{job.company}</h2>
-                    <p className="work-position">{job.title}</p>
+                    <h2 id={`${id}-title`}>{job.title}</h2>
+                    <p className="work-position">{job.company}</p>
                     <p className="work-meta">{formatPeriod(job.period)} <span>{job.location}</span></p>
                   </div>
                   {current && <span className="portfolio-pill portfolio-pill--static work-current-status">Current</span>}

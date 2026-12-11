@@ -135,7 +135,7 @@
 
 .projects-actions svg { flex: none; }
 
-.projects-index .portfolio-summary { padding-inline-start: 0; }
+.projects-index .portfolio-summary { max-width: none; padding-inline-start: 0; }
 .projects-index .portfolio-summary::before { content: none; }
 
 .projects-section { margin-block-start: clamp(1.25rem, 2.7vw, 2rem); }

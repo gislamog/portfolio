@@ -22,11 +22,11 @@ export const mastersDegree: Degree = {
   id: 'masters',
   degree: 'Master of Computer Science',
   school: 'Arizona State University — Ira A. Fulton Schools of Engineering',
-  conferred: 'July 2026',
-  gpa: '3.37',
+  conferred: 'August 2026',
+  gpa: '3.30',
   certificate: {
-    name: 'Graduate Certificate in Big Data',
-    status: 'Awarded Spring 2025, Arizona State University',
+    name: 'Big Data Professional Certification',
+    status: 'Awarded Spring 2025, Ira A. Fulton Schools of Engineering, Arizona State University',
     pdfUrl: `${import.meta.env.BASE_URL}docs/big-data-certificate.pdf`,
   },
   portfolio: {
@@ -158,9 +158,8 @@ export const bachelorsDegree: Degree = {
   school: 'Arizona State University — Ira A. Fulton Schools of Engineering',
   conferred: 'June 2024',
   gpa: '3.50',
-  // Dean's List terms per the unofficial transcript (printed April 2024);
-  // Spring 2024 honors had not posted yet when it was printed.
-  honors: "Cum Laude · Dean's List, Spring 2023 and Fall 2023",
+  // Dean's List terms per the unofficial transcript printed August 2026.
+  honors: "Cum Laude · Dean's List, Spring 2023, Fall 2023, and Spring 2024",
   // Ordered by difficulty / software-engineering relevance for recruiters.
   courses: [
     { code: 'SER 401/402', title: 'Computing Capstone I & II', term: '2023 to 2024', bullets: ['Healthcare regulatory assessment web app for Nash Consulting', 'React frontend, FOSSA compliance, quality reporting'] },

@@ -10,27 +10,26 @@ export const exploreArticles = {
     demo: 'kmeans',
     project: 'mcs-kmeans',
     course: 'CSE 575',
-    date: '2025-12-01',
+    courseTitle: 'Statistical Machine Learning',
   },
   'robot-collision-prediction': {
     title: 'Robot Collision Predictor',
     question: 'Can five distance readings tell a robot it’s about to crash?',
-    description: 'Explore how a supervised model learned collision risk from simulated range readings and steering actions.',
+    description: 'How a small PyTorch network learned to score collision risk from five range readings and a steering action.',
     image: image('collision-predictor/sensors.png'),
     alt: 'Simulated robot in an arena with distance sensor rays extending toward walls',
     demo: 'robot-ml',
     project: 'mcs-collision',
     course: 'CSE 571',
-    date: '2026-01-15',
+    courseTitle: 'Artificial Intelligence',
   },
   'mcs-portfolio': {
     title: 'MCS Portfolio Report',
     description: 'Two research papers on clustering and collision prediction, with the experimental methods and full results.',
-    date: '2026-07',
   },
   'big-data-cert': {
-    title: 'ASU Big Data Graduate Certificate',
-    description: 'A completed graduate credential connecting data mining, statistical machine learning, and data visualization.',
+    title: 'ASU Big Data Professional Certification',
+    description: 'A certification for graduate coursework in data mining, statistical machine learning, and data visualization.',
   },
 };
 

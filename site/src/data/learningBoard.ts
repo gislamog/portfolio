@@ -120,14 +120,14 @@ export const SECTIONS: LearningSection[] = [
     items: [
       {
         id: 'big-data',
-        name: 'ASU — Big Data Graduate Certificate',
+        name: 'ASU — Big Data Professional Certification',
         icon: 'db',
         tags: [],
         article: 'big-data-cert',
         short:
-          'ASU graduate certificate in big data: data processing, mining, machine learning and visualization.',
+          'ASU certification for graduate coursework in data mining, machine learning and visualization.',
         ties: 'CSE 572 · CSE 575 · CSE 578',
-        desc: "Arizona State University's Big Data graduate certificate. Covers data processing, data mining, machine learning and visualization. Click for the courses, dates, and the certificate itself.",
+        desc: "A certification from Arizona State University's Ira A. Fulton Schools of Engineering for nine credit hours of graduate coursework in data mining, machine learning and visualization. Click for the courses, dates, and the certificate itself.",
       },
       {
         id: 'pwn-blue',

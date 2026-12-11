@@ -11,7 +11,7 @@ function KMeansArticle() {
       <p>K-Means groups nearby points around centers called centroids. Pick a number of clusters, assign each point to its nearest center, then move each center to the average of its assigned points. Repeat until the centers barely move.</p>
       <h2>Why the starting centers matter</h2>
       <p>With random seeding, two initial centers can land in the same dense region while another region gets none. Each pass reduces the clustering loss, the sum of squared distances to the assigned centers, but the algorithm can settle into a solution that a different start would have avoided.</p>
-      <p>Canonical K-Means++ picks the first center at random and weights subsequent picks by squared distance from the nearest existing center. My course comparison used a different rule. It placed the next center at the point with the greatest average distance from existing centers. The workspace offers both alongside random seeding.</p>
+      <p>Canonical K-Means++ picks the first center at random and weights subsequent picks by squared distance from the nearest existing center. My course comparison used a different rule. It placed the next center at the point with the greatest average distance from existing centers. The demo offers both alongside random seeding.</p>
       <h2>Try changing one thing at a time</h2>
       <p>Start with K = 5, run the methods, and compare the final clusters, iteration count, and loss. Repeat with the same K before changing it. That lets you see how much results vary from run to run before asking how increasing K changes the fit.</p>
       <h2>What I found on these 300 points</h2>
@@ -39,25 +39,26 @@ export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
   const fromArticle = backState(`/explore/${id}`, article.title);
   return (
     <article className="explore-reading">
-      <header>
+      <header className="explore-reading-header">
+        {'courseTitle' in article && <p className="explore-article-meta">{article.course} · {article.courseTitle}</p>}
         <h1 id="explore-article-title">{article.title}</h1>
         <p>{article.description}</p>
-        {'date' in article && <time dateTime={article.date}>{article.date === '2026-07' ? 'July 2026' : new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(article.date))}</time>}
       </header>
-      {'demo' in article && (
-        <nav aria-label="Related to this article" className="explore-actions">
-          <Link className="portfolio-pill explore-primary" to={demoHref(article.demo)}>Try interactive demo</Link>
-          <Link to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
-          <span>Course · {article.course}</span>
-        </nav>
-      )}
-      {id === 'kmeans-initialization' && <KMeansArticle />}
-      {id === 'robot-collision-prediction' && <RobotArticle />}
-      {id === 'mcs-portfolio' && <LearningMcsPortfolioArticle includeTitle={false} />}
-      {id === 'big-data-cert' && <LearningBigDataCertArticle includeTitle={false} />}
-      {'demo' in article && (
-        <p className="explore-article-source">Full methods and results in the <Link to={educationDocuments['mcs-portfolio']} state={fromArticle}>MCS Portfolio Report</Link>.</p>
-      )}
+      <div className="explore-reading-body">
+        {'demo' in article && (
+          <nav aria-label="Related to this article" className="explore-actions">
+            <Link className="portfolio-pill explore-primary" to={demoHref(article.demo)}>Try the demo</Link>
+            <Link className="portfolio-pill" to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
+          </nav>
+        )}
+        {id === 'kmeans-initialization' && <KMeansArticle />}
+        {id === 'robot-collision-prediction' && <RobotArticle />}
+        {id === 'mcs-portfolio' && <LearningMcsPortfolioArticle includeTitle={false} />}
+        {id === 'big-data-cert' && <LearningBigDataCertArticle includeTitle={false} />}
+        {'demo' in article && (
+          <p className="explore-article-source">Full methods and results in the <Link to={educationDocuments['mcs-portfolio']} state={fromArticle}>MCS Portfolio Report</Link>.</p>
+        )}
+      </div>
     </article>
   );
 }

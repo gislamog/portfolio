@@ -27,7 +27,8 @@
 
 .contact-field { display: grid; align-content: start; gap: 0.3rem; min-width: 0; }
 .contact-field label { font-weight: 600; font-size: 0.9375rem; }
-.contact-field label span { color: var(--interior-muted); font-weight: 400; }
+.contact-required { color: #ff8f8f; font-weight: 700; }
+.contact-required-note { margin: -0.35rem 0 0; color: var(--interior-muted); font-size: 0.82rem; }
 
 .contact-field :is(input, textarea) {
   width: 100%;

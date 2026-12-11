@@ -116,12 +116,12 @@ export const experience: Experience[] = [
     ],
   },
   {
-    title: 'Owner',
-    company: 'Retail & E-Commerce Business',
+    title: 'Independent Business Owner',
+    company: 'Retro Video Game Retail & E-Commerce',
     image: 'game.png',
     period: '2018 to 2021',
-    location: 'Torrance, CA',
-    summary: 'Ran my own store and online shop for three years.',
+    location: 'Los Angeles area',
+    summary: 'Founded and operated retail stores and an Amazon business, managing commercial leases, employees, inventory, and hardware repairs.',
     highlights: [
       'Hired and scheduled employees and ran payroll.',
       'Managed inventory, customer service, and online orders from sale to delivery.',

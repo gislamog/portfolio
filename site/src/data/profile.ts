@@ -11,7 +11,7 @@ export const profile = {
   credentials: [
     {
       label: 'M.S. Computer Science',
-      detail: 'Arizona State University · July 2026 · GPA 3.37',
+      detail: 'Arizona State University · August 2026 · GPA 3.30',
       url: 'https://degrees.asu.edu/masters-phd/major/ASU00/ESCOMSCMCS',
     },
     {
@@ -20,9 +20,8 @@ export const profile = {
       url: 'https://degrees.asu.edu/bachelors/major/ASU00/TSSERBS/software-engineering',
     },
     {
-      label: 'Graduate Certificate,\nBig Data',
-      detail: 'Arizona State University · Awarded 2026',
-      url: 'https://degrees.asu.edu/masters-phd/major/ASU00/ESBDTAGRCT/big-data-graduate-certificate',
+      label: 'Big Data Professional\nCertification',
+      detail: 'Arizona State University · Spring 2025',
     },
   ],
   tech: [

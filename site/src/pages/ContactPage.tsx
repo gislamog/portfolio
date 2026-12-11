@@ -1,24 +1,33 @@
 import { useSearchParams } from 'react-router-dom';
+import { FaGithub, FaLinkedin, FaRegHandshake } from 'react-icons/fa6';
 import { FiMail, FiPhone } from 'react-icons/fi';
 import { profile } from '../data/profile';
 import { ContactForm } from '../components/ContactForm';
+import { usePageTitle } from '../hooks/usePageTitle';
 import './ContactPage.css';
+
+const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
 const contactLinks = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: FiMail },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\D/g, '')}`, icon: FiPhone },
+  { label: 'LinkedIn', value: shortUrl(profile.linkedin), href: profile.linkedin, icon: FaLinkedin, external: true },
+  { label: 'GitHub', value: shortUrl(profile.github), href: profile.github, icon: FaGithub, external: true },
+  { label: 'Handshake', value: 'ASU Handshake profile', href: profile.handshake, icon: FaRegHandshake, external: true },
 ];
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const initialMessage = searchParams.get('message') ?? undefined;
 
+  usePageTitle('Contact');
+
   return (
     <div id="contact-page" className="portfolio-content contact-page">
       <header className="portfolio-section-intro">
         <p className="portfolio-eyebrow">Get in touch</p>
         <h1>Contact</h1>
-        <p className="portfolio-summary">Have a question, an opportunity, or something you’d like to discuss? Send me a message below.</p>
+        <p className="portfolio-summary">I’m open to software engineering and related roles. I also welcome questions about my projects, requests for repository access, and opportunities to collaborate or connect.</p>
       </header>
 
       <div className="contact-columns">
@@ -32,8 +41,8 @@ export function ContactPage() {
             </div>
           </header>
           <address>
-            {contactLinks.map(({ label, value, href, icon: Icon }) => (
-              <a key={label} href={href}>
+            {contactLinks.map(({ label, value, href, icon: Icon, external }) => (
+              <a key={label} href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
                 <Icon aria-hidden="true" />
                 <span><strong>{label}</strong><span>{value}</span></span>
               </a>

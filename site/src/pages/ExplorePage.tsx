@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { FiActivity, FiArrowLeft, FiCpu, FiPlay, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiCpu, FiGrid, FiPlay, FiTriangle, FiX } from 'react-icons/fi';
 import { educationDocumentHref, experiments, exploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
 import { BackLink } from '../components/BackLink';
 import { demoHref } from '../data/projects';
@@ -42,45 +42,49 @@ function ExploreGallery() {
   const robot = exploreArticles['robot-collision-prediction'];
   return (
     <div className="portfolio-content explore-page explore-index">
-      <div className="explore-lead">
-        <header className="portfolio-section-intro explore-intro">
-          <p className="portfolio-eyebrow">The Engineering Notebook</p>
-          <h1>Explore</h1>
-          <p className="portfolio-summary">Small experiments, curious questions, and things worth trying.</p>
-        </header>
-        <article className="portfolio-card explore-feature" aria-labelledby="explore-clustering-title">
-          <div className="explore-cluster-visual"><ClusterPreview /></div>
-          <div className="explore-feature-copy">
-            <h2 id="explore-clustering-title">K-Means Explorer</h2>
-            <p>{clustering.question}</p>
-            <div className="explore-actions">
-              <Link className="portfolio-pill explore-primary" to={demoHref(clustering.demo)}>
-                <FiPlay aria-hidden="true" /> Try clustering
-              </Link>
-              <ArticleLink id="kmeans-initialization">Read the investigation</ArticleLink>
-            </div>
+      <header className="portfolio-section-intro explore-intro">
+        <p className="portfolio-eyebrow">Interactive experiments</p>
+        <h1>Explore</h1>
+        <p className="portfolio-summary">Machine learning you can run in the browser, a fractal built from one rule, and whatever gets built next.</p>
+      </header>
+      <article className="portfolio-card explore-feature" aria-labelledby="explore-clustering-title">
+        <div className="explore-feature-copy">
+          <p className="explore-kind"><FiGrid aria-hidden="true" /> {clustering.course} · {clustering.courseTitle}</p>
+          <h2 id="explore-clustering-title">{clustering.title}</h2>
+          <p>{clustering.question}</p>
+          <div className="explore-actions">
+            <Link className="portfolio-pill explore-primary" to={demoHref(clustering.demo)}>
+              <FiPlay aria-hidden="true" /> Run the comparison
+            </Link>
+            <ArticleLink id="kmeans-initialization">Read the write-up</ArticleLink>
           </div>
-        </article>
-      </div>
+        </div>
+        <div className="explore-cluster-visual"><ClusterPreview /></div>
+      </article>
       <section className="explore-collection" aria-label="More to explore">
         <article className="portfolio-card explore-entry explore-robot">
           <div>
-            <h2><FiCpu aria-hidden="true" /> Robot Collision Predictor</h2>
+            <p className="explore-kind"><FiCpu aria-hidden="true" /> {robot.course} · {robot.courseTitle}</p>
+            <h2>{robot.title}</h2>
             <p>{robot.question}</p>
             <div className="explore-actions">
               <Link className="portfolio-pill explore-primary" to={demoHref(robot.demo)}>
-                <FiPlay aria-hidden="true" /> Try the simulator
+                <FiPlay aria-hidden="true" /> Drive the robot
               </Link>
-              <ArticleLink id="robot-collision-prediction">Read the investigation</ArticleLink>
+              <ArticleLink id="robot-collision-prediction">Read the write-up</ArticleLink>
             </div>
           </div>
           <img src={robot.image} alt={robot.alt} decoding="async" />
         </article>
         <article className="portfolio-card explore-entry explore-fractal">
-          <p className="explore-kind"><FiActivity aria-hidden="true" /> Interactive experiment</p>
+          <p className="explore-kind"><FiTriangle aria-hidden="true" /> Side experiment</p>
           <h2>{experiments.sierpinski.title}</h2>
           <p>{experiments.sierpinski.description}</p>
-          <Link className="portfolio-pill" to={demoHref('sierpinski')}>Build the triangle</Link>
+          <div className="explore-actions">
+            <Link className="portfolio-pill explore-primary" to={demoHref('sierpinski')}>
+              <FiPlay aria-hidden="true" /> Build the triangle
+            </Link>
+          </div>
         </article>
       </section>
     </div>
@@ -137,7 +141,7 @@ function ExperimentWorkspace({ id }: { id: ExperimentId }) {
       <header className="portfolio-section-intro">
         <div className="explore-workspace-links">
           <BackLink className="explore-back" fallback={{ to: '/explore', label: 'Explore' }} />
-          {'article' in experiment && <Link to={`/explore/${experiment.article}`}>Read the investigation</Link>}
+          {'article' in experiment && <Link to={`/explore/${experiment.article}`}>Read the write-up</Link>}
         </div>
         <h1>{experiment.title}</h1>
         <p className="portfolio-summary">{experiment.description}</p>
@@ -151,7 +155,7 @@ function ExperimentWorkspace({ id }: { id: ExperimentId }) {
   );
 }
 
-const exploreDescription = 'Ideas, experiments and discoveries in machine learning, visual computing, and continued learning.';
+const exploreDescription = 'Interactive machine learning demos, a Sierpiński triangle you can build point by point, and other small experiments.';
 
 export function ExplorePage() {
   const { pathname, state } = useLocation();
