@@ -128,11 +128,11 @@ export function ContactForm({ initialMessage }: { initialMessage?: string }) {
 
   if (status === 'sent') {
     return (
-      <section className="portfolio-card contact-form contact-form-result" aria-labelledby={`${id}-sent`}>
+      <section className="panel contact-form contact-form-result" aria-labelledby={`${id}-sent`}>
         <FiCheckCircle className="contact-success-icon" aria-hidden="true" />
         <h2 id={`${id}-sent`} ref={resultHeading} tabIndex={-1}>Message sent</h2>
         <p>Thanks for reaching out. I’ll reply to the email address you provided.</p>
-        <button type="button" className="portfolio-pill contact-again" onClick={() => {
+        <button type="button" className="button" onClick={() => {
           focusName.current = true;
           setStatus('idle');
         }}>Send another message</button>
@@ -142,7 +142,7 @@ export function ContactForm({ initialMessage }: { initialMessage?: string }) {
 
   const sending = status === 'sending';
   return (
-    <form ref={formRef} className="portfolio-card contact-form" onSubmit={handleSubmit} noValidate aria-labelledby={`${id}-heading`}>
+    <form ref={formRef} className="panel contact-form" onSubmit={handleSubmit} noValidate aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`}>Send a message</h2>
       <p className="contact-required-note"><span className="contact-required" aria-hidden="true">*</span> Required</p>
 
@@ -177,7 +177,7 @@ export function ContactForm({ initialMessage }: { initialMessage?: string }) {
         </p>
       )}
 
-      <button type="submit" className="contact-submit" disabled={sending}>
+      <button type="submit" className="button button--primary contact-submit" disabled={sending}>
         {sending ? 'Sending…' : 'Send message'}
         <FiSend aria-hidden="true" />
       </button>

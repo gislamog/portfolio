@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiCpu, FiGrid, FiPlay, FiTriangle, FiX } from 'react-icons/fi';
 import { educationDocumentHref, experiments, exploreArticles, getExperiment, getExploreArticle, type ExperimentId, type ExploreArticleId } from '../data/explore';
 import { BackLink } from '../components/BackLink';
+import { PageHeader } from '../components/PageHeader';
 import { demoHref } from '../data/projects';
 import { ExploreArticleDocument } from './ExploreArticleDocument';
 import { ClusterPreview } from './ProjectGalleryPreview';
@@ -34,7 +35,7 @@ function useExploreMetadata(title: string, description: string) {
 }
 
 function ArticleLink({ id, children }: { id: ExploreArticleId; children: ReactNode }) {
-  return <Link className="portfolio-pill" to={`/explore/${id}`} state={{ exploreModal: modalSession }}>{children}</Link>;
+  return <Link className="button" to={`/explore/${id}`} state={{ exploreModal: modalSession }}>{children}</Link>;
 }
 
 function ExploreGallery() {
@@ -42,18 +43,15 @@ function ExploreGallery() {
   const robot = exploreArticles['robot-collision-prediction'];
   return (
     <div className="portfolio-content explore-page explore-index">
-      <header className="portfolio-section-intro explore-intro">
-        <p className="portfolio-eyebrow">Interactive experiments</p>
-        <h1>Explore</h1>
-        <p className="portfolio-summary">Machine learning you can run in the browser, a fractal built from one rule, and whatever gets built next.</p>
-      </header>
-      <article className="portfolio-card explore-feature" aria-labelledby="explore-clustering-title">
+      <PageHeader eyebrow="Interactive experiments" title="Explore"
+        summary="Machine learning you can run in the browser, a fractal built from one rule, and whatever gets built next." />
+      <article className="panel panel--featured explore-feature" aria-labelledby="explore-clustering-title">
         <div className="explore-feature-copy">
           <p className="explore-kind"><FiGrid aria-hidden="true" /> {clustering.course} · {clustering.courseTitle}</p>
           <h2 id="explore-clustering-title">{clustering.title}</h2>
           <p>{clustering.question}</p>
           <div className="explore-actions">
-            <Link className="portfolio-pill explore-primary" to={demoHref(clustering.demo)}>
+            <Link className="button button--primary" to={demoHref(clustering.demo)}>
               <FiPlay aria-hidden="true" /> Run the comparison
             </Link>
             <ArticleLink id="kmeans-initialization">Read the write-up</ArticleLink>
@@ -62,13 +60,13 @@ function ExploreGallery() {
         <div className="explore-cluster-visual"><ClusterPreview /></div>
       </article>
       <section className="explore-collection" aria-label="More to explore">
-        <article className="portfolio-card explore-entry explore-robot">
+        <article className="panel explore-entry explore-robot">
           <div>
             <p className="explore-kind"><FiCpu aria-hidden="true" /> {robot.course} · {robot.courseTitle}</p>
             <h2>{robot.title}</h2>
             <p>{robot.question}</p>
             <div className="explore-actions">
-              <Link className="portfolio-pill explore-primary" to={demoHref(robot.demo)}>
+              <Link className="button button--primary" to={demoHref(robot.demo)}>
                 <FiPlay aria-hidden="true" /> Drive the robot
               </Link>
               <ArticleLink id="robot-collision-prediction">Read the write-up</ArticleLink>
@@ -76,12 +74,12 @@ function ExploreGallery() {
           </div>
           <img src={robot.image} alt={robot.alt} decoding="async" />
         </article>
-        <article className="portfolio-card explore-entry explore-fractal">
+        <article className="panel explore-entry explore-fractal">
           <p className="explore-kind"><FiTriangle aria-hidden="true" /> Side experiment</p>
           <h2>{experiments.sierpinski.title}</h2>
           <p>{experiments.sierpinski.description}</p>
           <div className="explore-actions">
-            <Link className="portfolio-pill explore-primary" to={demoHref('sierpinski')}>
+            <Link className="button button--primary" to={demoHref('sierpinski')}>
               <FiPlay aria-hidden="true" /> Build the triangle
             </Link>
           </div>
@@ -116,9 +114,9 @@ function ExploreArticleModal({ id }: { id: ExploreArticleId }) {
     >
       <div className="explore-dialog-scroll">
         <div className="explore-dialog-toolbar">
-          <button type="button" aria-label="Close article" onClick={() => navigate(-1)}><FiX aria-hidden="true" /> Close</button>
+          <button type="button" className="button" aria-label="Close article" onClick={() => navigate(-1)}><FiX aria-hidden="true" /> Close</button>
         </div>
-        <ExploreArticleDocument id={id} />
+        <ExploreArticleDocument id={id} framed={false} />
       </div>
     </dialog>
   );
@@ -138,15 +136,13 @@ function ExperimentWorkspace({ id }: { id: ExperimentId }) {
   const Demo = demoComponents[id];
   return (
     <div className="portfolio-content explore-page explore-workspace">
-      <header className="portfolio-section-intro">
+      <PageHeader size="compact" title={experiment.title} summary={experiment.description} back={
         <div className="explore-workspace-links">
-          <BackLink className="explore-back" fallback={{ to: '/explore', label: 'Explore' }} />
+          <BackLink className="page-back" fallback={{ to: '/explore', label: 'Explore' }} />
           {'article' in experiment && <Link to={`/explore/${experiment.article}`}>Read the write-up</Link>}
         </div>
-        <h1>{experiment.title}</h1>
-        <p className="portfolio-summary">{experiment.description}</p>
-      </header>
-      <div className="portfolio-card explore-demo">
+      } />
+      <div className="panel explore-demo">
         <DemoErrorBoundary key={id}>
           <Suspense fallback={<p role="status">Loading experiment…</p>}><Demo /></Suspense>
         </DemoErrorBoundary>
@@ -172,12 +168,19 @@ export function ExplorePage() {
   if (articleId && !modalOpen) {
     return (
       <div className="portfolio-content explore-page">
-        <Link className="explore-back" to="/explore"><FiArrowLeft aria-hidden="true" /> Back to Explore</Link>
-        <ExploreArticleDocument id={articleId} />
+        <ExploreArticleDocument id={articleId}
+          back={<Link className="page-back" to="/explore"><FiArrowLeft aria-hidden="true" /> Back to Explore</Link>} />
       </div>
     );
   }
-  if (path.length && !articleId) return <div className="portfolio-content explore-page"><h1>Entry unavailable</h1><Link className="explore-back" to="/explore">Back to Explore</Link></div>;
+  if (path.length && !articleId) {
+    return (
+      <div className="portfolio-content explore-page">
+        <PageHeader size="detail" title="Entry unavailable"
+          back={<Link className="page-back" to="/explore"><FiArrowLeft aria-hidden="true" /> Back to Explore</Link>} />
+      </div>
+    );
+  }
 
   return <><ExploreGallery />{articleId && <ExploreArticleModal id={articleId} />}</>;
 }

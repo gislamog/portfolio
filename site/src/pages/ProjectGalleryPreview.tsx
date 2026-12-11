@@ -3,6 +3,7 @@ import { FiArrowRight, FiGitBranch, FiLock } from 'react-icons/fi';
 import { KMEANS_SAMPLES } from '../demos/kmeansSamples';
 import { lloydTrace, maxAvgSeedTrace, mulberry32 } from '../demos/kmeans';
 import type { Project } from '../data/projects';
+import { fetchPriority } from '../utils/fetchPriority';
 
 const clusterColors = ['#77d8fb', '#ffab78', '#bc9df4', '#87ddb6', '#f5d485'];
 
@@ -84,7 +85,7 @@ export function ProjectGalleryPreview({ project }: { project: Project }) {
       preview = <img
         src={project.images?.[piano ? 1 : 0] ?? project.image}
         alt={featured ? 'Admissions dashboard with stacked bars comparing applications, admissions, and enrollments by GPA quintile' : piano ? 'Colorful Piano Pogo lesson roadmap' : 'Nash Healthcare Consulting application home screen'}
-        fetchPriority={featured ? 'high' : 'auto'}
+        {...fetchPriority(featured ? 'high' : 'auto')}
         decoding="async"
       />;
     }

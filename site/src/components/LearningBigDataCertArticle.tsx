@@ -11,7 +11,7 @@ export function LearningBigDataCertArticle({ includeTitle = true }: { includeTit
       </p>
 
       <p className="cert-actions">
-        <a className="btn btn-primary" href={cert.imageUrl} target="_blank" rel="noreferrer">
+        <a className="button button--primary" href={cert.imageUrl} target="_blank" rel="noreferrer">
           Original Certificate
         </a>
         <span className="cert-awarded">{cert.term}</span>

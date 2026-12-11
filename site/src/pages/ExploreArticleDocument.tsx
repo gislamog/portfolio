@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { PageHeader } from '../components/PageHeader';
 import { LearningMcsPortfolioArticle } from '../components/LearningMcsPortfolioArticle';
 import { LearningBigDataCertArticle } from '../components/LearningBigDataCertArticle';
 import { educationDocuments, exploreArticles, type ExploreArticleId } from '../data/explore';
@@ -34,21 +36,23 @@ function RobotArticle() {
   );
 }
 
-export function ExploreArticleDocument({ id }: { id: ExploreArticleId }) {
+/** Course write-ups carry their course; the report and certification live under Education. */
+const articleEyebrow = (article: (typeof exploreArticles)[ExploreArticleId]) =>
+  'courseTitle' in article ? `${article.course} · ${article.courseTitle}` : 'Education';
+
+/** framed: show the body as a panel. Off inside the article dialog, which is already a surface. */
+export function ExploreArticleDocument({ id, back, framed = true }: { id: ExploreArticleId; back?: ReactNode; framed?: boolean }) {
   const article = exploreArticles[id];
   const fromArticle = backState(`/explore/${id}`, article.title);
   return (
     <article className="explore-reading">
-      <header className="explore-reading-header">
-        {'courseTitle' in article && <p className="explore-article-meta">{article.course} · {article.courseTitle}</p>}
-        <h1 id="explore-article-title">{article.title}</h1>
-        <p>{article.description}</p>
-      </header>
-      <div className="explore-reading-body">
+      <PageHeader size="detail" back={back} eyebrow={articleEyebrow(article)} title={article.title}
+        titleId="explore-article-title" summary={article.description} />
+      <div className={framed ? 'panel explore-reading-body' : 'explore-reading-body'}>
         {'demo' in article && (
           <nav aria-label="Related to this article" className="explore-actions">
-            <Link className="portfolio-pill explore-primary" to={demoHref(article.demo)}>Try the demo</Link>
-            <Link className="portfolio-pill" to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
+            <Link className="button button--primary" to={demoHref(article.demo)}>Try the demo</Link>
+            <Link className="button" to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
           </nav>
         )}
         {id === 'kmeans-initialization' && <KMeansArticle />}

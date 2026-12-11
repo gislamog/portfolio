@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FiBarChart2, FiArrowRight, FiFolder, FiRefreshCw, FiTool } from 'react-icons/fi';
 import playwrightLogo from '../assets/brands/playwright.png';
+import { PageHeader } from '../components/PageHeader';
 import { TagPill } from '../components/technologyIcons';
 import { experience, jobId, type FocusArea } from '../data/experience';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -36,7 +37,7 @@ function FocusAreas({ areas }: { areas: FocusArea[] }) {
       <h3 id="work-focus-title">What I work on</h3>
       <div className="work-case-studies">
         {areas.map(({ icon, title, text, points, links }) => (
-          <section key={title}>
+          <section className="panel-section" key={title}>
             <h4><FocusIcon icon={icon} /> {title}</h4>
             <p>{text}</p>
             {points && <ul className="work-focus-points">{points.map((point) => <li key={point}>{point}</li>)}</ul>}
@@ -44,7 +45,7 @@ function FocusAreas({ areas }: { areas: FocusArea[] }) {
               <div className="work-focus-links">
                 <p className="work-focus-links-label"><FiFolder aria-hidden="true" /> More in Projects</p>
                 {links.map(({ to, label }) => (
-                  <Link className="portfolio-pill work-project-link" to={to} key={to} state={{ from: 'work', role: roleIds[0] }}>
+                  <Link className="button" to={to} key={to} state={{ from: 'work', role: roleIds[0] }}>
                     {label} <FiArrowRight aria-hidden="true" />
                   </Link>
                 ))}
@@ -173,11 +174,8 @@ export function ExperiencePage() {
     <div className="portfolio-content work-page" ref={page}>
       <div className="work-layout">
         <aside className="work-sidebar" aria-label="Work experience">
-          <header className="portfolio-section-intro work-intro">
-            <p className="portfolio-eyebrow">Experience</p>
-            <h1>Work</h1>
-            <p className="portfolio-summary">Full-stack development and test automation, most recently on an analytics platform for schools.</p>
-          </header>
+          <PageHeader eyebrow="Experience" title="Work"
+            summary="Full-stack development and test automation, most recently on an analytics platform for schools." />
           <nav aria-label="Experience timeline">
             <ol className="work-timeline" ref={timeline}>
               {experience.map((job, index) => (
@@ -203,7 +201,7 @@ export function ExperiencePage() {
             const current = index === 0;
             const technologies = job.stack;
             return (
-              <article className="portfolio-card work-role-card" id={id} tabIndex={-1} key={id}
+              <article className="panel work-role-card" id={id} tabIndex={-1} key={id}
                 aria-labelledby={`${id}-title`} data-active={activeRole === index || undefined}>
                 <header className="work-role-heading">
                   <WorkImage image={job.image} />

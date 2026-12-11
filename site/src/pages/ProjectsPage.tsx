@@ -8,6 +8,7 @@ import { ProjectGalleryPreview } from './ProjectGalleryPreview';
 import { TagPill } from '../components/technologyIcons';
 import { educationDocuments, getExperiment, experiments } from '../data/explore';
 import { BackLink, backState } from '../components/BackLink';
+import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import './ProjectsPage.css';
 
@@ -64,13 +65,13 @@ function ProjectActions({ project, fromWork }: { project: Project; fromWork: boo
   const fromProject = backState(`/projects/${project.id}`, project.title);
   return (
     <div className="projects-actions">
-      {project.liveUrl && <a className="portfolio-pill" href={project.liveUrl}>Visit {project.title}</a>}
-      {liveDemo && <Link className="portfolio-pill" to={demoHref(liveDemo)} state={fromProject}>Try {experiments[liveDemo].title}</Link>}
-      {projectStudies[project.id]?.report && <Link className="portfolio-pill" to={educationDocuments['mcs-portfolio']} state={fromProject}>Read MCS report</Link>}
-      {accessHref && <Link className="portfolio-pill" to={accessHref}>Request repository access</Link>}
+      {project.liveUrl && <a className="button" href={project.liveUrl}>Visit {project.title}</a>}
+      {liveDemo && <Link className="button" to={demoHref(liveDemo)} state={fromProject}>Try {experiments[liveDemo].title}</Link>}
+      {projectStudies[project.id]?.report && <Link className="button" to={educationDocuments['mcs-portfolio']} state={fromProject}>Read MCS report</Link>}
+      {accessHref && <Link className="button" to={accessHref}>Request repository access</Link>}
       {workProjects.has(project.id) && (fromWork
-        ? <Link className="portfolio-pill" to="/projects">Browse all projects <FiArrowRight aria-hidden="true" /></Link>
-        : <Link className="portfolio-pill" to={`/experience#${workRoleId}`}><FiBriefcase aria-hidden="true" /> See the EdTech role on the Work page</Link>)}
+        ? <Link className="button" to="/projects">Browse all projects <FiArrowRight aria-hidden="true" /></Link>
+        : <Link className="button" to={`/experience#${workRoleId}`}><FiBriefcase aria-hidden="true" /> See the EdTech role on the Work page</Link>)}
     </div>
   );
 }
@@ -126,7 +127,7 @@ function ProjectMedia({ project }: { project: Project }) {
 
   if (project.id === 'git-worktrees') {
     return (
-      <figure className="projects-diagram">
+      <figure className="panel projects-diagram">
         <figcaption>How local branches stay isolated</figcaption>
         <div className="portfolio-pill portfolio-pill--static">Bash CLI generates routes and mounts</div>
         <div className="projects-diagram-branches">
@@ -140,7 +141,7 @@ function ProjectMedia({ project }: { project: Project }) {
 
   if (project.id === 'capstone') {
     return (
-      <figure className="projects-diagram">
+      <figure className="panel projects-diagram">
         <figcaption>Assignment workflow</figcaption>
         <ol className="projects-workflow">
           <li className="portfolio-pill portfolio-pill--static">Administrator assigns reviews</li>
@@ -172,7 +173,7 @@ function GalleryCard({ project, description, tags, label }: {
   const demo = project.demoId && getExperiment(project.demoId);
 
   return (
-    <article className={`portfolio-card projects-card projects-card--${project.id}`}
+    <article className={`panel panel--interactive projects-card projects-card--${project.id}`}
       id={project.id} tabIndex={-1} aria-labelledby={`${project.id}-title`}>
       <ProjectGalleryPreview project={project} />
       <div className="projects-card-copy">
@@ -186,8 +187,8 @@ function GalleryCard({ project, description, tags, label }: {
           <Link className="projects-card-link" to={`/projects/${project.id}`} aria-label={`View project: ${project.title}`}>
             View project <FiArrowRight aria-hidden="true" />
           </Link>
-          {demo && <Link className="projects-demo-link" to={demoHref(demo)} state={backState(projectHref(project.id), 'Projects')} aria-label={`Try demo: ${project.title}`}>Try demo</Link>}
-          {project.liveUrl && <a className="projects-demo-link" href={project.liveUrl}>Play game</a>}
+          {demo && <Link className="button projects-demo-link" to={demoHref(demo)} state={backState(projectHref(project.id), 'Projects')} aria-label={`Try demo: ${project.title}`}>Try demo</Link>}
+          {project.liveUrl && <a className="button projects-demo-link" href={project.liveUrl}>Play game</a>}
         </div>
       </div>
     </article>
@@ -199,13 +200,9 @@ export function ProjectsPage() {
   useProjectHashTarget();
   return (
     <div className="portfolio-content projects-page projects-index">
-      {/* Title on the background like every other page; the featured project is one panel. */}
-      <header className="portfolio-section-intro projects-intro">
-        <p className="portfolio-eyebrow">Selected engineering work</p>
-        <h1>Projects</h1>
-        <p className="portfolio-summary">Features in production at an EdTech company, a piano game for kids, and the course projects behind my master’s.</p>
-      </header>
-      <article className="portfolio-card projects-featured" id={featured.id} tabIndex={-1} aria-labelledby={`${featured.id}-title`}>
+      <PageHeader eyebrow="Selected engineering work" title="Projects"
+        summary="Features in production at an EdTech company, a piano game for kids, and the course projects behind my master’s." />
+      <article className="panel panel--featured projects-featured" id={featured.id} tabIndex={-1} aria-labelledby={`${featured.id}-title`}>
         <div className="projects-opening-feature">
           <p className="projects-feature-label">Featured project</p>
           <h2 id={`${featured.id}-title`}>{featured.title}</h2>
@@ -223,7 +220,7 @@ export function ProjectsPage() {
         <ul className="projects-work-list">
           {workList.map(({ id, description }) => (
             <li key={id}>
-              <Link id={id} to={`/projects/${id}`}>
+              <Link className="panel panel--interactive" id={id} to={`/projects/${id}`}>
                 <strong>{byId(id).title}</strong>
                 <span>{description}</span>
                 <FiArrowRight aria-hidden="true" />
@@ -240,7 +237,7 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      <details className="projects-more" id="more-projects" tabIndex={-1}>
+      <details className="panel projects-more" id="more-projects" tabIndex={-1}>
         <summary>More projects <FiChevronDown aria-hidden="true" /></summary>
         <ul>
           {archive.map((project) => (
@@ -268,25 +265,27 @@ export function ProjectStudyPage() {
   usePageTitle(project?.title ?? 'Project not found');
 
   if (!project) {
-    return <section className="portfolio-content projects-page"><h1>Project not found</h1><Link className="portfolio-pill" to="/projects">Browse projects</Link></section>;
+    return (
+      <section className="portfolio-content projects-page">
+        <PageHeader size="detail" title="Project not found"
+          back={<Link className="page-back" to="/projects"><FiArrowLeft aria-hidden="true" /> Back to Projects</Link>} />
+      </section>
+    );
   }
 
   const hasMedia = !!(project.images?.length || project.image || diagramProjects.has(project.id));
 
   return (
     <article className={`portfolio-content projects-page projects-study projects-study-layout${hasMedia ? '' : ' projects-study-layout--text'}`}>
-      <p className="projects-study-crumb">
-        {fromWork
-          ? <Link className="projects-back" to={`/experience#${from.role ?? workRoleId}`}><FiArrowLeft aria-hidden="true" /> Back to Work</Link>
-          : <BackLink className="projects-back" fallback={{ to: projectHref(project.id), label: 'Projects' }} />}
-        <span className="portfolio-eyebrow">{workProjects.has(project.id) ? 'Work project' : 'Project'}</span>
-      </p>
-      <header className="portfolio-section-intro projects-study-header">
-        <h1 ref={heading} tabIndex={-1}>{project.title}</h1>
-        <p className="portfolio-summary">{study?.summary ?? project.description}</p>
+      <PageHeader size="detail" className="projects-study-header" titleRef={heading}
+        eyebrow={workProjects.has(project.id) ? 'Work project' : 'Project'}
+        title={project.title} summary={study?.summary ?? project.description}
+        back={fromWork
+          ? <Link className="page-back" to={`/experience#${from.role ?? workRoleId}`}><FiArrowLeft aria-hidden="true" /> Back to Work</Link>
+          : <BackLink className="page-back" fallback={{ to: projectHref(project.id), label: 'Projects' }} />}>
         <ProjectTags project={project} />
-      </header>
-      <div className="portfolio-card projects-study-body">
+      </PageHeader>
+      <div className="panel projects-study-body">
           {study ? (
             <>
               <section>

@@ -63,8 +63,10 @@ try {
       StaticRouter,
       { basename: base, location: `${base}${route}` },
       React.createElement('main', null,
-        React.createElement('a', { href: `${base}${backPath}`, className: 'explore-back' }, `Back to ${backLabel}`),
-        React.createElement(ExploreArticleDocument, { id }),
+        React.createElement(ExploreArticleDocument, {
+          id,
+          back: React.createElement('a', { href: `${base}${backPath}`, className: 'page-back' }, `Back to ${backLabel}`),
+        }),
       ),
     ));
     await writeRoute(route, article.title, article.description, body);

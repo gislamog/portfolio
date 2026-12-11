@@ -5,16 +5,11 @@
 }
 
 
-.explore-intro .portfolio-summary { max-width: none; padding-inline-start: 0; }
-.explore-intro .portfolio-summary::before { content: none; }
-
 .explore-index .explore-feature {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
   overflow: hidden;
-  border-color: rgb(255 192 163 / 36%);
-  background: linear-gradient(145deg, rgb(40 44 65 / 92%), rgb(25 27 41 / 96%));
 }
 
 .explore-cluster-visual {
@@ -62,27 +57,6 @@
   gap: 0.45rem;
 }
 
-.explore-actions a,
-.explore-entry a,
-.explore-back {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--interior-peach, #ffc0a3);
-}
-
-.explore-actions .explore-primary {
-  background: linear-gradient(135deg, #ffd2b6, #e8a181);
-  color: #221323;
-  font-weight: 700;
-  padding: 0.35rem 0.7rem;
-}
-
-.explore-page .portfolio-pill,
-.explore-dialog .portfolio-pill { font-size: 0.875rem; }
-.explore-primary:hover { text-decoration: underline; }
-
 .explore-collection {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -120,33 +94,23 @@
   --bg-card: #232532;
   --bg-elevated: #20222f;
   --border: rgb(237 219 226 / 23%);
-  max-width: 54rem;
-  margin-inline: auto;
   color: #fcf2eb;
   overflow-wrap: anywhere;
 }
 
-/* On a page the title sits on the background and only the body is a panel. */
-.explore-reading-header { margin-block-end: clamp(1rem, 2.2vw, 1.5rem); text-shadow: 0 1px 10px rgb(9 9 18 / 78%); }
-.explore-reading-header h1 { font: 400 clamp(2.15rem, 4.1vw, 3.7rem)/1.02 var(--interior-serif, 'Newsreader', Georgia, serif); letter-spacing: -0.03em; margin: 0 0 0.6rem; }
-.explore-reading-header > p { color: #f5e8e8; margin: 0; max-width: 60ch; }
-.explore-reading-header > .explore-article-meta { color: var(--interior-peach, #ffc0a3); font-size: 0.85rem; letter-spacing: 0.04em; margin-block-end: 0.5rem; }
-
-.explore-reading-body {
+/* On a page the title sits on the background, aligned with every other page,
+   and only the body is a panel, kept to a comfortable reading width. */
+.explore-reading-body.panel {
+  max-width: 54rem;
   padding: clamp(1rem, 4vw, 2.6rem);
-  background: #191b27;
-  border: 1px solid rgb(237 219 226 / 23%);
-  border-radius: 1rem;
 }
 
 .explore-reading h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); }
 .explore-reading-body > h2 { margin-block-start: 1.35rem; }
 .explore-reading-body > p { color: #e2d4d7; }
-.explore-reading :where(a) { color: #ffc0a3; }
+.explore-reading :where(a:not(.button, .page-back)) { color: #ffc0a3; }
 .explore-reading nav { margin-block-end: 1.1rem; }
-.explore-reading nav .portfolio-pill:not(.explore-primary) { padding: 0.35rem 0.8rem; }
 .explore-article-source { margin-block-start: 1.4rem; }
-.explore-back { margin-block-end: 0.6rem; }
 
 .explore-dialog {
   width: min(92vw, 58rem);
@@ -181,23 +145,7 @@
   border-bottom: 1px solid rgb(237 219 226 / 20%);
 }
 
-.explore-dialog-toolbar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 44px;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid rgb(237 219 226 / 28%);
-  border-radius: 0.55rem;
-  background: #262838;
-  color: #fcf2eb;
-  font: inherit;
-  cursor: pointer;
-}
-
-.explore-dialog .explore-reading { max-width: none; padding: clamp(1rem, 4vw, 2.6rem); }
-.explore-dialog .explore-reading-header { text-shadow: none; }
-.explore-dialog .explore-reading-body { padding: 0; border: 0; border-radius: 0; background: none; }
+.explore-dialog .explore-reading { padding: clamp(1rem, 4vw, 2.6rem); }
 
 .explore-demo {
   --text: #fcf2eb;
@@ -226,21 +174,6 @@
   height: 100%;
 }
 
-.explore-workspace .portfolio-section-intro { margin: 0; }
-.explore-workspace .portfolio-section-intro h1 {
-  margin: 0 0 0.2rem;
-  font-size: clamp(1.55rem, 3.7vw, 2.8rem);
-}
-
-.explore-workspace .portfolio-summary {
-  padding-inline-start: 0;
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.35;
-}
-
-.explore-workspace .portfolio-summary::before { content: none; }
-
 .explore-workspace-links {
   display: flex;
   flex-wrap: wrap;
@@ -251,7 +184,6 @@
 }
 
 .explore-workspace-links a { color: var(--interior-peach); }
-.explore-workspace-links .explore-back { margin: 0; }
 
 .explore-workspace .explore-demo {
   container-type: size;

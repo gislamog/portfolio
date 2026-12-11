@@ -600,13 +600,25 @@
   transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
-@media (hover: hover) {
-  .portfolio-pill--static:hover {
-    transform: translateY(-2px);
-    border-color: rgb(200 196 237 / 62%);
-    background-color: rgb(255 224 209 / 8%);
-  }
+/* Tags are labels, not controls, so they don't move on hover. A sheen of light
+   crosses them instead. */
+:is(.portfolio-tag, .portfolio-tech > .portfolio-pill)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 238 226 / 30%) 50%, transparent 60%) 100% 0 / 250% 100% no-repeat;
+  pointer-events: none;
+}
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.portfolio-tag, .portfolio-tech > .portfolio-pill):hover::before {
+    background-position: 0 0;
+    transition: background-position 700ms ease;
+  }
+}
+
+@media (hover: hover) {
   .portfolio-tech li:hover .portfolio-tech-icon {
     filter: brightness(1.12);
   }
@@ -849,7 +861,6 @@
   .city-nav a:is(:hover, :focus-visible, [aria-current="page"]) .city-nav-label::after,
   .portfolio-home .portfolio-actions .portfolio-action:is(:hover, :active),
   .portfolio-home .portfolio-action:hover:not(:active) .portfolio-action-arrow,
-  .portfolio-shell .portfolio-pill--static:hover,
   .portfolio-shell .portfolio-contacts a:hover .portfolio-contact-icon {
     transform: none;
   }
@@ -859,45 +870,4 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-}
-
-.portfolio-interior {
-  --interior-peach: #ffc0a3;
-  --interior-muted: #e2d4d7;
-  --interior-line: rgb(237 219 226 / 23%);
-  --interior-serif: 'Newsreader', Georgia, serif;
-  user-select: auto;
-  -webkit-user-select: auto;
-}
-
-.portfolio-interior .app-viewport > main {
-  display: block;
-  padding: clamp(1.4rem, 3vw, 2.5rem) clamp(1rem, 5vw, 5rem) 2.5rem;
-}
-
-/* One content width for every interior page (Home has its own layout).
-   Pages with less content center a narrower column inside this width. */
-.portfolio-content {
-  max-width: 80rem;
-  margin-inline: auto;
-}
-
-
-.portfolio-section-intro {
-  margin-block-end: clamp(1.15rem, 2.2vw, 1.65rem);
-}
-
-.portfolio-section-intro .portfolio-summary { font-size: 1rem; }
-
-.portfolio-section-intro h1 {
-  font: 400 clamp(2.15rem, 4.1vw, 3.7rem)/0.98 var(--interior-serif);
-  letter-spacing: -0.045em;
-  margin-block-end: 0.7rem;
-}
-
-.portfolio-card {
-  border: 1px solid rgb(255 236 228 / 8%);
-  border-radius: 1.125rem;
-  background: linear-gradient(180deg, rgb(24 23 31 / 86%), rgb(15 15 21 / 90%));
-  box-shadow: inset 0 1px rgb(255 240 232 / 7%), 0 22px 50px rgb(4 5 10 / 38%);
 }

@@ -7,6 +7,7 @@ import { bachelorsDegree, mastersDegree, type Degree } from '../data/education';
 import { educationDocuments, exploreArticles, type ExploreArticleId } from '../data/explore';
 import { projects } from '../data/projects';
 import { BackLink, backState } from '../components/BackLink';
+import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { ExploreArticleDocument } from './ExploreArticleDocument';
 import './EducationPage.css';
@@ -50,7 +51,7 @@ function DegreeCard({ degree }: { degree: Degree }) {
   const Icon = graduate ? LuGraduationCap : FiBookOpen;
   const [school, college] = degree.school.split(' — ');
   return (
-    <article id={degree.id} className={`portfolio-card education-degree education-degree--${degree.id}`}
+    <article id={degree.id} className={`panel${graduate ? ' panel--featured' : ''} education-degree education-degree--${degree.id}`}
       aria-labelledby={`${degree.id}-title`}>
       <div className="education-degree-mark">
         <Icon aria-hidden="true" />
@@ -91,16 +92,13 @@ export function EducationPage() {
 
   return (
     <div className="portfolio-content education-page">
-      <header className="portfolio-section-intro">
-        <p className="portfolio-eyebrow">Academic background</p>
-        <h1>Education</h1>
-        <p className="portfolio-summary">A master’s in computer science, finished while shipping production code full time, with coursework in machine learning, security, and big data.</p>
-      </header>
+      <PageHeader eyebrow="Academic background" title="Education"
+        summary="A master’s in computer science, finished while shipping production code full time, with coursework in machine learning, security, and big data." />
 
       <div className="education-degrees">
         <DegreeCard degree={mastersDegree} />
         <DegreeCard degree={bachelorsDegree} />
-        <Link className="portfolio-card education-certificate" id="big-data-cert" to={certificateHref}
+        <Link className="panel panel--interactive education-certificate" id="big-data-cert" to={certificateHref}
           aria-label="View the Big Data Professional Certification from Arizona State University">
           <FiAward className="education-certificate-mark" aria-hidden="true" />
           <div>
@@ -116,7 +114,7 @@ export function EducationPage() {
         <h2 id="education-focus-title">Areas of focus</h2>
         <ul>
           {focusAreas.map(({ icon: Icon, title, summary, projects: ids }) => (
-            <li key={title}>
+            <li className="panel" key={title}>
               <Icon aria-hidden="true" />
               <div>
                 <h3>{title}</h3>
@@ -124,7 +122,7 @@ export function EducationPage() {
                 <div className="education-focus-links">
                   <p className="education-focus-links-label"><FiFolder aria-hidden="true" /> Course projects</p>
                   {ids.map((id) => (
-                    <Link className="portfolio-pill education-project-link" key={id} to={`/projects/${id}`} state={fromEducation}>
+                    <Link className="button" key={id} to={`/projects/${id}`} state={fromEducation}>
                       {projectTitle(id)} <FiArrowRight aria-hidden="true" />
                     </Link>
                   ))}
@@ -145,8 +143,7 @@ export function EducationDocumentPage({ id }: { id: ExploreArticleId }) {
 
   return (
     <div className="portfolio-content explore-page">
-      <BackLink className="explore-back" fallback={{ to: '/education', label: 'Education' }} />
-      <ExploreArticleDocument id={id} />
+      <ExploreArticleDocument id={id} back={<BackLink className="page-back" fallback={{ to: '/education', label: 'Education' }} />} />
     </div>
   );
 }

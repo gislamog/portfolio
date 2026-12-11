@@ -303,7 +303,7 @@ export function LearningMcsPortfolioArticle({ includeTitle = true }: { includeTi
         collision-prediction network from CSE 571.
       </p>
       <p className="report-actions">
-        <a className="btn btn-ghost" href={portfolioMeta.pdfUrl} target="_blank" rel="noreferrer">
+        <a className="button" href={portfolioMeta.pdfUrl} target="_blank" rel="noreferrer">
           Original PDF
         </a>
         <span className="report-completed">{portfolioMeta.completed}</span>

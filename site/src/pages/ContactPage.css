@@ -1,6 +1,3 @@
-.contact-page .portfolio-summary { max-width: none; padding-inline-start: 0; }
-.contact-page .portfolio-summary::before { content: none; }
-
 .contact-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);

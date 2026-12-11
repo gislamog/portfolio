@@ -1,16 +1,5 @@
 .education-page :where(p, ul) { margin: 0; }
 
-.education-page .portfolio-section-intro {
-  margin-block-end: clamp(1rem, 2vw, 1.65rem);
-  text-align: center;
-}
-
-.education-page .portfolio-section-intro :is(h1, .portfolio-summary) { margin-inline: auto; }
-.education-page .portfolio-eyebrow { justify-content: center; }
-.education-page .portfolio-eyebrow::after,
-.education-page .portfolio-summary::before { content: none; }
-.education-page .portfolio-summary { padding-inline-start: 0; }
-
 .education-degrees,
 .education-focus ul {
   display: grid;
@@ -26,24 +15,19 @@
 
 .education-focus ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.education-page :is(.education-degree, .education-certificate) {
+.education-degree, .education-certificate {
   min-width: 0;
   padding: clamp(0.9rem, 2vw, 1.4rem);
-  background: linear-gradient(135deg, rgb(43 43 58 / 94%), rgb(26 29 41 / 91%));
   scroll-margin-block-start: 1rem;
 }
 
-.education-page .education-degree {
+.education-degree {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
 }
 
-.education-page .education-degree--masters {
-  grid-area: masters;
-  border-color: rgb(255 192 163 / 78%);
-  background: linear-gradient(145deg, rgb(65 48 65 / 95%), rgb(43 33 50 / 94%));
-}
+.education-degree--masters { grid-area: masters; }
 
 .education-degree--bachelors { grid-area: bachelors; }
 
@@ -97,19 +81,15 @@
 
 .education-degree-footer svg { flex: none; }
 
-.education-page .education-certificate {
+.education-certificate {
   grid-area: certificate;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.65rem;
   align-items: center;
   padding-block: clamp(0.65rem, 1.4vw, 0.9rem);
-  color: inherit;
-  text-decoration: none;
-  border-color: rgb(201 170 232 / 45%);
 }
 
-.education-certificate:is(:hover, :focus-visible) { border-color: #dcc0f1; }
 .education-certificate :is(.education-level, svg) { color: #ddc3f4; }
 .education-certificate-mark { font-size: 1.25rem; }
 .education-certificate h2 { margin: 0.1rem 0; font-size: 1.1rem; }
@@ -129,10 +109,7 @@
   gap: 0.65rem;
   align-items: flex-start;
   margin: 0;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid rgb(237 219 226 / 16%);
-  border-radius: 0.75rem;
-  background: rgb(30 34 48 / 83%);
+  padding: clamp(0.85rem, 1.6vw, 1.1rem);
 }
 
 .education-focus svg {
@@ -177,20 +154,6 @@
 }
 
 .education-focus .education-focus-links svg { margin: 0; font-size: 0.95rem; }
-
-.education-page .education-project-link {
-  gap: 0.6rem;
-  min-height: 44px;
-  padding: 0.45rem 0.7rem;
-  color: var(--interior-peach);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.education-page .education-project-link:is(:hover, :focus-visible) {
-  border-color: var(--interior-peach);
-  color: #fff0e8;
-}
 
 .education-page a:focus-visible { outline: 2px solid var(--interior-peach); outline-offset: 3px; }
 

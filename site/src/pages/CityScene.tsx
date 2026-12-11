@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { rainDefaults } from './rainSettings';
 import { startGlass, type CityBackground, type GlassScroll } from './renderGlass';
 import { startRain } from './renderRain';
+import { fetchPriority } from '../utils/fetchPriority';
 
 const city = `${import.meta.env.BASE_URL}images/city/city-front-on`;
 
@@ -158,12 +159,12 @@ export function CityScene({ streetRain, background, viewport }: {
           <picture>
             <source media="(max-width: 700px)" srcSet={`${city}-mobile.webp`} />
             <img ref={cityImage} data-city-image="city" src={`${city}.webp`}
-              fetchPriority={background === 'city' ? 'high' : 'low'} onLoad={syncStaticBackground} alt="" />
+              {...fetchPriority(background === 'city' ? 'high' : 'low')} onLoad={syncStaticBackground} alt="" />
           </picture>
           <img ref={workImage} className="city-work-image" data-city-image="work" src={workBackground}
-            fetchPriority={background === 'work' ? 'high' : 'low'} onLoad={syncStaticBackground} alt="" />
+            {...fetchPriority(background === 'work' ? 'high' : 'low')} onLoad={syncStaticBackground} alt="" />
           <img ref={educationImage} data-city-image="education" src={educationBackground}
-            fetchPriority={background === 'education' ? 'high' : 'low'} onLoad={syncStaticBackground} alt="" />
+            {...fetchPriority(background === 'education' ? 'high' : 'low')} onLoad={syncStaticBackground} alt="" />
           {streetRain && <canvas ref={canvas} className="city-rain" aria-hidden="true" />}
         </div>
         <div className="city-fog" aria-hidden="true" />

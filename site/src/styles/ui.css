@@ -1,0 +1,195 @@
+/* Shared building blocks for every page except Home.
+   Each piece is defined once here; page stylesheets only handle their own layout. */
+
+.portfolio-interior {
+  --interior-peach: #ffc0a3;
+  --interior-muted: #e2d4d7;
+  --interior-line: rgb(237 219 226 / 23%);
+  --interior-serif: 'Newsreader', Georgia, serif;
+  /* Frosted glass over the city: anything that sits on the background uses these. */
+  --glass-fill: linear-gradient(160deg, rgb(32 29 44 / 64%), rgb(15 16 26 / 74%));
+  --glass-blur: blur(14px) saturate(1.3);
+  --glass-edge: rgb(255 226 214 / 15%);
+  --glow: 255 172 139;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+.portfolio-interior .app-viewport > main {
+  --page-top: clamp(1.4rem, 3vw, 2.5rem);
+  display: block;
+  padding: var(--page-top) clamp(1rem, 5vw, 5rem) 2.5rem;
+}
+
+/* One content width for every interior page.
+   Pages with less content center a narrower column inside this width. */
+.portfolio-content {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+/* Page header: eyebrow, title and summary, sitting on the city background.
+   Three sizes: page (main sections), detail (a project or article), compact (demo workspace). */
+.page-header {
+  margin-block-end: clamp(1.15rem, 2.2vw, 1.65rem);
+  text-shadow: 0 2px 8px #10111b;
+}
+
+.page-header-back { margin-block-end: 0.35rem; }
+
+.page-header .page-eyebrow {
+  margin-block-end: 0.65rem;
+  color: var(--interior-peach);
+}
+
+.page-header h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 5vw, 5.2rem)/0.95 var(--interior-serif);
+  letter-spacing: -0.045em;
+  text-shadow: 0 4px 24px rgb(8 10 17 / 48%);
+}
+
+/* Titles take focus on page load for screen readers; they are not controls. */
+.page-header h1:focus { outline: none; }
+
+.page-header .page-summary {
+  margin: 0.7rem 0 0;
+  color: #fcf2eb;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.page-header--detail h1 { font-size: clamp(2.1rem, 3.3vw, 3.15rem); line-height: 1; }
+.page-header--detail .page-summary { max-width: 76ch; }
+
+.page-header--compact { margin: 0; }
+.page-header--compact .page-header-back { margin: 0; }
+.page-header--compact h1 { font-size: clamp(1.55rem, 3.7vw, 2.8rem); }
+.page-header--compact .page-summary { margin-block-start: 0.2rem; font-size: 0.84rem; line-height: 1.35; }
+
+/* "Back to …" links above a title. */
+.page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--interior-peach);
+}
+
+.page-back:focus-visible {
+  outline: 2px solid var(--interior-peach);
+  outline-offset: 3px;
+}
+
+/* Panel: a frosted-glass surface with a thin light along its top edge. */
+.panel {
+  --panel-tint: 9%;
+  position: relative;
+  border: 1px solid var(--glass-edge);
+  border-radius: 1.125rem;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(var(--glow) / var(--panel-tint)), transparent 60%),
+    var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px rgb(255 238 228 / 9%), 0 24px 60px rgb(4 5 10 / 42%);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px 14% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 214 192 / 90%), transparent);
+  box-shadow: 0 0 10px 1px rgb(var(--glow) / 45%);
+  pointer-events: none;
+}
+
+/* The panel a page leads with: a peach edge and a warmer glow. */
+.panel--featured {
+  --panel-tint: 22%;
+  border-color: rgb(255 192 163 / 72%);
+  box-shadow: inset 0 1px rgb(255 238 228 / 9%), 0 0 22px rgb(var(--glow) / 12%), 0 24px 60px rgb(4 5 10 / 42%);
+}
+
+/* Panels that are links light up on hover, like buttons do. */
+.panel--interactive {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.panel--interactive:is(:hover, :focus-within) {
+  border-color: rgb(255 192 163 / 65%);
+  box-shadow: inset 0 1px rgb(255 238 228 / 9%), 0 0 24px rgb(var(--glow) / 16%), 0 24px 60px rgb(4 5 10 / 42%);
+  text-decoration: none;
+}
+
+/* A part of a panel: separated by a hairline rather than boxed again. */
+.panel-section {
+  padding-block: 1.05rem;
+  border-block-start: 1px solid var(--interior-line);
+}
+
+.panel-section:first-child { padding-block-start: 0; border-block-start: 0; }
+.panel-section:last-child { padding-block-end: 0; }
+
+/* Buttons. Secondary is glass with a peach outline that lights up on hover;
+   primary is solid peach. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgb(255 200 175 / 40%);
+  border-radius: 0.7rem;
+  background: linear-gradient(180deg, rgb(255 214 194 / 9%), rgb(255 170 135 / 3%));
+  box-shadow: inset 0 1px rgb(255 240 230 / 9%);
+  color: #ffe2d3;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease, color 180ms ease;
+}
+
+.button:disabled { cursor: wait; opacity: 0.8; }
+
+.button svg { flex: none; transition: transform 180ms ease; }
+
+.button:is(:hover, :focus-visible):not(:disabled) {
+  border-color: rgb(255 214 192 / 95%);
+  background-color: rgb(var(--glow) / 13%);
+  box-shadow: inset 0 0 12px rgb(var(--glow) / 20%), 0 0 18px rgb(var(--glow) / 32%);
+  color: #fff4ec;
+  text-decoration: none;
+}
+
+.button:hover > svg:last-child { transform: translateX(3px); }
+
+.button:focus-visible {
+  outline: 2px solid var(--interior-peach);
+  outline-offset: 3px;
+}
+
+.button--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ffd2b6, #e8a181);
+  box-shadow: 0 3px 14px rgb(15 9 15 / 35%);
+  color: #221323;
+  font-weight: 700;
+}
+
+.button--primary:is(:hover, :focus-visible):not(:disabled) {
+  border-color: transparent;
+  box-shadow: 0 0 20px rgb(var(--glow) / 45%);
+  color: #221323;
+  filter: brightness(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button svg { transition: none; }
+  .button:hover > svg:last-child { transform: none; }
+}

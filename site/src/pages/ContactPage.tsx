@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedin, FaRegHandshake } from 'react-icons/fa6';
 import { FiMail, FiPhone } from 'react-icons/fi';
 import { profile } from '../data/profile';
 import { ContactForm } from '../components/ContactForm';
+import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import './ContactPage.css';
 
@@ -24,15 +25,12 @@ export function ContactPage() {
 
   return (
     <div id="contact-page" className="portfolio-content contact-page">
-      <header className="portfolio-section-intro">
-        <p className="portfolio-eyebrow">Get in touch</p>
-        <h1>Contact</h1>
-        <p className="portfolio-summary">I’m open to software engineering and related roles. I also welcome questions about my projects, requests for repository access, and opportunities to collaborate or connect.</p>
-      </header>
+      <PageHeader eyebrow="Get in touch" title="Contact"
+        summary="I’m open to software engineering and related roles. I also welcome questions about my projects, requests for repository access, and opportunities to collaborate or connect." />
 
       <div className="contact-columns">
         <ContactForm key={initialMessage} initialMessage={initialMessage} />
-        <aside className="portfolio-card contact-profile" aria-label="Contact details">
+        <aside className="panel contact-profile" aria-label="Contact details">
           <header className="contact-profile-person">
             <img src={`${import.meta.env.BASE_URL}avatar-cat.jpg`} alt="" width={48} height={48} />
             <div>
