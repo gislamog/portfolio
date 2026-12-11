@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { Link } from 'react-router-dom';
 import {
   portfolioMeta,
   portfolioPapers,
@@ -290,26 +291,52 @@ function Paper({ paper, flashHeading }: { paper: ReportPaper; flashHeading: (id:
   );
 }
 
+const summaryId = 'portfolio-summary';
+
+/** Side column: the original PDF, when it was completed, and links to each part of the report. */
+export function McsPortfolioAside() {
+  const contents = [
+    { id: summaryId, title: portfolioSummary.title },
+    ...portfolioPapers.map(({ id, title, courseCode }) => ({ id, title, courseCode })),
+  ];
+  return (
+    <>
+      <a className="button button--primary" href={portfolioMeta.pdfUrl} target="_blank" rel="noreferrer">
+        Original PDF
+      </a>
+      <dl className="reading-facts">
+        <div><dt>Completed</dt><dd>{portfolioMeta.completed}</dd></div>
+      </dl>
+      <nav aria-labelledby="report-contents-heading">
+        <h2 id="report-contents-heading" className="reading-aside-label">Contents</h2>
+        <ul className="reading-contents">
+          {contents.map((part) => (
+            <li key={part.id}>
+              <Link to={{ hash: `#${part.id}` }} replace>
+                {'courseCode' in part && <span>{part.courseCode}</span>}
+                {part.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
+  );
+}
+
 export function LearningMcsPortfolioArticle({ includeTitle = true }: { includeTitle?: boolean }) {
   const { flashHeading } = useHashScrollFlash();
 
   return (
     <div className="report-page">
-      <p className="section-label">Master&apos;s Degree</p>
       {includeTitle && <h1>{portfolioMeta.title}</h1>}
       <p className="page-lead">
         The degree completion artifact for my M.S. in Computer Science at Arizona State University, collecting two
         graduate machine learning projects: an unsupervised clustering study from CSE 575 and a supervised
         collision-prediction network from CSE 571.
       </p>
-      <p className="report-actions">
-        <a className="button" href={portfolioMeta.pdfUrl} target="_blank" rel="noreferrer">
-          Original PDF
-        </a>
-        <span className="report-completed">{portfolioMeta.completed}</span>
-      </p>
 
-      <article className="report-paper">
+      <article id={summaryId} className="report-paper">
         <header className="report-paper-head">
           <h2>{portfolioSummary.title}</h2>
           <p className="report-author">{portfolioMeta.author}</p>

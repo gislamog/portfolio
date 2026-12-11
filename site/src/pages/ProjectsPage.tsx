@@ -127,7 +127,7 @@ function ProjectMedia({ project }: { project: Project }) {
 
   if (project.id === 'git-worktrees') {
     return (
-      <figure className="panel projects-diagram">
+      <figure className="projects-diagram">
         <figcaption>How local branches stay isolated</figcaption>
         <div className="portfolio-pill portfolio-pill--static">Bash CLI generates routes and mounts</div>
         <div className="projects-diagram-branches">
@@ -141,7 +141,7 @@ function ProjectMedia({ project }: { project: Project }) {
 
   if (project.id === 'capstone') {
     return (
-      <figure className="panel projects-diagram">
+      <figure className="projects-diagram">
         <figcaption>Assignment workflow</figcaption>
         <ol className="projects-workflow">
           <li className="portfolio-pill portfolio-pill--static">Administrator assigns reviews</li>
@@ -274,44 +274,39 @@ export function ProjectStudyPage() {
   }
 
   const hasMedia = !!(project.images?.length || project.image || diagramProjects.has(project.id));
+  const eyebrow = workProjects.has(project.id) ? 'Work project' : 'Project';
+  const back = fromWork
+    ? <Link className="page-back" to={`/experience#${from.role ?? workRoleId}`}><FiArrowLeft aria-hidden="true" /> Back to Work</Link>
+    : <BackLink className="page-back" fallback={{ to: projectHref(project.id), label: 'Projects' }} />;
 
+  const tags = <ProjectTags project={project} />;
+
+  // Only the title sits above; what it is, the points, tags, and media share one panel.
+  // Projects without screenshots or a diagram put their tags and links in a side column,
+  // as the Education and Explore reading pages do.
   return (
-    <article className={`portfolio-content projects-page projects-study projects-study-layout${hasMedia ? '' : ' projects-study-layout--text'}`}>
-      <PageHeader size="detail" className="projects-study-header" titleRef={heading}
-        eyebrow={workProjects.has(project.id) ? 'Work project' : 'Project'}
-        title={project.title} summary={study?.summary ?? project.description}
-        back={fromWork
-          ? <Link className="page-back" to={`/experience#${from.role ?? workRoleId}`}><FiArrowLeft aria-hidden="true" /> Back to Work</Link>
-          : <BackLink className="page-back" fallback={{ to: projectHref(project.id), label: 'Projects' }} />}>
-        <ProjectTags project={project} />
-      </PageHeader>
-      <div className="panel projects-study-body">
-          {study ? (
-            <>
-              <section>
-                <h2>My role</h2>
-                <p>{study.role}</p>
-              </section>
-              {study.sections.map(({ title, text }) => (
-                <section key={title}>
-                  <h2>{title}</h2>
-                  <p>{text}</p>
-                </section>
-              ))}
-            </>
-          ) : (
-            <section>
-              <h2>Highlights</h2>
-              <ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-            </section>
-          )}
-          <ProjectActions project={project} fromWork={fromWork} />
-      </div>
-      {hasMedia && (
-        <div className="projects-study-aside">
-          <ProjectMedia key={project.id} project={project} />
+    <article className="portfolio-content projects-page projects-study">
+      <PageHeader size="detail" titleRef={heading} back={back} eyebrow={eyebrow} title={project.title} />
+      <div className={`panel projects-showcase${hasMedia ? '' : ' projects-showcase--text'}`}>
+        <div className="projects-showcase-copy">
+          <p className="projects-showcase-lead">{study?.summary ?? project.description}</p>
+          <ul className="projects-showcase-points">
+            {(study?.points ?? project.highlights).map((point) => <li key={point}>{point}</li>)}
+          </ul>
+          {hasMedia && <ProjectActions project={project} fromWork={fromWork} />}
         </div>
-      )}
+        {hasMedia ? (
+          <div className="projects-showcase-media">
+            <ProjectMedia key={project.id} project={project} />
+            {tags}
+          </div>
+        ) : (
+          <div className="projects-showcase-side">
+            <ProjectActions project={project} fromWork={fromWork} />
+            {tags}
+          </div>
+        )}
+      </div>
     </article>
   );
 }

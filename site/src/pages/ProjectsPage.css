@@ -10,62 +10,85 @@
   outline-offset: 3px;
 }
 
-/* A compact full-width header, then the text panel and media side by side,
-   both starting at the same height and visible without scrolling. */
-.projects-study-layout {
+/* Project pages: the title above, then text and media together in one panel,
+   copy beside the screenshots, sized to fit a laptop screen without scrolling. */
+.projects-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: 'header header' 'body aside';
-  column-gap: clamp(1rem, 2.5vw, 2rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(1.1rem, 2.6vw, 2.2rem);
+  align-items: center;
+  padding: clamp(1rem, 2vw, 1.4rem);
+}
+
+.projects-showcase-copy {
+  display: grid;
+  gap: 0.85rem;
+  padding-inline-start: clamp(0.1rem, 0.8vw, 0.6rem);
+}
+
+.projects-page .projects-showcase-lead {
+  margin: 0;
+  color: #fcf2eb;
+  font: 400 clamp(1.1rem, 1.45vw, 1.3rem)/1.4 var(--interior-serif);
+  letter-spacing: -0.01em;
+}
+
+.projects-showcase-points {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.7rem 0 0 1.1rem;
+  border-block-start: 1px solid var(--interior-line);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.projects-showcase-points li::marker { color: var(--interior-peach); }
+
+.projects-showcase :is(.projects-actions, .projects-tags) { margin: 0; }
+
+/* Without media, links and tags take a side column, set off by a hairline. */
+.projects-showcase--text {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
   align-items: start;
 }
 
-.projects-study-header { grid-area: header; }
-.projects-study-body { grid-area: body; }
-.projects-study-aside { grid-area: aside; }
-
-/* Text-only projects: use the full width, with sections side by side. */
-.projects-study-layout--text {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'header' 'body';
+.projects-showcase-side {
+  display: grid;
+  gap: 1.1rem;
+  align-self: stretch;
+  align-content: start;
+  padding-inline-start: clamp(1.25rem, 3vw, 2.25rem);
+  border-inline-start: 1px solid var(--interior-line);
 }
 
-@media (min-width: 801px) {
-  .projects-study-layout--text .projects-study-body {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 4vw, 3.25rem);
+.projects-showcase-side .projects-actions { display: grid; justify-items: start; }
+
+/* Tags sit under the screenshots, where that column has room to spare. */
+.projects-showcase-media { display: grid; gap: 0.75rem; min-width: 0; }
+.projects-showcase-media .projects-tags { justify-content: center; }
+
+/* Inside the panel the screenshots sit on the glass, so they drop their own shadow.
+   Tall screenshots are capped in height and centered, so every page fits one screen. */
+.projects-showcase-media :is(.projects-carousel, .projects-study-image) { box-shadow: 0 0 0 1px rgb(255 226 214 / 12%); }
+.projects-showcase-media .projects-media { display: grid; justify-items: center; }
+
+.projects-showcase-media :is(.projects-carousel-track img, .projects-study-image) {
+  width: auto;
+  max-width: 100%;
+  max-height: 17rem;
+}
+.projects-showcase-media .projects-media figcaption { margin-block-start: 0.5rem; font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .projects-showcase { grid-template-columns: minmax(0, 1fr); }
+  .projects-showcase-media { grid-row: 1; }
+  .projects-showcase-side {
+    padding: 1.1rem 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--interior-line);
   }
-
-  .projects-study-layout--text .projects-study-body > :is(section:first-child, .projects-actions) { grid-column: 1 / -1; }
-  .projects-study-layout--text .projects-study-body section:nth-child(2) { border-block-start: 1px solid var(--interior-line); }
 }
-
-
-/* Starts level with the text panel and stays beside it while scrolling. */
-.projects-study-aside {
-  position: sticky;
-  top: 5rem;
-  min-width: 0;
-}
-
-/* All of a project's text lives in one panel, so it reads easily over the city background. */
-.projects-study-body {
-  min-width: 0;
-  padding: clamp(1.1rem, 2.4vw, 1.8rem);
-}
-
-.projects-study-body section {
-  padding-block: 1.1rem;
-  border-block-start: 1px solid var(--interior-line);
-}
-
-.projects-study-body section:first-child { padding-block-start: 0; border-block-start: 0; }
-.projects-study-body h2 { margin: 0 0 0.45rem; font-size: clamp(1.15rem, 2vw, 1.45rem); }
-.projects-study-body p { margin: 0; line-height: 1.65; }
-.projects-study-body ul { margin: 0; padding-inline-start: 1.1rem; line-height: 1.6; }
-.projects-study-body li::marker { color: var(--interior-peach); }
-.projects-study-header .projects-tags { margin-block: 1rem 0; }
 
 .projects-study-image {
   display: block;
@@ -442,10 +465,14 @@
   min-width: 0;
 }
 
+/* Drawn on a faint inset rather than its own panel, since it already sits in one. */
 .projects-diagram {
   margin: 0;
   min-width: 0;
-  padding: clamp(1.1rem, 2.4vw, 1.8rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--interior-line);
+  border-radius: 0.7rem;
+  background: rgb(255 224 209 / 4%);
   display: grid;
   justify-items: center;
   gap: 0.85rem;
@@ -488,41 +515,12 @@
 .projects-workflow {
   display: grid;
   gap: 0.65rem;
+  margin: 0;
   list-style: none;
   padding: 0;
 }
 
 .projects-workflow li { justify-content: center; margin: 0; }
-
-.projects-image-button {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  background: #10121b;
-  border: 0;
-  border-radius: 0.7rem;
-  box-shadow: 0 18px 44px rgb(4 5 10 / 40%);
-  cursor: zoom-in;
-}
-
-.projects-image-button img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-}
-
-.projects-image-button svg {
-  position: absolute;
-  inset: auto 0.5rem 0.5rem auto;
-  box-sizing: content-box;
-  padding: 0.55rem;
-  border-radius: 0.35rem;
-  background: #151623;
-  color: #fcf2eb;
-}
 
 .projects-page .projects-media figcaption {
   margin-block-start: 0.6rem;
@@ -624,13 +622,6 @@
 
 @media (max-width: 800px) {
   .projects-index .projects-featured { grid-template-columns: minmax(0, 1fr); }
-  .projects-study-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: 'header' 'aside' 'body';
-  }
-  .projects-study-layout--text { grid-template-areas: 'header' 'body'; }
-  .projects-study-aside { position: static; margin-block-end: 1.1rem; }
 }
 
 @media (max-width: 570px) {

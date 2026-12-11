@@ -6,13 +6,7 @@
   --report-font: 'Times New Roman', Times, Georgia, serif;
 }
 
-/* The page-header h1/lead default to the site's left-aligned page style, but
-   every other Learning article (e.g. the local-AI write-up) centers its
-   title, so this one should match. */
-.report-page > h1,
-.report-page > .page-lead {
-  text-align: center;
-}
+.report-page > .page-lead { margin: 0; }
 
 /* The serif is scoped to the transcribed papers so the article's intro
    matches the rest of the Learning page. */
@@ -23,19 +17,6 @@
 .report-paper h3,
 .report-paper h4 {
   font-family: var(--report-font);
-}
-
-.report-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.25rem 0 0 !important;
-}
-.report-completed {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--accent);
 }
 
 /* ---- Paper body ---- */

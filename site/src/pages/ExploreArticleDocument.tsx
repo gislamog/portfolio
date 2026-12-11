@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
-import { LearningMcsPortfolioArticle } from '../components/LearningMcsPortfolioArticle';
-import { LearningBigDataCertArticle } from '../components/LearningBigDataCertArticle';
+import { LearningMcsPortfolioArticle, McsPortfolioAside } from '../components/LearningMcsPortfolioArticle';
+import { BigDataCertAside, LearningBigDataCertArticle } from '../components/LearningBigDataCertArticle';
 import { educationDocuments, exploreArticles, type ExploreArticleId } from '../data/explore';
 import { backState } from '../components/BackLink';
 import { demoHref } from '../data/projects';
@@ -44,24 +44,44 @@ const articleEyebrow = (article: (typeof exploreArticles)[ExploreArticleId]) =>
 export function ExploreArticleDocument({ id, back, framed = true }: { id: ExploreArticleId; back?: ReactNode; framed?: boolean }) {
   const article = exploreArticles[id];
   const fromArticle = backState(`/explore/${id}`, article.title);
+  const related = 'demo' in article && (
+    <nav aria-label="Related to this article" className="explore-actions">
+      <Link className="button button--primary" to={demoHref(article.demo)}>Try the demo</Link>
+      <Link className="button" to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
+    </nav>
+  );
+  const source = 'demo' in article && (
+    <p className="explore-article-source">Full methods and results in the <Link to={educationDocuments['mcs-portfolio']} state={fromArticle}>MCS Portfolio Report</Link>.</p>
+  );
+  // Key facts and actions go in a side column, so the text keeps a readable width
+  // while the panel spans the page like every other panel. The article dialog is
+  // too narrow for two columns, so there the links stay above and below the text.
+  const aside = id === 'big-data-cert' ? <BigDataCertAside />
+    : id === 'mcs-portfolio' ? <McsPortfolioAside />
+    : framed && related ? <>{related}{source}</>
+    : null;
+  const content = (
+    <>
+      {!aside && related}
+      {id === 'kmeans-initialization' && <KMeansArticle />}
+      {id === 'robot-collision-prediction' && <RobotArticle />}
+      {id === 'mcs-portfolio' && <LearningMcsPortfolioArticle includeTitle={false} />}
+      {id === 'big-data-cert' && <LearningBigDataCertArticle includeTitle={false} />}
+      {!aside && source}
+    </>
+  );
+  const bodyClass = ['explore-reading-body', framed && 'panel', aside && 'reading-split'].filter(Boolean).join(' ');
   return (
     <article className="explore-reading">
       <PageHeader size="detail" back={back} eyebrow={articleEyebrow(article)} title={article.title}
         titleId="explore-article-title" summary={article.description} />
-      <div className={framed ? 'panel explore-reading-body' : 'explore-reading-body'}>
-        {'demo' in article && (
-          <nav aria-label="Related to this article" className="explore-actions">
-            <Link className="button button--primary" to={demoHref(article.demo)}>Try the demo</Link>
-            <Link className="button" to={`/projects/${article.project}`} state={fromArticle}>View the project</Link>
-          </nav>
-        )}
-        {id === 'kmeans-initialization' && <KMeansArticle />}
-        {id === 'robot-collision-prediction' && <RobotArticle />}
-        {id === 'mcs-portfolio' && <LearningMcsPortfolioArticle includeTitle={false} />}
-        {id === 'big-data-cert' && <LearningBigDataCertArticle includeTitle={false} />}
-        {'demo' in article && (
-          <p className="explore-article-source">Full methods and results in the <Link to={educationDocuments['mcs-portfolio']} state={fromArticle}>MCS Portfolio Report</Link>.</p>
-        )}
+      <div className={bodyClass}>
+        {aside ? (
+          <>
+            <div className="reading-main">{content}</div>
+            <aside className="reading-aside" aria-label="Details">{aside}</aside>
+          </>
+        ) : content}
       </div>
     </article>
   );
