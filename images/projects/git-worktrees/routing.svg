@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f5fb"/>
+      <stop offset="1" stop-color="#ece9f8"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1f2440" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L 10 5 L 0 10 Z" fill="#3a3f63"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="720" fill="url(#bg)"/>
+
+  <!-- request path -->
+  <g fill="none" stroke="#3a3f63" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M420 355 L 492 355"/>
+    <path d="M800 355 C 850 355 850 185 892 185"/>
+    <path d="M800 355 C 850 355 850 525 892 525"/>
+    <path d="M1200 185 L 1272 185"/>
+    <path d="M1200 525 L 1272 525"/>
+  </g>
+
+  <!-- registry generates both configs -->
+  <g fill="none" stroke="#9b8fc4" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round">
+    <path d="M650 560 L 650 446"/>
+    <path d="M800 620 L 1050 620 L 1050 606"/>
+  </g>
+  <text x="664" y="508" font-size="24" fill="#7a6fa8">generates</text>
+  <text x="850" y="652" font-size="24" fill="#7a6fa8">generates</text>
+
+  <!-- lane labels -->
+  <g font-size="24" font-weight="700" letter-spacing="3">
+    <text x="900" y="92" fill="#24806e">SELF-CONTAINED APP</text>
+    <text x="900" y="432" fill="#c0623b">FRAGMENT APP</text>
+  </g>
+
+  <!-- browser -->
+  <rect x="40" y="270" width="380" height="170" rx="24" fill="#fff" filter="url(#sh)"/>
+  <rect x="40" y="270" width="380" height="170" rx="24" fill="none" stroke="#3a3f63" stroke-width="3"/>
+  <circle cx="74" cy="302" r="7" fill="#f08a7a"/><circle cx="96" cy="302" r="7" fill="#f2c26b"/><circle cx="118" cy="302" r="7" fill="#7fcf9c"/>
+  <text x="66" y="362" font-size="36" font-weight="700" fill="#2b2f4a">Browser</text>
+  <text x="66" y="406" font-family="'Cascadia Code', Consolas, monospace" font-size="24" fill="#c0623b">fix-nav-bug.localhost</text>
+
+  <!-- caddy -->
+  <rect x="500" y="270" width="300" height="170" rx="24" fill="#fff" filter="url(#sh)"/>
+  <rect x="500" y="270" width="300" height="170" rx="24" fill="none" stroke="#7b5cd6" stroke-width="3"/>
+  <text x="530" y="345" font-size="36" font-weight="700" fill="#2b2f4a">Caddy</text>
+  <text x="530" y="392" font-size="26" fill="#6b6f86">hostname → port</text>
+
+  <!-- self-contained lane -->
+  <rect x="900" y="110" width="300" height="150" rx="24" fill="#fff" filter="url(#sh)"/>
+  <rect x="900" y="110" width="300" height="150" rx="24" fill="none" stroke="#2f9e88" stroke-width="3"/>
+  <text x="930" y="178" font-size="36" font-weight="700" fill="#2b2f4a">Dev server</text>
+  <text x="930" y="222" font-family="'Cascadia Code', Consolas, monospace" font-size="26" fill="#24806e">:3002</text>
+
+  <rect x="1280" y="110" width="280" height="150" rx="24" fill="#fff" filter="url(#sh)"/>
+  <rect x="1280" y="110" width="280" height="150" rx="24" fill="none" stroke="#2f9e88" stroke-width="3"/>
+  <text x="1310" y="178" font-size="36" font-weight="700" fill="#2b2f4a">Worktree</text>
+  <text x="1310" y="222" font-size="26" fill="#6b6f86">the whole app</text>
+
+  <!-- fragment lane -->
+  <rect x="900" y="450" width="300" height="150" rx="24" fill="#fff" filter="url(#sh)"/>
+  <rect x="900" y="450" width="300" height="150" rx="24" fill="none" stroke="#e48a63" stroke-width="3"/>
+  <text x="930" y="518" font-size="36" font-weight="700" fill="#2b2f4a">nginx</text>
+  <text x="930" y="562" font-size="26" fill="#6b6f86">port → folder</text>
+
+  <rect x="1280" y="420" width="280" height="220" rx="24" fill="#fff" filter="url(#sh)"/>
+  <rect x="1280" y="420" width="280" height="220" rx="24" fill="none" stroke="#e48a63" stroke-width="3"/>
+  <text x="1310" y="480" font-size="34" font-weight="700" fill="#2b2f4a">Mirror folder</text>
+  <rect x="1305" y="504" width="230" height="48" rx="12" fill="#fbe0d3"/>
+  <text x="1325" y="537" font-size="24" fill="#9a4a28">→ worktree code</text>
+  <rect x="1305" y="566" width="230" height="48" rx="12" fill="#ecebf2"/>
+  <text x="1325" y="599" font-size="24" fill="#4a4e66">→ shared checkout</text>
+
+  <!-- registry -->
+  <rect x="500" y="560" width="300" height="120" rx="20" fill="#fff" filter="url(#sh)"/>
+  <rect x="500" y="560" width="300" height="120" rx="20" fill="none" stroke="#9b8fc4" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="530" y="616" font-family="'Cascadia Code', Consolas, monospace" font-size="30" font-weight="700" fill="#2b2f4a">registry.json</text>
+  <text x="530" y="654" font-size="23" fill="#6b6f86">every running branch</text>
+</svg>
