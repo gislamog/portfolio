@@ -41,11 +41,11 @@ export const experience: Experience[] = [
         title: 'Analytics features',
         text: 'Build data visualization features end to end, from the API and database queries to interactive charts, tables, and CSV export.',
         points: [
-          'Led Selectivity by Quintiles, scoping it with leadership, product, and support, then building the chart and linked detail table.',
+          'Led Academic Outcome Visualization, working with leadership, product, and support to design, implement and validate the visualization.',
           'Built department-level reporting so counselors can see how students did in a single school or program within a university, backed by 72 unit tests.',
         ],
         links: [
-          { to: '/projects/academic-quintiles', label: 'Selectivity by Quintiles' },
+          { to: '/projects/academic-outcome-visualization', label: 'Academic Outcome Visualization' },
           { to: '/projects/departmental-data', label: 'Department-level reporting' },
         ],
       },

@@ -1,3 +1,9 @@
+// Work projects use drawn illustrations, never screenshots of the company's product.
+import outcomeArt from '../assets/projects/academic-outcome-visualization.svg';
+import analyticsArt from '../assets/projects/analytics-viz.svg';
+import departmentArt from '../assets/projects/departmental-data.svg';
+import worktreeArt from '../assets/projects/git-worktrees.svg';
+
 const img = (path: string) => `${import.meta.env.BASE_URL}images/${path}`;
 
 export function projectHref(id: string) {
@@ -25,7 +31,7 @@ export function projectGithubHref(project: Project): string | undefined {
  * to the contact form instead, with the request message pre-filled.
  */
 export function requestAccessHref(project: Project): string | undefined {
-  if (!project.githubUrl) return undefined;
+  if (!project.githubUrl || project.publicRepo) return undefined;
   const repoName = project.githubUrl.replace(/\/$/, '').split('/').pop();
   const message = `Hi, I'd like to request access to the "${project.title}" GitHub repo (${repoName}).`;
   return `/contact?message=${encodeURIComponent(message)}`;
@@ -48,21 +54,23 @@ export interface Project {
   demoId?: string;
   courseCode?: string;
   githubUrl?: string;
+  /** Anyone can open the repo, so link to it instead of the request-access form. */
+  publicRepo?: boolean;
+  /** A short muted loop the card plays on hover. */
+  hoverVideo?: string;
+  /** Shown in place of the title on the card. */
+  logo?: string;
 }
 
 export const projects: Project[] = [
   {
-    id: 'academic-quintiles',
-    title: 'Selectivity by Quintiles',
+    id: 'academic-outcome-visualization',
+    title: 'Academic Outcome Visualization',
     tags: ['Nuxt', 'Vue', 'TypeScript', 'Data Visualization'],
     tone: 'teal',
-    images: [
-      img('projects/academic-quintiles/overview.png'),
-      img('projects/academic-quintiles/filtered.png'),
-      img('projects/academic-quintiles/details.png'),
-    ],
+    image: outcomeArt,
     description:
-      'An admissions analytics feature that shows schools how students with similar academic records did at colleges of different selectivity.',
+      'An interactive data visualization for comparing outcome distributions across academic groups.',
     highlights: [
       'Led the project from defining the problem to building and validating the feature',
       'Made it easier to compare results across colleges without losing sight of the overall picture',
@@ -74,6 +82,7 @@ export const projects: Project[] = [
     title: 'Department-Level Reporting',
     tags: ['Nuxt', 'Vue', 'TypeScript', 'MySQL', 'Vitest'],
     tone: 'teal',
+    image: departmentArt,
     description:
       'Admissions reporting for individual schools and programs within a university, so counselors can see results for a specific program instead of only the university overall.',
     highlights: [
@@ -87,9 +96,9 @@ export const projects: Project[] = [
     title: 'Analytics Platform Rebuild',
     tags: ['Nuxt', 'Vue', 'PHP', 'Data Visualization'],
     tone: 'teal',
-    image: img('projects/analytics-visualizations.jpg'),
+    image: analyticsArt,
     description:
-      'A rebuild of a company’s analytics system from a legacy PHP app to Nuxt, as lead QA and a developer.',
+      'A rebuild of a company’s analytics system from a legacy PHP app to Nuxt, as a developer and the QA lead.',
     highlights: [
       'Planned and ran all testing for the rebuild, and checked the new calculations against the old system',
       'Built features, and found and fixed legacy bugs and data inconsistencies',
@@ -97,32 +106,49 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'piano-pogo',
-    title: 'Piano Pogo',
-    tags: ['JavaScript', 'Game'],
+    id: 'doremeadow',
+    title: 'DoReMeadow',
+    tags: ['JavaScript', 'Cloudflare Workers', 'Game'],
     tone: 'coral',
     images: [
-      img('projects/piano-pogo/home.jpg'),
-      img('projects/piano-pogo/learn.jpg'),
-      img('projects/piano-pogo/games.jpg'),
-      img('projects/piano-pogo/songs.jpg'),
+      img('projects/doremeadow/home.jpg'),
+      img('projects/doremeadow/learn.jpg'),
+      img('projects/doremeadow/games.jpg'),
+      img('projects/doremeadow/songs.jpg'),
     ],
-    liveUrl: 'https://pianopogo.com/',
+    liveUrl: 'https://doremeadow.com/',
+    hoverVideo: img('projects/doremeadow/home.webm'),
+    logo: img('projects/doremeadow/logo.webp'),
     description:
-      'A piano-learning game for kids, hosted by Pogo the seal. Players follow a lesson roadmap, learn to read notes on the staff and find them on the keyboard, and practice through mini games.',
+      'A free piano-learning site for children ages 4 to 10, set in a meadow made of paper cutouts. Children follow short lessons from their first note to both hands, play songs they may already know, and practice through mini games.',
     highlights: [
-      'Lesson roadmap grouped into sections, with locked lessons that unlock in order and a star rating for each completed lesson',
-      'Step-by-step lessons that pair a note on the staff with its key on an on-screen piano and a hand-position guide',
-      'Six mini games, including Seal Chase, Balloon Pop, Lily Hopper, and Spell Caster, with best-score tracking',
-      'Coins, a daily challenge, and a weekly practice streak to keep players coming back',
+      'Lessons grouped into sections, from C, E, and G to both hands, that unlock in order',
+      'Five kinds of lesson: meet a note, find it, tell two apart, place it on the staff, and copy it by ear',
+      'Songs grouped from three notes to both hands, each waiting for the right key',
+      'Five mini games, such as Balloon Pop and Seal Chase, each built around one skill',
     ],
+  },
+  {
+    id: 'ui-refinement-skill',
+    title: 'UI Refinement Skill',
+    tags: ['AI Agents', 'UX', 'Accessibility'],
+    tone: 'violet',
+    description:
+      'An agent skill that turns an AI coding agent into a website design partner: it inspects a site, finds improvements the owner may not know to ask for, and plans them with the owner as a short roadmap.',
+    highlights: [
+      'Starts at the project’s actual stage: page purpose, content, visual language, components, then verification',
+      'Reference guides for UI audits, microinteractions, and WebGL ideas with live demos',
+      'Accessibility checks with WAVE, Lighthouse, or axe-core, plus keyboard, mobile, and reduced-motion testing',
+    ],
+    githubUrl: 'https://github.com/gislamog/ui-refinement-skill',
+    publicRepo: true,
   },
   {
     id: 'git-worktrees',
     title: 'Git Worktree Workflows',
     tags: ['Git', 'nginx', 'Caddy', 'Docker'],
     tone: 'navy',
-    image: img('projects/git-worktrees.png'),
+    image: worktreeArt,
     description:
       'Automated parallel git worktrees behind Caddy and nginx so several branches run locally at once, each with its own checkout, upstream port, and hostname. A bash operator CLI generates reverse-proxy config and Docker bind mounts instead of hardcoding ports and paths per branch. Session cookies pass through the proxy unchanged on the shared parent domain.',
     highlights: [
@@ -137,7 +163,6 @@ export const projects: Project[] = [
     title: 'Healthcare Regulatory Assessment Platform',
     tags: ['React', 'Full-Stack', 'Capstone'],
     tone: 'navy',
-    image: img('projects/healthcare.png'),
     courseCode: 'SER 401/402',
     description:
       'Primary frontend developer on a two-semester Nash Consulting capstone. React and Spring Boot platform that replaced Word-and-email workflows for healthcare regulatory assessments.',

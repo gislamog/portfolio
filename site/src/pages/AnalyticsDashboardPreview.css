@@ -1,0 +1,47 @@
+/* Hover playback uses the same three states as the interactive project preview. */
+.projects-card:is(:hover, :focus-within) :is(.av-view-relationships, .av-tab-relationships) { animation: av-relationships 12s step-end infinite; }
+.projects-card:is(:hover, :focus-within) :is(.av-view-trends, .av-tab-trends) { animation: av-trends 12s step-end infinite; }
+.projects-card:is(:hover, :focus-within) :is(.av-view-breakdown, .av-tab-breakdown) { animation: av-breakdown 12s step-end infinite; }
+.projects-card:is(:hover, :focus-within) .av-filter-selected { animation: av-filter 12s step-end infinite; }
+.projects-card:is(:hover, :focus-within) .av-menu { animation: av-menu 12s step-end infinite; }
+.projects-card:is(:hover, :focus-within) .av-muted { animation: av-highlight 12s ease-in-out infinite; }
+.projects-card:is(:hover, :focus-within) .av-cursor { opacity: 1; animation: av-pointer 12s ease-in-out infinite; }
+.av-click { opacity: 0; }
+.projects-card:is(:hover, :focus-within) .av-click { animation: av-click 12s ease-in-out infinite; }
+
+@keyframes av-relationships { 0%, 95%, 100% { opacity: 1; } 16% { opacity: 0; } }
+@keyframes av-trends { 0%, 62%, 100% { opacity: 0; } 16% { opacity: 1; } }
+@keyframes av-breakdown { 0%, 95%, 100% { opacity: 0; } 62% { opacity: 1; } }
+@keyframes av-filter { 0%, 84%, 100% { opacity: 0; } 43% { opacity: 1; } }
+@keyframes av-menu { 0%, 43%, 100% { opacity: 0; } 34% { opacity: 1; } }
+@keyframes av-highlight { 0%, 43%, 88%, 100% { opacity: 1; } 49%, 84% { opacity: .25; } }
+@keyframes av-pointer {
+  0%, 100% { transform: translate(1215px, 135px); }
+  14%, 18% { transform: translate(891px, 73px); }
+  32%, 36% { transform: translate(1498px, 496px); }
+  41%, 45% { transform: translate(1385px, 589px); }
+  60%, 64% { transform: translate(1080px, 73px); }
+  82%, 86% { transform: translate(1350px, 565px); }
+  93%, 97% { transform: translate(690px, 73px); }
+}
+@keyframes av-click {
+  0%, 13%, 19%, 31%, 37%, 40%, 46%, 59%, 65%, 81%, 87%, 92%, 98%, 100% { opacity: 0; }
+  16%, 34%, 43%, 62%, 84%, 95% { opacity: 1; }
+}
+
+.analytics-dashboard { margin: 0; min-width: 0; display: grid; gap: .65rem; }
+.analytics-dashboard-art { overflow: hidden; border-radius: .65rem; border: 1px solid var(--interior-line); background: #e9eff4; }
+.analytics-dashboard-art svg { display: block; width: 100%; height: auto; }
+.analytics-dashboard :is(.av-view-relationships, .av-tab-relationships, .av-view-trends, .av-tab-trends, .av-view-breakdown, .av-tab-breakdown, .av-muted, .av-filter-selected) { transition: opacity 240ms ease; }
+.analytics-dashboard:not([data-av-view="relationships"]) :is(.av-view-relationships, .av-tab-relationships) { opacity: 0; }
+.analytics-dashboard[data-av-view="trends"] :is(.av-view-trends, .av-tab-trends) { opacity: 1; }
+.analytics-dashboard[data-av-view="breakdown"] :is(.av-view-breakdown, .av-tab-breakdown) { opacity: 1; }
+.analytics-dashboard[data-av-highlight="true"] .av-muted { opacity: .25; }
+.analytics-dashboard[data-av-highlight="true"] .av-filter-selected { opacity: 1; }
+.analytics-dashboard-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.analytics-dashboard-controls button { padding: .45rem .6rem; min-height: 38px; border: 1px solid var(--interior-line); border-radius: .45rem; background: #252c3e; color: #f6e8e3; font: inherit; font-size: .78rem; cursor: pointer; }
+.analytics-dashboard-controls button[aria-pressed="true"] { border-color: #8ee0c5; color: #c6f3e5; background: #24433f; }
+@media (prefers-reduced-motion: reduce) {
+  .projects-card:is(:hover, :focus-within) .av-cursor { opacity: 0; }
+  .analytics-dashboard svg * { transition: none !important; }
+}

@@ -1,0 +1,42 @@
+/* The hover walkthrough opens a control, emphasizes a series and expands the table. */
+.projects-card:is(:hover, :focus-within) .outcome-muted-series { animation: outcome-emphasize 10s ease-in-out infinite; }
+.projects-card:is(:hover, :focus-within) .outcome-muted-row { animation: outcome-row 10s ease-in-out infinite; }
+.projects-card:is(:hover, :focus-within) .outcome-filter-selected { animation: outcome-selected 10s step-end infinite; }
+.projects-card:is(:hover, :focus-within) .outcome-menu { animation: outcome-menu 10s step-end infinite; }
+.projects-card:is(:hover, :focus-within) .outcome-expanded { animation: outcome-details 10s step-end infinite; }
+.projects-card:is(:hover, :focus-within) .outcome-cursor { opacity: 1; animation: outcome-pointer 10s ease-in-out infinite; }
+.outcome-click { opacity: 0; }
+.projects-card:is(:hover, :focus-within) .outcome-click { animation: outcome-click 10s ease-in-out infinite; }
+@keyframes outcome-emphasize { 0%, 26%, 100% { opacity: 1; } 36%, 89% { opacity: .25; } }
+@keyframes outcome-row { 0%, 26%, 100% { opacity: 1; } 36%, 89% { opacity: .18; } }
+@keyframes outcome-selected { 0%, 94%, 100% { opacity: 0; } 26% { opacity: 1; } }
+@keyframes outcome-menu { 0%, 26%, 100% { opacity: 0; } 12% { opacity: 1; } }
+@keyframes outcome-details { 0%, 77%, 100% { opacity: 0; } 52% { opacity: 1; } }
+@keyframes outcome-pointer {
+  0%, 100% { transform: translate(1200px, 133px); }
+  10%, 14% { transform: translate(1498px, 387px); }
+  24%, 28% { transform: translate(1380px, 490px); }
+  50%, 54% { transform: translate(1211px, 667px); }
+  75%, 79% { transform: translate(1211px, 198px); }
+  92%, 94% { transform: translate(1360px, 565px); }
+}
+@keyframes outcome-click { 0%, 9%, 15%, 23%, 29%, 49%, 55%, 74%, 80%, 91%, 96%, 100% { opacity: 0; } 12%, 26%, 52%, 77%, 94% { opacity: 1; } }
+
+.academic-outcome-example :is(.outcome-muted-series, .outcome-muted-row, .outcome-filter-selected, .outcome-expanded) { transition: opacity 240ms ease; }
+.academic-outcome-example:is([data-outcome-stage="highlight"], [data-outcome-stage="details"]) .outcome-muted-series { opacity: .25; }
+.academic-outcome-example:is([data-outcome-stage="highlight"], [data-outcome-stage="details"]) .outcome-muted-row { opacity: .18; }
+.academic-outcome-example:is([data-outcome-stage="highlight"], [data-outcome-stage="details"]) .outcome-filter-selected { opacity: 1; }
+.academic-outcome-example[data-outcome-stage="details"] .outcome-expanded { opacity: 1; }
+.academic-outcome-study .department-overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+.academic-outcome-example { margin: 0; min-width: 0; display: grid; gap: .65rem; }
+.academic-outcome-example-art { overflow: hidden; border-radius: .65rem; border: 1px solid var(--interior-line); background: #e9eff4; }
+.academic-outcome-example-art svg { display: block; width: 100%; height: auto; }
+.academic-outcome-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.academic-outcome-controls button { padding: .45rem .6rem; min-height: 38px; border: 1px solid var(--interior-line); border-radius: .45rem; background: #252c3e; color: #f6e8e3; font: inherit; font-size: .78rem; cursor: pointer; }
+.academic-outcome-controls button[aria-pressed="true"] { border-color: #8ee0c5; color: #c6f3e5; background: #24433f; }
+.academic-outcome-section .department-stages li:not(:last-child) { padding-right: .25rem; }
+@media (max-width: 900px) { .academic-outcome-study .department-overview { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .projects-card:is(:hover, :focus-within) .outcome-cursor { opacity: 0; }
+  .academic-outcome-example svg * { transition: none !important; }
+}

@@ -1,0 +1,496 @@
+/* The DoReMeadow walkthrough: a drawing of the site in a browser window, in the site's own colors and paper art.
+   Everything inside .dm-app is measured in cqw, where the app screen is 100 wide and 56 tall. */
+.dm-motion {
+  --dm-purple: #6b3fa0;
+  --dm-teal: #3f7280;
+  --dm-green: #3f7054;
+  --dm-ink: #433e3d;
+  --dm-text: #6e6765;
+  --dm-c: #f09a84;
+  --dm-d: #f5c95c;
+  --dm-e: #cfdb7a;
+  --dm-f: #8fd1b9;
+  --dm-g: #93c7ea;
+  --click: #6b3fa0;
+}
+
+.dm-window {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 0 #e9dccb, 0 2px 0 #cdb9a3, 0 3px 0 #8f7b6e, 0 22px 40px rgb(8 7 20 / 50%);
+  font-family: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+}
+
+.dm-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  background: #f3ece2;
+  border-bottom: 1px solid #e4d8c8;
+}
+
+.dm-chrome i { width: 8px; height: 8px; border-radius: 50%; background: #e2a596; }
+.dm-chrome i:nth-child(2) { background: #ecc98a; }
+.dm-chrome i:nth-child(3) { background: #a9c99a; }
+
+.dm-chrome span {
+  margin-left: 10px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #8a7f7b;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.dm-app {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 100 / 56;
+  background: #fff;
+  color: var(--dm-ink);
+}
+
+.dm-app img { display: block; max-width: none; }
+
+/* One faint layer of paper grain over the whole screen, under the pointer. */
+.dm-app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background: url('/images/projects/doremeadow/storybook/paper-grain.webp') center / 30cqw;
+  opacity: .07;
+  mix-blend-mode: multiply;
+}
+
+/* Two pages side by side; Start Playing slides to the second. */
+.dm-pages {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 200cqw;
+  transition: transform 850ms cubic-bezier(.65, 0, .25, 1);
+}
+
+.dm-motion[data-page='learn'] .dm-pages { transform: translateX(-100cqw); }
+
+.dm-page { position: relative; width: 100cqw; height: 56cqw; flex: none; }
+
+/* The header both pages share: logo, links, and the button on the right. */
+.dm-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 7cqw;
+  padding: 0 3cqw;
+  background: #fff;
+  box-shadow: 0 0.3cqw 0.8cqw rgb(60 40 30 / 8%);
+}
+
+.dm-logo { width: auto; height: 3.4cqw; }
+
+.dm-bar nav {
+  display: flex;
+  gap: 2.4cqw;
+  margin-left: auto;
+  color: var(--dm-ink);
+  font-size: 1.35cqw;
+}
+
+.dm-start {
+  display: inline-flex;
+  gap: 0.6cqw;
+  align-items: center;
+  padding: 0.75cqw 1.5cqw;
+  border-radius: 999px;
+  background: var(--dm-purple);
+  color: #fff;
+  font-size: 1.3cqw;
+  font-weight: 800;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.dm-motion[data-press='start'] .dm-start { transform: scale(.94); filter: brightness(.9); }
+
+.dm-tabs { margin: 0 auto !important; gap: 0.6cqw !important; }
+.dm-tabs span { padding: 1.9cqw 1.6cqw 1.6cqw; border-radius: 0 0 1.2cqw 1.2cqw; font-weight: 700; }
+.dm-tabs .is-here { background: var(--dm-green); color: #fff; }
+
+.dm-account { display: flex; align-items: center; gap: 1.4cqw; color: var(--dm-teal); font-size: 1.3cqw; font-weight: 700; }
+.dm-account b { padding: 0.75cqw 1.5cqw; border-radius: 999px; background: var(--dm-purple); color: #fff; }
+
+/* Below the header, a window onto a taller page that scrolls. */
+.dm-view { position: absolute; inset: 7cqw 0 0; overflow: hidden; }
+
+.dm-doc {
+  position: relative;
+  transition: transform 1100ms cubic-bezier(.6, 0, .25, 1);
+}
+
+.dm-doc > * { position: absolute; }
+.dm-doc--home { height: 104cqw; }
+.dm-doc--learn { height: 100cqw; background: #fff; }
+.dm-motion[data-scroll='1'] .dm-doc--home { transform: translateY(-40cqw); }
+.dm-motion[data-scroll='1'] .dm-doc--learn { transform: translateY(-33cqw); }
+
+.dm-line { display: block; height: 1.15cqw; border-radius: 1cqw; background: #ece5dc; }
+
+/* Home */
+.dm-hero-title {
+  top: 2.4cqw;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: var(--dm-ink);
+  font-weight: 800; font-size: 4.1cqw; line-height: 1.1;
+  font-family: inherit;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.dm-hero-line { top: 8.6cqw; left: 33cqw; width: 34cqw; }
+
+.dm-hero-cta { top: 11.1cqw; left: 0; right: 0; display: flex; justify-content: center; gap: 1.2cqw; }
+
+.dm-btn {
+  padding: 0.9cqw 2.2cqw;
+  border: 0.2cqw solid var(--dm-purple);
+  border-radius: 999px;
+  background: var(--dm-purple);
+  color: #fff;
+  font-size: 1.35cqw;
+  font-weight: 800;
+}
+
+.dm-btn--ghost { border-color: var(--dm-teal); background: #fff; color: var(--dm-teal); }
+
+.dm-scene {
+  top: 16.4cqw;
+  left: 0;
+  width: 100cqw;
+  height: 24cqw;
+  overflow: hidden;
+  background: #c9dde2;
+}
+
+.dm-valley { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; }
+.dm-scene > :not(.dm-valley) { position: absolute; height: auto; }
+.dm-cloud--a { left: 15cqw; top: 2cqw; width: 11cqw; }
+.dm-cloud--b { left: 74cqw; top: 3.5cqw; width: 9cqw; }
+.dm-balloon { left: 41cqw; top: 1.2cqw; width: 6.4cqw; }
+.dm-mill { left: 71.3cqw; top: 1.17cqw; width: 12.4cqw; }
+
+/* The site's character, small, standing in the meadow. */
+.dm-friend {
+  left: 62.5cqw;
+  top: 6.6cqw;
+  width: 6cqw;
+  aspect-ratio: 127 / 157;
+  background: url('/images/projects/doremeadow/storybook/wave.webp') 0 50% / 1600% 100% no-repeat;
+}
+
+/* A white scalloped edge closes the scene, as the site's sections do. */
+.dm-scene::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.1cqw;
+  height: 1.6cqw;
+  background: radial-gradient(circle at 50% 0, transparent 1.55cqw, #fff 1.6cqw) 0 0 / 3.2cqw 1.6cqw repeat-x;
+}
+
+.dm-try-title { top: 43.4cqw; left: 0; right: 0; margin: 0; font-weight: 800; font-size: 2.8cqw; line-height: 1.1; text-align: center; }
+.dm-try-line { top: 47.8cqw; left: 32cqw; width: 36cqw; }
+
+.dm-song {
+  top: 52cqw;
+  left: 20cqw;
+  width: 60cqw;
+  height: 32cqw;
+  border-radius: 2.4cqw;
+  background: linear-gradient(#f3f6f8, #eef3ef);
+  box-shadow: 0 0 0 0.2cqw #e6ece9, 0 1.2cqw 2.4cqw rgb(40 50 60 / 10%);
+}
+
+.dm-song > strong { position: absolute; top: 2.2cqw; left: 3cqw; font-size: 1.9cqw; }
+
+.dm-prompt { position: absolute; top: 2cqw; right: 3cqw; height: 3cqw; }
+
+.dm-prompt em {
+  position: absolute;
+  right: 0;
+  padding: 0.5cqw 1.4cqw;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0.2cqw 0.6cqw rgb(40 40 60 / 10%);
+  font-size: 1.3cqw;
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.dm-motion:is([data-lit='0'], :not([data-lit])) .dm-prompt em:nth-child(1),
+.dm-motion[data-lit='1'] .dm-prompt em:nth-child(2),
+.dm-motion[data-lit='2'] .dm-prompt em:nth-child(3) { opacity: 1; }
+.dm-motion[data-lit='3'] .dm-prompt em:nth-child(4) { opacity: 1; background: var(--dm-green); color: #fff; }
+
+/* A treble staff with the song's three notes: E on the bottom line, D under it, C on a ledger line. */
+.dm-staff {
+  position: absolute;
+  top: 7cqw;
+  left: 8cqw;
+  width: 44cqw;
+  height: 10.2cqw;
+  background: repeating-linear-gradient(#8c86a8 0 0.18cqw, transparent 0.18cqw 2.5cqw);
+}
+
+.dm-note {
+  position: absolute;
+  width: 2.4cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: #4a4458;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dm-note::after {
+  content: '';
+  position: absolute;
+  right: 0.05cqw;
+  bottom: 50%;
+  width: 0.22cqw;
+  height: 6cqw;
+  background: inherit;
+  transform: rotate(18deg);
+  transform-origin: bottom;
+}
+
+.dm-note--e { left: 12cqw; top: 10.1cqw; }
+.dm-note--d { left: 22cqw; top: 11.35cqw; }
+.dm-note--c { left: 32cqw; top: 12.6cqw; box-shadow: 0 0 0 0 transparent; }
+.dm-note--c::before { content: ''; position: absolute; left: -0.9cqw; right: -0.9cqw; top: 50%; height: 0.18cqw; background: #8c86a8; transform: rotate(18deg); }
+
+.dm-motion[data-lit='0'] .dm-note--e,
+.dm-motion[data-lit='1'] .dm-note--d,
+.dm-motion[data-lit='2'] .dm-note--c { box-shadow: 0 0 0 0.7cqw #ffe08a; }
+
+.dm-motion:is([data-lit='1'], [data-lit='2'], [data-lit='3']) .dm-note--e { background: var(--dm-e); }
+.dm-motion:is([data-lit='2'], [data-lit='3']) .dm-note--d { background: var(--dm-d); }
+.dm-motion[data-lit='3'] .dm-note--c { background: var(--dm-c); }
+
+/* The notes to tap: chips in the site's note colors, pale until played. */
+.dm-chips { position: absolute; top: 23cqw; left: 0; right: 0; }
+
+.dm-chip {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 6cqw;
+  height: 6cqw;
+  border-radius: 50%;
+  color: var(--dm-ink);
+  font-size: 2.2cqw;
+  font-weight: 800;
+  transform: translateX(-50%);
+  transition: background-color 200ms ease, transform 160ms ease;
+}
+
+.dm-chip--e { left: 40cqw; background: color-mix(in srgb, var(--dm-e) 35%, #fff); box-shadow: 0 0.35cqw 0 color-mix(in srgb, var(--dm-e) 70%, #777); }
+.dm-chip--d { left: 30cqw; background: color-mix(in srgb, var(--dm-d) 35%, #fff); box-shadow: 0 0.35cqw 0 color-mix(in srgb, var(--dm-d) 70%, #777); }
+.dm-chip--c { left: 20cqw; background: color-mix(in srgb, var(--dm-c) 35%, #fff); box-shadow: 0 0.35cqw 0 color-mix(in srgb, var(--dm-c) 70%, #777); }
+
+.dm-motion:is([data-lit='1'], [data-lit='2'], [data-lit='3']) .dm-chip--e { background: var(--dm-e); }
+.dm-motion:is([data-lit='2'], [data-lit='3']) .dm-chip--d { background: var(--dm-d); }
+.dm-motion[data-lit='3'] .dm-chip--c { background: var(--dm-c); }
+
+.dm-motion[data-lit='1'] .dm-chip--e,
+.dm-motion[data-lit='2'] .dm-chip--d,
+.dm-motion[data-lit='3'] .dm-chip--c { animation: dm-press 380ms ease-out; }
+
+@keyframes dm-press {
+  30% { transform: translateX(-50%) translateY(0.35cqw) scale(.94); }
+  to { transform: translateX(-50%); }
+}
+
+.dm-features { top: 90cqw; left: 10cqw; right: 10cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; }
+.dm-features div { display: grid; grid-template-columns: 5cqw 1fr; gap: 0.8cqw 1.4cqw; align-items: center; }
+.dm-features i { grid-row: span 2; width: 5cqw; height: 5cqw; border-radius: 50%; }
+.dm-features b { height: 1.1cqw; border-radius: 1cqw; background: #ece5dc; }
+.dm-features b:last-child { width: 70%; }
+
+/* Learn */
+.dm-sky {
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 17.5cqw;
+  background: linear-gradient(#eef0ee, #e6eaea);
+}
+
+.dm-sky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.1cqw;
+  height: 1.6cqw;
+  background: radial-gradient(circle at 50% 0, transparent 1.55cqw, #fff 1.6cqw) 0 0 / 3.2cqw 1.6cqw repeat-x;
+}
+
+.dm-sky > * { position: absolute; margin: 0; }
+.dm-cloud--c { left: 40cqw; top: 2.4cqw; width: 8cqw; height: auto; }
+.dm-sky h4 { top: 3.4cqw; left: 7cqw; font-weight: 800; font-size: 4.4cqw; line-height: 1.1; }
+.dm-sky p { top: 10cqw; left: 7cqw; color: var(--dm-text); font-size: 1.5cqw; }
+
+.dm-continue {
+  top: 3cqw;
+  left: 59cqw;
+  width: 34cqw;
+  height: 10.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 0 2cqw;
+  border-radius: 2cqw;
+  background: #fff;
+  box-shadow: 0 0.6cqw 1.6cqw rgb(40 40 60 / 8%);
+}
+
+.dm-continue > i { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #f2b9a6, #e98f78); }
+.dm-continue small { display: block; color: var(--dm-teal); font-size: 1.2cqw; font-weight: 800; }
+.dm-continue strong { display: block; font-size: 2.2cqw; line-height: 1.1; }
+.dm-continue span { margin-left: auto; padding: 0.6cqw 1.2cqw; border: 0.18cqw dashed #b9b0a8; border-radius: 999px; color: var(--dm-teal); font-size: 1.1cqw; font-weight: 700; white-space: nowrap; }
+
+.dm-section {
+  top: 20cqw;
+  left: 6cqw;
+  width: 88cqw;
+  height: 52cqw;
+  overflow: hidden;
+  border-radius: 2.2cqw;
+  background: #fff;
+  box-shadow: 0 0 0 0.2cqw #f0ebe4, 0 1cqw 2.4cqw rgb(40 40 60 / 9%);
+}
+
+.dm-section-head { display: flex; align-items: center; gap: 1.6cqw; height: 7.5cqw; padding: 0 2cqw; }
+.dm-section-head strong { font-size: 2.1cqw; }
+
+.dm-number {
+  display: grid;
+  place-items: center;
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 50%;
+  background: #b9d79a;
+  color: var(--dm-ink);
+  font-size: 1.8cqw;
+  font-weight: 800;
+  box-shadow: 0 0.3cqw 0 #8fae72;
+}
+
+.dm-number--2 { background: #f7d77c; box-shadow: 0 0.3cqw 0 #d1ad4c; }
+.dm-number--3 { background: #9fd6c6; box-shadow: 0 0.3cqw 0 #6faf9c; }
+.dm-number--4 { background: #cfc2ec; box-shadow: 0 0.3cqw 0 #a596cb; }
+
+.dm-mini-chips { display: flex; gap: 0.4cqw; margin-left: auto; }
+.dm-mini-chips i { width: 2cqw; height: 2cqw; border-radius: 50%; }
+.dm-mini-chips .dm-chip--c { background: var(--dm-c); }
+.dm-mini-chips .dm-chip--e { background: var(--dm-e); }
+.dm-mini-chips .dm-chip--g { background: var(--dm-g); }
+.dm-progress { width: 9cqw; height: 0.9cqw; border-radius: 1cqw; background: #eee7de; }
+
+/* The road through section 1: paper meadow, a cream road, and the lessons as stones along it. */
+.dm-road {
+  position: absolute;
+  inset: 7.5cqw 0 0;
+  background:
+    radial-gradient(70% 40% at 80% 110%, #a9c38e 60%, transparent 61%),
+    linear-gradient(#e4ecd8, #c9daae);
+}
+
+.dm-road svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dm-road path { fill: none; stroke: #f8efdf; stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 0.2px 0 #cdbb9f); vector-effect: none; }
+
+.dm-stone {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--dm-green);
+  font-size: 1.5cqw;
+  font-weight: 800;
+  box-shadow: 0 0.35cqw 0 #c7bba9, 0 0 0 0.3cqw #e9f0df;
+  transform: translate(-50%, -50%);
+}
+
+.dm-stone.is-first { background: #f2c14e; color: #5a3f0e; box-shadow: 0 0.35cqw 0 #c9962b, 0 0 0 0.9cqw rgb(255 225 140 / 55%); }
+
+.dm-medal {
+  position: absolute;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border: 0.35cqw dotted #4f7a3e;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dm-here {
+  position: absolute;
+  left: 16cqw;
+  top: 2.2cqw;
+  padding: 0.35cqw 1cqw;
+  border-radius: 999px;
+  background: var(--dm-teal);
+  color: #fff;
+  font-size: 1.05cqw;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* As Learn scrolls, the stones come up one after another along the road. */
+.dm-motion[data-stones='1'] .dm-stone:not(.is-first) { animation: dm-stone 520ms cubic-bezier(.3, 1.5, .5, 1) calc(250ms + var(--i) * 120ms) both; }
+
+@keyframes dm-stone {
+  from { transform: translate(-50%, -50%) scale(.4); opacity: .3; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.dm-folded {
+  left: 6cqw;
+  width: 88cqw;
+  height: 6.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 0 2cqw;
+  border-radius: 1.8cqw;
+  background: #fff;
+  box-shadow: 0 0 0 0.2cqw #f0ebe4, 0 0.6cqw 1.6cqw rgb(40 40 60 / 7%);
+}
+
+.dm-folded strong { font-size: 1.9cqw; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dm-balloon { animation: dm-float 6s ease-in-out infinite alternate; }
+  .dm-motion[data-playing] .dm-friend { animation: dm-wave 1.8s steps(15, end) infinite; }
+  @keyframes dm-float { to { transform: translate(1cqw, 0.8cqw) rotate(3deg); } }
+  @keyframes dm-wave { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-pages, .dm-doc { transition: none; }
+}

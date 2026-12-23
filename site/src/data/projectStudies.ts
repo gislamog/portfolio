@@ -7,30 +7,28 @@ export interface ProjectStudy {
 }
 
 export const projectStudies: Record<string, ProjectStudy> = {
-  'academic-quintiles': {
-    summary: 'An admissions analytics feature that shows schools how students with similar academic records did at colleges of different selectivity.',
+  'academic-outcome-visualization': {
+    summary: 'An interactive data visualization for comparing outcome distributions across academic groups.',
     points: [
       'Technical lead, running the design meetings with leadership, product, and support.',
-      'Stacked bars break each GPA quintile into five college-selectivity bands.',
-      'Selectivity filters dim chart segments; every filter narrows the 13-column detail table.',
-      'Custom DOM-based chart, built to show GPA and course-rigor ranges beside each bar.',
-      '78 Playwright end-to-end tests cover the calculations, filters, and detail table.',
+      'Developed an interactive visualization to compare distributions across academic groups.',
+      'Custom DOM-based chart designed for the visualization’s layout and interactions.',
+      '78 Playwright end-to-end tests cover data accuracy and interaction behavior.',
     ],
   },
   'departmental-data': {
     summary: 'Admissions reporting for individual schools and programs within a university, built into an analytics platform for high school counselors.',
     points: [
-      'Owned the feature end to end: department filter, charts, results tables, admission statistics, and CSV export.',
-      'The selected department carries through every view, including when counselors switch between saved college lists.',
-      'A layered fallback matches unmapped applications to the right university, and defers to official mappings once they exist.',
-      'Programs with too little data fall back to university-wide statistics, so related figures always share one population.',
-      '72 Vitest unit tests, with the layout checked at four screen widths in Chromium and Firefox.',
+      'Owned it end to end, from the data model and upload process to the filter, charts, statistics, and CSV export.',
+      'Changed the main API the analytics page uses for institution data. Every view reads from it, so the change touched all of them.',
+      'A fallback matches unmapped applications to the right university until an official mapping exists.',
+      '72 Vitest unit tests, with the layout checked in Chromium and Firefox.',
     ],
   },
   'analytics-viz': {
     summary: 'A full rebuild of a company’s analytics and visualization system, moving it from a legacy PHP app to Nuxt.',
     points: [
-      'Lead QA and developer, alongside the senior developer who led the rebuild.',
+      'Developer and QA lead, alongside the senior developer who led the rebuild.',
       'Planned and ran all testing, checking rebuilt charts and calculations against the old system, edge cases included.',
       'Built features, and fixed legacy bugs and data inconsistencies found along the way.',
     ],
@@ -38,11 +36,19 @@ export const projectStudies: Record<string, ProjectStudy> = {
   'git-worktrees': {
     summary: 'A Bash CLI that lets several branches of an application run locally at once, each through its own hostname and port.',
     points: [
-      'Each worktree gets its own hostname, upstream port, and checkout path, with no manual proxy edits.',
-      'Caddy serves frontends that do not run PHP; nginx serves the PHP applications.',
-      'Generated nginx config fragments are bind-mounted through Docker Compose, so routes reload without hardcoded paths.',
-      'Symlinked worktrees share the large application tree and keep only branch-specific directories separate.',
-      'Session cookies pass through the proxy unchanged on the shared parent domain.',
+      'One command runs a branch at its own hostname and port, with no manual proxy edits.',
+      'Works for apps that run on their own and for PHP apps that need a shared codebase.',
+      'Caddy and nginx routes are generated from one registry file, never edited by hand.',
+    ],
+  },
+  'ui-refinement-skill': {
+    summary: 'An agent skill that makes an AI coding agent a website design partner, finding the improvements a site owner may not know to ask for.',
+    points: [
+      'Inspects the real site first, then proposes a small roadmap that starts at the project’s current stage.',
+      'Explains each idea as what was observed, what to change, and why it helps, and asks before big changes.',
+      'Treats animation as a hierarchy: one signature effect, ambient motion, invited interactions, and small discoveries.',
+      'Reference guides for UI audits, microinteractions, and WebGL effects with live demos.',
+      'Ends each phase with accessibility checks (WAVE, Lighthouse, axe-core) and keyboard, mobile, and reduced-motion testing.',
     ],
   },
   capstone: {
@@ -55,13 +61,14 @@ export const projectStudies: Record<string, ProjectStudy> = {
       'Security testing on the API and authentication flows.',
     ],
   },
-  'piano-pogo': {
-    summary: 'A piano-learning game for children, with a lesson roadmap and short games that reinforce note reading.',
+  doremeadow: {
+    summary: 'A piano-learning site for children ages 4 to 10, set in a paper-cutout meadow, where lessons, songs, and games all teach real note reading.',
     points: [
-      'Lesson roadmap grouped into sections, with lessons that unlock in order and a star rating for each one.',
-      'Lessons pair a note on the staff with its key on an on-screen piano and a hand-position guide.',
-      'Six mini games, such as Seal Chase and Spell Caster, with best-score tracking.',
-      'Coins, a daily challenge, and a weekly practice streak bring players back.',
+      'Lessons grouped into sections, from three notes to both hands, that unlock in order.',
+      'Each note comes back five ways: meet it, find it, tell it apart, place it on the staff, and copy it by ear.',
+      'Songs children may already know, from three notes to both hands; each one waits for the right key.',
+      'Five games, such as Balloon Pop and Seal Chase, each built around one skill.',
+      'Paper scenes are drawn by Node build scripts; the character is animated in Godot and exported to the site as SVG parts.',
     ],
   },
   'mcs-collision': {

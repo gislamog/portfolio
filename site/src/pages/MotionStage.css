@@ -1,0 +1,61 @@
+/* Shared by every walkthrough: the screen and the pointer that moves through it. */
+.motion {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+}
+
+.motion-screen { position: relative; min-width: 0; }
+.motion-scene { display: contents; }
+
+/* The pointer. In an HTML scene it is .motion-cursor; in an SVG it is the drawing's own cursor group. */
+.motion-cursor {
+  position: absolute;
+  z-index: 20;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  width: 3.4cqw;
+  min-width: 14px;
+  aspect-ratio: 34 / 48;
+  pointer-events: none;
+  transition: left var(--move-ms) cubic-bezier(.45, 0, .2, 1), top var(--move-ms) cubic-bezier(.45, 0, .2, 1), opacity 200ms ease;
+}
+
+/* At rest the pointer is put away; it comes back when the walkthrough plays. */
+.motion:not([data-playing]) .motion-cursor { opacity: 0; }
+
+.motion-cursor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 54'%3E%3Cpath d='M0 0L0 40L10 29L19 48L27 44L18 25L34 25Z' fill='%23fff' stroke='%2327384c' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(20 20 40 / 35%));
+}
+
+/* The ring that shows a click. */
+.motion-cursor::after {
+  content: '';
+  position: absolute;
+  left: -90%;
+  top: -60%;
+  width: 180%;
+  aspect-ratio: 1;
+  border: 2px solid var(--click, #6b3fa0);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.3);
+}
+
+.motion[data-clicking] .motion-cursor::after { animation: motion-ring 380ms ease-out; }
+.motion[data-clicking] .motion-cursor { transform: scale(.9); }
+
+@keyframes motion-ring {
+  from { opacity: .9; transform: scale(.3); }
+  to { opacity: 0; transform: scale(1); }
+}
+
+.motion[data-still] :is(.motion-cursor, .outcome-cursor, .av-cursor, .dd-cursor) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-cursor { transition: none; }
+}

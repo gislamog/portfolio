@@ -1,0 +1,109 @@
+/* "How it works" and "Decisions behind it" panels under a project's summary. */
+.guide {
+  display: grid;
+  gap: clamp(0.8rem, 1.6vw, 1.15rem);
+  margin-block-start: clamp(0.8rem, 1.6vw, 1.15rem);
+}
+
+.guide-panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+.guide-panel h2 {
+  margin: 0;
+  color: #fcf2eb;
+  font: 400 clamp(1.4rem, 2.1vw, 1.75rem)/1.15 var(--interior-serif);
+}
+
+.guide-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.8rem;
+  box-shadow: 0 0 0 1px rgb(255 226 214 / 12%), 0 18px 40px rgb(4 5 10 / 35%);
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.guide-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.7rem;
+  align-content: start;
+  counter-increment: step;
+}
+
+.guide-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: #7b5cd6;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.guide-steps strong { color: #fcf2eb; font-size: 1rem; }
+.guide-steps span { color: var(--interior-muted); font-size: 0.9rem; line-height: 1.5; }
+
+.guide-decisions {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-decisions li {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--interior-line);
+  border-inline-start: 3px solid var(--interior-peach);
+  border-radius: 0.7rem;
+  background: rgb(255 224 209 / 4%);
+  color: #efe3de;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.guide-decisions li:hover {
+  transform: translateY(-3px);
+  border-color: rgb(255 200 175 / 55%);
+  box-shadow: 0 10px 24px rgb(4 5 10 / 35%);
+}
+
+.guide-skills { display: grid; gap: 0.6rem; justify-items: start; }
+.guide-skills p { margin: 0; font-size: 0.93rem; }
+.guide-skills ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.guide-skills code {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.45rem;
+  background: rgb(255 224 209 / 9%);
+  color: #ffe2d3;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+  .guide-steps, .guide-decisions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-decisions li { transition: none; }
+  .guide-decisions li:hover { transform: none; }
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="dd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5ede6"/><stop offset="1" stop-color="#e5e9f5"/>
+    </linearGradient>
+    <filter id="dd-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#29364e" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#dd-bg)"/>
+  <circle cx="0" cy="1000" r="320" fill="#e0d7ef" opacity=".6"/>
+  <circle cx="1600" cy="0" r="280" fill="#d2e6df" opacity=".7"/>
+
+  <!-- A college and major arrive together. The example names are fictional. -->
+  <rect x="65" y="72" width="530" height="856" rx="30" fill="#fff" filter="url(#dd-shadow)"/>
+  <text x="103" y="139" font-size="40" font-weight="700" fill="#28364b">Application import</text>
+  <rect x="103" y="179" width="454" height="60" rx="12" fill="#edf0f5"/>
+  <g font-size="29" font-weight="600" fill="#61708b">
+    <text x="123" y="219">College</text><text x="345" y="219">Major</text>
+  </g>
+  <g font-size="31" fill="#28364b">
+    <text x="123" y="289">Northfield</text><text x="345" y="289">Engineering</text>
+    <text x="123" y="366">Northfield</text><text x="345" y="366">Other major</text>
+  </g>
+  <path d="M103 313H557M103 389H557M326 179V389" stroke="#e2e5eb" stroke-width="3"/>
+  <rect class="dd-import-highlight" x="103" y="246" width="454" height="67" rx="10" fill="#2f9e88" fill-opacity=".08" stroke="#2f9e88" stroke-width="3"/>
+
+  <path d="M330 400V442m-16 -16 16 16 16 -16" stroke="#8a80b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="103" y="502" font-size="36" font-weight="700" fill="#28364b">Institution mapping</text>
+  <rect x="103" y="535" width="454" height="124" rx="18" fill="#e6f4ed"/>
+  <circle cx="137" cy="582" r="13" fill="#2f9e88"/>
+  <path d="M131 582l4 4 8 -9" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="165" y="583" font-size="32" font-weight="700" fill="#246e61">Engineering</text>
+  <text x="165" y="622" font-size="28" fill="#547d74">Department match</text>
+  <rect x="103" y="680" width="454" height="124" rx="18" fill="#f5efe8" stroke="#c7a37c" stroke-width="3" stroke-dasharray="10 7"/>
+  <circle cx="137" cy="728" r="13" fill="#c48b56"/>
+  <path d="M132 728h10" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <text x="165" y="728" font-size="32" font-weight="700" fill="#8b643f">Northfield University</text>
+  <text x="165" y="767" font-size="28" fill="#997b61">Unmapped major fallback</text>
+
+  <!-- One resolved institution feeds the counselor's shared report. -->
+  <path d="M595 595H649V200H689" stroke="#a4b8b1" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <path class="dd-report-flow" opacity="0" d="M595 595H649V200H689" stroke="#2f9e88" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M671 184l18 16 -18 16" stroke="#2f9e88" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <rect x="710" y="72" width="825" height="856" rx="30" fill="#fff" filter="url(#dd-shadow)"/>
+  <text x="755" y="139" font-size="40" font-weight="700" fill="#28364b">Admissions report</text>
+  <g font-size="28" fill="#65738a"><text x="755" y="183">Institution</text><text x="755" y="286">Department</text></g>
+  <rect x="755" y="193" width="735" height="66" rx="12" fill="#f0f2f6"/>
+  <text x="776" y="237" font-size="35" font-weight="600" fill="#33435b">Northfield University</text>
+  <rect x="755" y="297" width="735" height="70" rx="12" fill="#edf0f5" stroke="#a9b6ca" stroke-width="3"/>
+  <g class="dd-university-state"><text x="776" y="343" font-size="35" font-weight="600" fill="#53637c">All departments</text></g>
+  <g class="dd-engineering-state" opacity="0">
+    <rect x="755" y="297" width="735" height="70" rx="12" fill="#e3f3ec" stroke="#2f9e88" stroke-width="4"/>
+    <text x="776" y="343" font-size="35" font-weight="700" fill="#246e61">Engineering</text>
+  </g>
+  <path d="M1436 325l15 15 15 -15" stroke="#65738a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="755" y="419" font-size="31" font-weight="600" fill="#41516b">Application outcomes</text>
+  <path d="M772 471H1473M772 536H1473M772 601H1473M772 666H1473" stroke="#e9edf2" stroke-width="3"/>
+  <g class="dd-university-state" fill="#a6b5d2">
+    <rect x="823" y="462" width="140" height="204" rx="9"/><rect x="1052" y="520" width="140" height="146" rx="9"/><rect x="1281" y="573" width="140" height="93" rx="9"/>
+  </g>
+  <g class="dd-engineering-state" opacity="0" fill="#2f9e88">
+    <rect class="dd-outcome-bar" x="823" y="535" width="140" height="131" rx="9" style="--d:100ms"/><rect class="dd-outcome-bar" x="1052" y="590" width="140" height="76" rx="9" style="--d:180ms"/><rect class="dd-outcome-bar" x="1281" y="624" width="140" height="42" rx="9" style="--d:260ms"/>
+  </g>
+  <g font-size="29" fill="#65738a" text-anchor="middle"><text x="893" y="705">Applied</text><text x="1122" y="705">Admitted</text><text x="1351" y="705">Enrolled</text></g>
+  <rect x="755" y="742" width="735" height="80" rx="12" fill="#f0f2f6"/>
+  <g font-size="28" fill="#53637c"><text x="776" y="791">Results table</text><text x="1070" y="791">Statistics</text><text x="1333" y="791">CSV</text></g>
+  <path d="M1029 758V806M1292 758V806" stroke="#d5dce6" stroke-width="3"/>
+  <g class="dd-engineering-state" opacity="0" fill="#2f9e88"><rect x="776" y="810" width="109" height="5" rx="2"/><rect x="1070" y="810" width="89" height="5" rx="2"/><rect x="1333" y="810" width="57" height="5" rx="2"/></g>
+</svg>

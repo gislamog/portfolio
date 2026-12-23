@@ -1,0 +1,220 @@
+/* Projects from work: each one is a dark paper panel with a color of its own. The walkthrough sits in a mat
+   with a colored tab, the copy beside it, and the panels alternate sides. */
+.work-chapter { margin: clamp(1.8rem, 3vw, 2.4rem) 0 0; }
+.tools-chapter { margin: clamp(1.8rem, 3vw, 2.4rem) 0 0; }
+
+.work-chapter > h2,
+.tools-chapter > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 clamp(0.9rem, 1.6vw, 1.2rem);
+  color: #f4ece9;
+  text-shadow: 0 2px 14px rgb(5 5 12 / 85%);
+  font-family: var(--interior-serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.work-chapter > h2::after,
+.tools-chapter > h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(255 226 214 / 28%), transparent);
+}
+
+.work-chapter > h2 small,
+.tools-chapter > h2 small {
+  color: var(--interior-muted);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.work-feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.4rem, 3.4vw, 3rem);
+  margin: 0 0 clamp(0.9rem, 1.5vw, 1.2rem);
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  border: 1px solid rgb(255 226 214 / 11%);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(170deg, #302b3e, #2a2637 45%, #1d1b28);
+  box-shadow: inset 0 1px rgb(255 238 228 / 10%),
+    0 1px 0 #3a3447, 0 2px 0 #18161f, 0 3px 0 #332e40, 0 4px 0 #15141c, 0 5px 0 #2c2838,
+    0 24px 44px rgb(4 5 10 / 50%);
+  scroll-margin-top: 5rem;
+}
+
+.work-feature--flip { background:
+    radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(170deg, #302b3e, #2a2637 45%, #1d1b28); }
+
+/* The paper's own grain, faint. */
+.work-feature::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('/images/projects/doremeadow/storybook/paper-grain.webp') center / 24rem;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.work-feature:focus { outline: none; }
+.work-feature--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.work-feature--flip .work-sheet { order: 2; }
+
+/* The mat: a slightly lighter sheet with its own edge and a colored tab on top. */
+.work-sheet {
+  position: relative;
+  min-width: 0;
+  padding: clamp(0.45rem, 0.9vw, 0.65rem);
+  border-radius: 0.85rem;
+  background: linear-gradient(170deg, #3b3549, #2c2738);
+  box-shadow: inset 0 1px rgb(255 240 230 / 10%),
+    0 1px 0 #4a4258, 0 2px 0 #1a1822, 0 3px 0 #3a3447,
+    0 16px 30px rgb(4 5 10 / 45%);
+}
+
+.work-sheet::before {
+  content: '';
+  position: absolute;
+  top: -0.5rem;
+  left: 1.4rem;
+  width: 4.6rem;
+  height: 0.8rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background: var(--accent);
+  box-shadow: inset 0 1px rgb(255 255 255 / 30%);
+}
+
+.work-feature--flip .work-sheet::before { left: auto; right: 1.4rem; }
+
+.work-motion {
+  --click: var(--accent);
+  position: relative;
+  z-index: 1;
+}
+
+.work-screen {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px rgb(255 240 230 / 8%);
+}
+
+.work-art, .work-art svg { display: block; width: 100%; height: 100%; }
+.work-screen .motion-cursor { width: 2.4cqw; }
+
+/* Academic outcome: a filter opens, one band stays bright, the detail table opens. */
+.work-motion :is(.outcome-menu, .outcome-filter-selected, .outcome-expanded, .outcome-muted-series, .outcome-muted-row) { transition: opacity 260ms ease; }
+.work-motion[data-stage='menu'] .outcome-menu { opacity: 1; }
+.work-motion:is([data-stage='highlight'], [data-stage='details']) .outcome-muted-series { opacity: 0.25; }
+.work-motion:is([data-stage='highlight'], [data-stage='details']) .outcome-muted-row { opacity: 0.18; }
+.work-motion:is([data-stage='highlight'], [data-stage='details']) .outcome-filter-selected { opacity: 1; }
+.work-motion[data-stage='details'] .outcome-expanded { opacity: 1; }
+
+/* Analytics: three views behind tabs, and a series picked from the filter. */
+.work-motion :is(.av-view-relationships, .av-tab-relationships, .av-view-trends, .av-tab-trends, .av-view-breakdown, .av-tab-breakdown, .av-muted, .av-filter-selected, .av-menu) { transition: opacity 260ms ease; }
+.work-motion[data-view]:not([data-view='relationships']) :is(.av-view-relationships, .av-tab-relationships) { opacity: 0; }
+.work-motion[data-view='trends'] :is(.av-view-trends, .av-tab-trends) { opacity: 1; }
+.work-motion[data-view='breakdown'] :is(.av-view-breakdown, .av-tab-breakdown) { opacity: 1; }
+.work-motion[data-menu='1'] .av-menu { opacity: 1; }
+.work-motion[data-highlight='1'] .av-muted { opacity: 0.25; }
+.work-motion[data-highlight='1'] .av-filter-selected { opacity: 1; }
+
+/* Department: the imported row, its mapping feeding the report, then the department filter. */
+.work-motion .dd-import-highlight { opacity: 0.3; }
+.work-motion[data-focus='import'] .dd-import-highlight { opacity: 1; }
+.work-motion[data-focus='mapping'] .dd-import-highlight { opacity: 0.55; }
+.work-motion .dd-report-flow { transition: opacity 300ms ease; }
+.work-motion[data-flow='1'] .dd-report-flow { opacity: 1; animation: dd-route 900ms linear infinite; }
+.work-motion[data-department='engineering'] .dd-university-state { opacity: 0; }
+.work-motion[data-department='engineering'] .dd-engineering-state { opacity: 1; }
+.work-motion[data-department='engineering'] .dd-outcome-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: dd-chart 560ms cubic-bezier(.2, .7, .3, 1) calc(200ms + var(--d, 0ms)) both;
+}
+
+/* The copy, on the dark page. */
+.work-copy { min-width: 0; }
+
+.projects-index .work-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.7rem;
+  color: color-mix(in srgb, var(--accent) 55%, #fff);
+  font: 600 0.7rem/1.3 ui-monospace, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.work-label::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.2rem;
+  background: var(--accent);
+}
+
+.work-copy h3 {
+  margin: 0 0 0.7rem;
+  color: #f8f0ec;
+  font-family: var(--interior-serif);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.projects-index .work-description {
+  max-width: 44ch;
+  margin: 0;
+  color: #e9e0de;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.projects-index .work-fact {
+  margin: 0.95rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--accent);
+  color: #f3e9e5;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.work-copy .projects-tags { margin: 0.95rem 0 0; }
+
+.work-link { margin-top: 1rem; }
+
+.projects-index .work-note {
+  margin: 0.75rem 0 0;
+  color: var(--interior-muted);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 860px) {
+  .work-feature, .work-feature--flip { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .work-feature--flip .work-sheet { order: 0; }
+  .work-feature--flip .work-sheet::before { left: 1.4rem; right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-motion[data-flow='1'] .dd-report-flow, .work-motion[data-department='engineering'] .dd-outcome-bar { animation: none; }
+}
