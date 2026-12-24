@@ -1,7 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import outcomeArt from '../assets/projects/academic-outcome-visualization.svg?raw';
+import outcomeSvg from '../assets/projects/academic-outcome-visualization.svg?raw';
+import { darkenSvg } from './darkArt';
 import './DepartmentReportingStudy.css';
 import './AcademicOutcomeStudy.css';
+
+const outcomeArt = darkenSvg(outcomeSvg);
 
 const stages = [
   { id: 'all', label: 'Overview', description: 'Three outcome distributions, a filter panel and a detail table using generic groups and fictional values.' },
@@ -24,15 +27,16 @@ function AcademicOutcomeExample() {
 
 export function AcademicOutcomeStudy({ tags, actions }: { tags: ReactNode; actions: ReactNode }) {
   return (
-    <div className="panel department-study academic-outcome-study">
+    <div className="department-study academic-outcome-study">
       <div className="department-overview">
         <div className="department-intro">
           <p className="department-lead">An interactive analytics visualization for comparing outcome distributions across academic groups.</p>
           <p>I led the feature from a design handoff through implementation and validation, organizing design meetings with leadership, Product and Support. My work focused on turning complex data into a readable and consistent visualization.</p>
           <div className="department-validation"><strong>78</strong><span>Playwright end-to-end tests<br />Data accuracy and interaction behavior</span></div>
           {tags}
+          {actions}
         </div>
-        <AcademicOutcomeExample />
+        <div className="case-study-preview"><AcademicOutcomeExample /></div>
       </div>
       <section className="department-section academic-outcome-section" aria-labelledby="academic-outcome-workflow-heading">
         <h2 id="academic-outcome-workflow-heading">My approach</h2>
@@ -50,7 +54,6 @@ export function AcademicOutcomeStudy({ tags, actions }: { tags: ReactNode; actio
           <div><dt>Data integrity</dt><dd>Validated the calculations, interactions and edge cases with automated coverage.</dd></div>
         </dl>
       </section>
-      <div className="department-footer">{actions}</div>
     </div>
   );
 }

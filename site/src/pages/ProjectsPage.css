@@ -753,7 +753,7 @@
 .projects-index .projects-card-link { font-size: 0.92rem; }
 .projects-index .projects-more strong { font-size: 0.96rem; }
 
-.projects-index .projects-tags li {
+:is(.projects-index, .projects-study) .projects-tags li {
   color: #f1e8ea;
   font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 0.82rem;
@@ -839,7 +839,7 @@
 .projects-index .projects-card-actions .paper-button { min-height: 40px; padding: 0.45rem 0.9rem; font-size: 0.88rem; }
 
 /* Tags: small solid paper chips with a thin edge, in place of the glass pills used elsewhere on the site. */
-.projects-index .projects-tags .portfolio-pill {
+:is(.projects-index, .projects-study) .projects-tags .portfolio-pill {
   gap: 0.4rem;
   padding: 0.28rem 0.72rem 0.28rem 0.5rem;
   border: 1px solid rgb(255 232 220 / 12%);
@@ -851,8 +851,8 @@
   font-weight: 600;
 }
 
-.projects-index .projects-tags .portfolio-pill::after { display: none; }
-.projects-index .projects-tags .portfolio-tech-icon { width: 1.05rem; height: 1.05rem; }
+:is(.projects-index, .projects-study) .projects-tags .portfolio-pill::after { display: none; }
+:is(.projects-index, .projects-study) .projects-tags .portfolio-tech-icon { width: 1.05rem; height: 1.05rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .paper-button, .paper-button svg { transition: none; }

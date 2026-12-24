@@ -58,15 +58,16 @@ function ReportingExample() {
 
 export function DepartmentReportingStudy({ tags, actions }: { tags: ReactNode; actions: ReactNode }) {
   return (
-    <div className="panel department-study">
+    <div className="department-study">
       <div className="department-overview">
         <div className="department-intro">
           <p className="department-lead">Admissions reporting for individual schools and programs within a university, built into an analytics platform for high school counselors.</p>
           <p>I owned the feature from the data model and upload process to the department filter, results table, charts, admission statistics, and CSV export. All of these views use the same institution API, so the selected department stays consistent across the platform.</p>
           <div className="department-validation"><strong>72</strong><span>Vitest unit tests<br />Layout verified in Chromium and Firefox</span></div>
           {tags}
+          {actions}
         </div>
-        <ReportingExample />
+        <div className="case-study-preview"><ReportingExample /></div>
       </div>
 
       <section className="department-section" aria-labelledby="department-workflow-heading">
@@ -86,7 +87,6 @@ export function DepartmentReportingStudy({ tags, actions }: { tags: ReactNode; a
           <div><dt>Universities without departments</dt><dd>Preserve existing reporting behavior for institutions that have no department-level data.</dd></div>
         </dl>
       </section>
-      <div className="department-footer">{actions}</div>
     </div>
   );
 }

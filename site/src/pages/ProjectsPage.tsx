@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight, FiBriefcase, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { experience, jobId } from '../data/experience';
@@ -19,6 +19,7 @@ import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { previewAlt } from './ProjectGalleryPreview';
 import './ProjectsPage.css';
+import './ProjectStudy.css';
 
 type CardEntry = { id: string; description: string; tags: string[]; label?: string };
 
@@ -43,6 +44,15 @@ const cards: CardEntry[] = [
   { id: 'mcs-collision', description: 'A PyTorch model that predicts robot collisions from five distance sensors and a steering action.', tags: ['PyTorch', 'Machine Learning'] },
   { id: 'mcs-kmeans', description: 'A comparison of K-Means seeding strategies on 300 points, with a browser demo that runs them side by side.', tags: ['Python', 'Clustering'] },
 ];
+// Each project page takes a color of its own: the work projects keep their panel's, the tools take their print's.
+const studyAccents: Record<string, string> = {
+  ...Object.fromEntries(workRows.map(({ id, accent }) => [id, accent])),
+  doremeadow: '#6f9e4f',
+  'git-worktrees': '#c98a3e',
+  'mcs-collision': '#5f8fb4',
+  'mcs-kmeans': '#4d9a76',
+};
+const studyAccent = (id: string) => ({ '--accent': studyAccents[id] ?? '#c97a5f' }) as CSSProperties;
 const workProjects = new Set(['academic-outcome-visualization', 'departmental-data', 'analytics-viz', 'git-worktrees']);
 const diagramProjects = new Set(['capstone']);
 const shownIds = new Set(['doremeadow', ...workRows.map(({ id }) => id), ...cards.map(({ id }) => id)]);
@@ -76,14 +86,14 @@ function ProjectActions({ project, fromWork }: { project: Project; fromWork: boo
   const fromProject = backState(`/projects/${project.id}`, project.title);
   return (
     <div className="projects-actions">
-      {project.liveUrl && <a className="button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit {project.title}</a>}
-      {liveDemo && <Link className="button" to={demoHref(liveDemo)} state={fromProject}>Try {experiments[liveDemo].title}</Link>}
-      {projectStudies[project.id]?.report && <Link className="button" to={educationDocuments['mcs-portfolio']} state={fromProject}>Read MCS report</Link>}
-      {accessHref && <Link className="button" to={accessHref}>Request repository access</Link>}
-      {project.publicRepo && project.githubUrl && <a className="button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">View on GitHub</a>}
+      {project.liveUrl && <a className="paper-button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit {project.title}</a>}
+      {liveDemo && <Link className="paper-button" to={demoHref(liveDemo)} state={fromProject}>Try {experiments[liveDemo].title}</Link>}
+      {projectStudies[project.id]?.report && <Link className="paper-button" to={educationDocuments['mcs-portfolio']} state={fromProject}>Read MCS report</Link>}
+      {accessHref && <Link className="paper-button" to={accessHref}>Request repository access</Link>}
+      {project.publicRepo && project.githubUrl && <a className="paper-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">View on GitHub</a>}
       {workProjects.has(project.id) && (fromWork
-        ? <Link className="button" to="/projects">Browse all projects <FiArrowRight aria-hidden="true" /></Link>
-        : <Link className="button" to={`/experience#${workRoleId}`}><FiBriefcase aria-hidden="true" /> See the EdTech role on the Work page</Link>)}
+        ? <Link className="paper-button" to="/projects">Browse all projects <FiArrowRight aria-hidden="true" /></Link>
+        : <Link className="paper-button" to={`/experience#${workRoleId}`}><FiBriefcase aria-hidden="true" /> See the EdTech role on the Work page</Link>)}
     </div>
   );
 }
@@ -281,7 +291,7 @@ export function ProjectStudyPage() {
 
   if (project.id === 'academic-outcome-visualization') {
     return (
-      <article className="portfolio-content projects-page projects-study">
+      <article className="portfolio-content projects-page projects-study" style={studyAccent(project.id)}>
         <PageHeader size="detail" titleRef={heading} back={back} eyebrow={eyebrow} title={project.title} />
         <AcademicOutcomeStudy tags={tags} actions={<ProjectActions project={project} fromWork={fromWork} />} />
       </article>
@@ -290,7 +300,7 @@ export function ProjectStudyPage() {
 
   if (project.id === 'departmental-data') {
     return (
-      <article className="portfolio-content projects-page projects-study">
+      <article className="portfolio-content projects-page projects-study" style={studyAccent(project.id)}>
         <PageHeader size="detail" titleRef={heading} back={back} eyebrow={eyebrow} title={project.title} />
         <DepartmentReportingStudy tags={tags} actions={<ProjectActions project={project} fromWork={fromWork} />} />
       </article>
@@ -300,7 +310,7 @@ export function ProjectStudyPage() {
   const content = caseStudies[project.id];
   if (content) {
     return (
-      <article className="portfolio-content projects-page projects-study">
+      <article className="portfolio-content projects-page projects-study" style={studyAccent(project.id)}>
         <PageHeader size="detail" titleRef={heading} back={back} eyebrow={eyebrow} title={project.title} />
         <ProjectCaseStudy project={project} content={content} tags={tags}
           media={hasMedia ? <ProjectMedia key={project.id} project={project} /> : undefined}
@@ -313,7 +323,7 @@ export function ProjectStudyPage() {
   // Projects without screenshots or a diagram put their tags and links in a side column,
   // as the Education and Explore reading pages do.
   return (
-    <article className="portfolio-content projects-page projects-study">
+    <article className="portfolio-content projects-page projects-study" style={studyAccent(project.id)}>
       <PageHeader size="detail" titleRef={heading} back={back} eyebrow={eyebrow} title={project.title} />
       <div className={`panel projects-showcase${hasMedia ? '' : ' projects-showcase--text'}`}>
         <div className="projects-showcase-copy">

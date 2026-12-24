@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import analyticsArt from '../assets/projects/analytics-viz.svg?raw';
+import analyticsSvg from '../assets/projects/analytics-viz.svg?raw';
+import { darkenSvg } from './darkArt';
 import './AnalyticsDashboardPreview.css';
+
+const analyticsArt = darkenSvg(analyticsSvg);
 
 const views = [
   { id: 'relationships', label: 'Relationships', description: 'Scatter plot with two companion distributions.' },

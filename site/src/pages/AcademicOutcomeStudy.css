@@ -34,7 +34,6 @@
 .academic-outcome-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
 .academic-outcome-controls button { padding: .45rem .6rem; min-height: 38px; border: 1px solid var(--interior-line); border-radius: .45rem; background: #252c3e; color: #f6e8e3; font: inherit; font-size: .78rem; cursor: pointer; }
 .academic-outcome-controls button[aria-pressed="true"] { border-color: #8ee0c5; color: #c6f3e5; background: #24433f; }
-.academic-outcome-section .department-stages li:not(:last-child) { padding-right: .25rem; }
 @media (max-width: 900px) { .academic-outcome-study .department-overview { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
   .projects-card:is(:hover, :focus-within) .outcome-cursor { opacity: 0; }

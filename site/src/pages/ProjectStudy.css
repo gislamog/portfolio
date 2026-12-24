@@ -1,0 +1,351 @@
+/* Project pages, in the same layered paper as the Projects list. The page takes the project's color (--accent,
+   set on the article): a hero panel with the story beside the example in a mat, numbered step cards, and a panel
+   of decisions. Everything inside is drawn in the page's plum ink rather than the old blue-grey. */
+.projects-study {
+  --accent: #c97a5f;
+  --accent-ink: color-mix(in srgb, var(--accent) 42%, #fff);
+  --accent-face: color-mix(in srgb, var(--accent) 78%, #000);
+  --accent-low: color-mix(in srgb, var(--accent) 60%, #000);
+  --accent-edge: color-mix(in srgb, var(--accent) 32%, #000);
+  --ink-paper: linear-gradient(170deg, #302b3e, #2a2637 45%, #1d1b28);
+  --ink-screen: #24212f;
+  --ink-raised: #2f2a3c;
+  --ink-line: rgb(255 232 220 / 10%);
+  --ink-text: #f3ebe8;
+  --ink-soft: #d8cdcc;
+}
+
+.projects-study .department-study {
+  gap: clamp(1.7rem, 3vw, 2.5rem);
+  padding: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The three paper pieces: the hero, each step, and the decisions. */
+.projects-study :is(.department-overview, .department-stages li, .department-decisions) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(255 226 214 / 11%);
+  background: var(--ink-paper);
+}
+
+.projects-study :is(.department-overview, .department-decisions)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('/images/projects/doremeadow/storybook/paper-grain.webp') center / 24rem;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Hero */
+.projects-study .department-overview {
+  align-items: center;
+  gap: clamp(1.4rem, 3.2vw, 2.8rem);
+  padding: clamp(1.2rem, 2.4vw, 2rem);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    var(--ink-paper);
+  box-shadow: inset 0 1px rgb(255 238 228 / 10%),
+    0 1px 0 #3a3447, 0 2px 0 #18161f, 0 3px 0 #332e40, 0 4px 0 #15141c, 0 5px 0 #2c2838,
+    0 24px 44px rgb(4 5 10 / 50%);
+}
+
+.projects-study .department-intro { gap: 1rem; }
+
+.projects-study .department-intro .department-lead {
+  color: #fbf3ee;
+  font: 400 clamp(1.3rem, 1.9vw, 1.7rem)/1.32 var(--interior-serif);
+  letter-spacing: -0.01em;
+}
+
+.projects-study .department-intro p:not(.department-lead) {
+  max-width: 60ch;
+  color: #ece3e0;
+  font-size: clamp(0.98rem, 1.1vw, 1.05rem);
+  line-height: 1.65;
+}
+
+/* The one number worth remembering, on a small card of its own. */
+.projects-study .department-validation {
+  justify-self: start;
+  gap: 0.95rem;
+  padding: 0.7rem 1.15rem 0.7rem 0.95rem;
+  border: 1px solid var(--ink-line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, #3b3549, #2f2a3c);
+  box-shadow: inset 0 1px rgb(255 255 255 / 8%), 0 2px 0 #16141c;
+}
+
+.projects-study .department-validation strong {
+  color: var(--accent-ink);
+  font: 700 2.3rem/1 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-study .department-validation span { color: var(--ink-soft); font-size: 0.88rem; line-height: 1.45; }
+
+.projects-study .department-intro .projects-actions { gap: 0.6rem; margin: 0.25rem 0 0; }
+
+/* The first link is the main one. */
+.projects-study .projects-actions > .paper-button:first-child {
+  --face: #ffd6bd;
+  --face-low: #f1aa8b;
+  --edge: #a3604c;
+  --rim: rgb(255 228 210 / 75%);
+  --ink: #2a1820;
+}
+
+/* The example, in a mat with a tab in the project's color. */
+.projects-study .case-study-preview {
+  position: relative;
+  min-width: 0;
+  padding: clamp(0.5rem, 1vw, 0.7rem);
+  border-radius: 0.9rem;
+  background: linear-gradient(170deg, #3b3549, #2c2738);
+  box-shadow: inset 0 1px rgb(255 240 230 / 10%),
+    0 1px 0 #4a4258, 0 2px 0 #1a1822, 0 3px 0 #3a3447,
+    0 16px 30px rgb(4 5 10 / 45%);
+}
+
+.projects-study .case-study-preview::before {
+  content: '';
+  position: absolute;
+  top: -0.5rem;
+  left: 1.4rem;
+  width: 4.6rem;
+  height: 0.8rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background: var(--accent);
+  box-shadow: inset 0 1px rgb(255 255 255 / 30%);
+}
+
+.projects-study :is(.academic-outcome-example, .analytics-dashboard) { gap: 0.55rem; }
+
+.projects-study :is(.academic-outcome-example-art, .analytics-dashboard-art) {
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--ink-screen);
+  box-shadow: 0 0 0 1px rgb(255 240 230 / 8%);
+}
+
+.projects-study .case-study-preview :is(.projects-carousel, .projects-study-image) {
+  border-radius: 0.55rem;
+  background: #1d1b28;
+  box-shadow: 0 0 0 1px rgb(255 240 230 / 8%);
+}
+
+.projects-study .case-study-preview .projects-media figcaption { margin: 0.55rem 0 0.15rem; color: var(--ink-soft); }
+
+/* Controls under an example: one segmented track, the chosen part raised in the project's color. */
+.projects-study :is(.academic-outcome-controls, .analytics-dashboard-controls, .worktree-modes) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.7rem;
+  background: #1c1a25;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 45%), 0 1px 0 rgb(255 240 230 / 7%);
+}
+
+.projects-study :is(.academic-outcome-controls, .analytics-dashboard-controls, .worktree-modes) button {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--ink-soft);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.projects-study :is(.academic-outcome-controls, .analytics-dashboard-controls, .worktree-modes) button:hover {
+  background: rgb(255 240 230 / 6%);
+  color: #fff;
+}
+
+.projects-study :is(.academic-outcome-controls, .analytics-dashboard-controls, .worktree-modes) button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent) 60%, #fff 10%);
+  background: linear-gradient(180deg, var(--accent-face), var(--accent-low));
+  box-shadow: inset 0 1px rgb(255 255 255 / 22%), 0 2px 0 var(--accent-edge);
+  color: #fff;
+}
+
+/* Department example: the mapping and the report, on the ink screen. */
+.projects-study .department-example {
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--ink-screen);
+  box-shadow: 0 0 0 1px rgb(255 240 230 / 8%);
+  color: var(--ink-text);
+}
+
+.projects-study .department-example-top { background: var(--ink-raised); border-bottom: 1px solid var(--ink-line); }
+.projects-study .department-example-top small { color: var(--ink-soft); font-size: 0.74rem; }
+.projects-study .department-example-mapping { border-inline-end-color: var(--ink-line); }
+.projects-study :is(.department-example h3, .department-example label) { color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; }
+.projects-study .department-example-mapping li { border-inline-start-color: #5d5468; background: var(--ink-raised); color: var(--ink-soft); font-size: 0.8rem; }
+.projects-study .department-example-mapping li[data-selected='true'] { border-color: var(--accent-ink); }
+.projects-study .department-example-mapping strong { color: var(--accent-ink); font-size: 0.85rem; }
+.projects-study .department-example-mapping small { font-size: 0.72rem; }
+.projects-study .department-example-report select { border-color: rgb(255 232 220 / 20%); background: var(--ink-raised); color: var(--ink-text); font-size: 0.85rem; }
+.projects-study .department-outcome { font-size: 0.84rem; }
+.projects-study .department-outcome strong { color: var(--accent-ink); }
+.projects-study .department-outcome-track { background: #3a3447; }
+.projects-study .department-example figcaption { border-top-color: var(--ink-line); color: var(--ink-soft); font-size: 0.8rem; }
+
+/* Snapshot and worktree routing, on the same screen. */
+.projects-study :is(.case-snapshot, .worktree-routing) {
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--ink-screen);
+  box-shadow: 0 0 0 1px rgb(255 240 230 / 8%);
+  color: var(--ink-text);
+}
+
+.projects-study .case-snapshot figcaption { color: var(--ink-text); font-size: 0.98rem; }
+.projects-study .case-snapshot .projects-more-visual { border-color: rgb(255 232 220 / 14%); }
+.projects-study .case-snapshot-flow div > span { color: var(--ink-soft); font-size: 0.74rem; font-weight: 700; }
+.projects-study .case-snapshot-flow strong { color: var(--ink-text); font-size: 0.92rem; }
+.projects-study .case-snapshot-flow div:last-child strong,
+.projects-study .case-snapshot-arrow { color: var(--accent-ink); }
+
+.projects-study .worktree-routing-header h3 { color: var(--ink-text); font-size: 1.02rem; }
+.projects-study .worktree-browser { border-color: var(--ink-line); background: var(--ink-raised); }
+.projects-study .worktree-browser code,
+.projects-study .worktree-route strong,
+.projects-study .worktree-registry code { color: var(--ink-text); }
+.projects-study .worktree-route > div { background: var(--ink-raised); }
+.projects-study .worktree-route > div > span,
+.projects-study .worktree-registry small { color: var(--ink-soft); font-size: 0.7rem; }
+.projects-study .worktree-arrow { color: var(--accent-ink); }
+.projects-study .worktree-mirror { background: var(--ink-raised); color: var(--ink-text); }
+.projects-study .worktree-registry { border-color: rgb(255 232 220 / 22%); }
+.projects-study .worktree-routing figcaption { color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
+
+.projects-study .projects-diagram { border: 0; background: var(--ink-screen); box-shadow: 0 0 0 1px rgb(255 240 230 / 8%); }
+
+/* Section headings sit on the city, like the chapter headings on the Projects list. */
+.projects-study .department-section { padding: 0; border: 0; }
+
+.projects-study .department-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 clamp(0.9rem, 1.6vw, 1.2rem);
+  color: #f4ece9;
+  text-shadow: 0 2px 14px rgb(5 5 12 / 85%);
+  font: 500 clamp(1.4rem, 2.2vw, 1.8rem)/1.15 var(--interior-serif);
+  letter-spacing: -0.01em;
+}
+
+.projects-study .department-section h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(255 226 214 / 28%), transparent);
+}
+
+/* Steps: numbered paper cards. */
+.projects-study .department-stages { gap: clamp(0.8rem, 1.6vw, 1.2rem); counter-reset: stage; }
+
+.projects-study .department-stages li {
+  counter-increment: stage;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border-radius: 1rem;
+  box-shadow: inset 0 1px rgb(255 238 228 / 9%), 0 1px 0 #3a3447, 0 2px 0 #18161f, 0 3px 0 #2c2838,
+    0 16px 30px rgb(4 5 10 / 42%);
+}
+
+.projects-study .department-stages li::before {
+  content: counter(stage, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.2rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(180deg, var(--accent-face), var(--accent-low));
+  box-shadow: inset 0 1px rgb(255 255 255 / 25%), 0 2px 0 var(--accent-edge);
+  color: #fff;
+  font: 700 0.85rem/1 'DM Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-study .department-stage-label {
+  color: var(--accent-ink);
+  font: 700 0.76rem/1.3 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.projects-study .department-stages h3 { margin: 0; color: #fbf3ee; font-size: 1.08rem; font-weight: 650; line-height: 1.3; }
+.projects-study .department-stages p { color: #e4dad7; font-size: 0.97rem; line-height: 1.6; }
+
+/* Decisions: one panel, a row for each, the choice on the left and the reason on the right. */
+.projects-study .department-decisions {
+  padding: 0.35rem clamp(1.1rem, 2.2vw, 1.8rem);
+  border-radius: 1.1rem;
+  box-shadow: inset 0 1px rgb(255 238 228 / 10%),
+    0 1px 0 #3a3447, 0 2px 0 #18161f, 0 3px 0 #332e40, 0 4px 0 #15141c,
+    0 22px 40px rgb(4 5 10 / 46%);
+}
+
+.projects-study .department-decisions > div {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 1.6rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.projects-study .department-decisions > div:last-child { padding-bottom: 1.1rem; border-bottom: 0; }
+
+.projects-study .department-decisions dt {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  color: #fbf3ee;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.projects-study .department-decisions dt::before {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 0.15rem;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.projects-study .department-decisions dd { color: #e4dad7; font-size: 0.98rem; line-height: 1.62; }
+
+@media (max-width: 760px) {
+  .projects-study .department-stages { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .projects-study .department-overview { padding: 1rem; }
+  .projects-study .department-decisions > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-study :is(.academic-outcome-controls, .analytics-dashboard-controls, .worktree-modes) button { transition: none; }
+}

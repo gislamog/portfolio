@@ -81,7 +81,7 @@ export function ProjectCaseStudy({ project, content, media, tags, actions }: {
     : content.snapshot ? <ProjectSnapshot project={project} snapshot={content.snapshot} /> : media;
 
   return (
-    <div className="panel department-study case-study">
+    <div className="department-study case-study">
       <div className="department-overview">
         <div className="department-intro">
           <p className="department-lead">{content.lead}</p>
