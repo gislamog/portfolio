@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 import { TagPill } from '../components/technologyIcons';
 import type { Project } from '../data/projects';
-import { MotionStage, usePanelActive, type Beat } from './MotionStage';
+import { MotionStage, usePanelActive, usePanelLink, type Beat } from './MotionStage';
 import { previewAlt } from './ProjectGalleryPreview';
 import { darkenSvg } from './darkArt';
 import outcomeSvg from '../assets/projects/academic-outcome-visualization.svg?raw';
@@ -60,39 +60,53 @@ export type WorkEntry = {
   id: string;
   label: string;
   description: string;
-  fact: string;
   tags: string[];
   accent: string;
 };
 
-/** A project from work told in one wide panel: its walkthrough set into a dark mat, the copy beside it. */
-export function WorkFeature({ project, entry, flip }: { project: Project; entry: WorkEntry; flip: boolean }) {
-  const walk = walkthroughs[project.id];
-  const [active, panel] = usePanelActive();
+export const hasWalkthrough = (id: string) => id in walkthroughs;
+
+/**
+ * A drawn walkthrough of a work project with its sample-data note. On the Projects page it plays while
+ * the panel is hovered; on the project's own page it is always active, so it plays whenever it is on screen.
+ */
+export function WorkWalkthrough({ id, active, paused = false, note = true }: { id: string; active: boolean; paused?: boolean; note?: boolean }) {
+  const walk = walkthroughs[id];
   return (
-    <article className={`work-feature${flip ? ' work-feature--flip' : ''}`} id={project.id} tabIndex={-1} {...panel}
+    <div className="work-sheet">
+      <MotionStage className="work-motion" beats={walk.beats} still={walk.still} active={active} paused={paused}
+        label={walk.label || previewAlt[id]}>
+        <div className={`work-screen work-screen--${id}`}>
+          <div className="work-art" dangerouslySetInnerHTML={{ __html: walk.art }} />
+          <span className="motion-cursor" />
+        </div>
+      </MotionStage>
+      {note && <p className="work-note">Illustrated walkthrough using sample data</p>}
+    </div>
+  );
+}
+
+/** A project from work in a panel of its own: the walkthrough large in a dark mat, a short description under it. */
+export function WorkFeature({ project, entry }: { project: Project; entry: WorkEntry }) {
+  const [active, panel] = usePanelActive();
+  const openProject = usePanelLink(`/projects/${project.id}`);
+  return (
+    <article className="work-feature" id={project.id} tabIndex={-1} {...panel} onClick={openProject}
       aria-labelledby={`${project.id}-title`} style={{ '--accent': entry.accent } as CSSProperties}>
-      <div className="work-sheet">
-        <MotionStage className="work-motion" beats={walk.beats} still={walk.still} active={active}
-          label={walk.label || previewAlt[project.id]}>
-          <div className={`work-screen work-screen--${project.id}`}>
-            <div className="work-art" dangerouslySetInnerHTML={{ __html: walk.art }} />
-            <span className="motion-cursor" />
-          </div>
-        </MotionStage>
-      </div>
+      {/* The note moves up beside the label here, so every picture on the list has the same mat. */}
+      <WorkWalkthrough id={project.id} active={active} note={false} />
       <div className="work-copy">
-        <p className="work-label">{entry.label}</p>
-        <h3 id={`${project.id}-title`}>{project.title}</h3>
+        <p className="work-label">{entry.label} <span>Sample data</span></p>
+        <h3 id={`${project.id}-title`}><span className="work-wordmark">{project.title}</span></h3>
         <p className="work-description">{entry.description}</p>
-        <p className="work-fact">{entry.fact}</p>
-        <ul className="projects-tags" aria-label="Technologies and topics">
-          {entry.tags.map((tag) => <TagPill tag={tag} key={tag} />)}
-        </ul>
-        <Link className="paper-button paper-button--accent work-link" to={`/projects/${project.id}`} aria-label={`View project: ${project.title}`}>
-          View project <FiArrowRight aria-hidden="true" />
-        </Link>
-        <p className="work-note">Drawn example with sample data, not the company’s product.</p>
+        <div className="work-foot">
+          <ul className="projects-tags" aria-label="Technologies and topics">
+            {entry.tags.map((tag) => <TagPill tag={tag} key={tag} />)}
+          </ul>
+          <Link className="paper-button paper-button--accent work-link" to={`/projects/${project.id}`} aria-label={`View project: ${project.title}`}>
+            View project <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </article>
   );

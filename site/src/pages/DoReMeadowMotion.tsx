@@ -30,9 +30,9 @@ function Logo({ src }: { src?: string }) {
   return <img className="dm-logo" src={src} alt="" width="862" height="180" />;
 }
 
-export function DoReMeadowMotion({ project, active }: { project: Project; active: boolean }) {
+export function DoReMeadowMotion({ project, active, paused = false }: { project: Project; active: boolean; paused?: boolean }) {
   return (
-    <MotionStage className="dm-motion" beats={beats} active={active} still={7}
+    <MotionStage className="dm-motion" beats={beats} active={active} paused={paused} still={7}
       label="A drawn walkthrough of DoReMeadow: the home page scrolls to a short song, three notes are played, Start Playing opens Learn, and Learn scrolls down its road of lessons.">
       <div className="dm-window">
         <div className="dm-chrome"><i /><i /><i /><span>doremeadow.com</span></div>

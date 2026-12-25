@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ScrollToTop } from './ScrollToTop';
 import { CityScene } from '../pages/CityScene';
-import { isExploreModal } from '../pages/ExplorePage';
 import { CityNav } from '../pages/CityNav';
 import { PortfolioFooter } from '../pages/PortfolioHome';
 import './Layout.css';
@@ -67,18 +66,18 @@ function PageScrollbar({ viewport }: { viewport: HTMLDivElement | null }) {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const { pathname, state } = useLocation();
+  const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
   const isHome = route === '/';
   const isWork = route === '/experience';
   const isEducation = route === '/education' || route.startsWith('/education/');
   const background = isWork ? 'work' : isEducation ? 'education' : 'city';
-  const isInterior = route === '/contact' || isEducation || route === '/projects' || route.startsWith('/projects/') || route === '/explore' || route.startsWith('/explore/');
+  const isInterior = route === '/contact' || isEducation || route === '/projects' || route.startsWith('/projects/');
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
 
   return (
     <div data-city-background={background} className={`app-shell portfolio-shell${isHome ? ' portfolio-home' : isWork ? ' portfolio-interior portfolio-work' : isInterior ? ' portfolio-interior' : ''}`}>
-      <ScrollToTop target={viewport} scrollPath={isExploreModal(state) && route.startsWith('/explore/') ? '/explore' : undefined} />
+      <ScrollToTop target={viewport} />
       <CityScene streetRain={isHome} background={background} viewport={isWork ? viewport : null} />
       <CityNav />
       <div className="app-body">

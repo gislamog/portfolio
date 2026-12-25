@@ -86,19 +86,6 @@
   display: grid;
   gap: 1rem;
 }
-@media (min-width: 900px) {
-  .robot-lab {
-    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
-    align-items: start;
-  }
-  /* Column 1 stacks the arena and its captions. The CSV panel is pinned to column 2
-     row 1 so drive-mode text appearing below the canvas never reflows it. */
-  .robot-lab-main { grid-column: 1; grid-row: 1; }
-  .robot-lab .csv-panel { grid-column: 2; grid-row: 1; }
-  .robot-lab .drive-hint,
-  .robot-lab .drive-note { grid-column: 1; }
-  .robot-lab .demo-test-result { grid-column: 1 / -1; }
-}
 
 .csv-panel {
   background: var(--bg-card);
@@ -471,11 +458,9 @@
 }
 .kmx-loss-label { margin-top: 0.6rem; }
 .kmx-phase { color: var(--accent); }
-/* Square, but capped by viewport height so both columns fit on one screen. */
 .kmx-canvas {
-  width: 100%;
-  max-width: min(100%, calc(100vh - 540px));
-  min-width: min(100%, 236px);
+  width: min(100%, 15.5rem);
+  max-width: 100%;
   aspect-ratio: 1;
   height: auto;
   margin: 0 auto;

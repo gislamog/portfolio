@@ -180,60 +180,64 @@ export function SierpinskiDemo() {
           startAt((event.clientX - rect.left) / rect.width * SIZE, (event.clientY - rect.top) / rect.height * SIZE);
         }}
       />
-      <div className="demo-controls demo-fields">
-        <label>
-          Point limit
-          <input
-            type="number"
-            min={50}
-            max={20000}
-            step={50}
-            value={limit}
-            onChange={(e) => setLimit(Math.max(50, Math.min(20000, Number(e.target.value) || 50)))}
-          />
-        </label>
-        <label>
-          Point size
-          <input
-            type="number"
-            min={0.5}
-            max={6}
-            step={0.1}
-            value={pointSize}
-            onChange={(e) => setPointSize(Math.max(0.5, Math.min(6, Number(e.target.value) || 0.5)))}
-          />
-        </label>
-        <label className="check-label">
-          <input
-            type="checkbox"
-            checked={walkthrough}
-            onChange={(e) => {
-              setWalkthrough(e.target.checked);
-              setRunning(false);
-            }}
-          />
-          Walkthrough
-        </label>
-        {!started && (
-          <button type="button" className="btn btn-primary" onClick={() => startAt(SIZE / 2, SIZE / 2)}>
-            Start at center
-          </button>
-        )}
-        {started && (
-          <button type="button" className="btn btn-ghost" onClick={() => setRunning((v) => !v)}>
-            {running ? 'Pause' : 'Keep going'}
-          </button>
-        )}
-        <button type="button" className="btn btn-ghost" onClick={reset}>Reset</button>
-        <span className="demo-stat">{count.toLocaleString()} / {limit.toLocaleString()} points</span>
+      <div className="sierpinski-settings">
+        <div className="demo-fields">
+          <label>
+            Point limit
+            <input
+              type="number"
+              min={50}
+              max={20000}
+              step={50}
+              value={limit}
+              onChange={(e) => setLimit(Math.max(50, Math.min(20000, Number(e.target.value) || 50)))}
+            />
+          </label>
+          <label>
+            Point size
+            <input
+              type="number"
+              min={0.5}
+              max={6}
+              step={0.1}
+              value={pointSize}
+              onChange={(e) => setPointSize(Math.max(0.5, Math.min(6, Number(e.target.value) || 0.5)))}
+            />
+          </label>
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={walkthrough}
+              onChange={(e) => {
+                setWalkthrough(e.target.checked);
+                setRunning(false);
+              }}
+            />
+            Walkthrough
+          </label>
+        </div>
+        <div className="demo-controls">
+          {!started && (
+            <button type="button" className="btn btn-primary" onClick={() => startAt(SIZE / 2, SIZE / 2)}>
+              Start at center
+            </button>
+          )}
+          {started && (
+            <button type="button" className="btn btn-ghost" onClick={() => setRunning((v) => !v)}>
+              {running ? 'Pause' : 'Keep going'}
+            </button>
+          )}
+          <button type="button" className="btn btn-ghost" onClick={reset}>Reset</button>
+          <span className="demo-stat">{count.toLocaleString()} / {limit.toLocaleString()} points</span>
+        </div>
+        <p className="demo-note">
+          {started
+            ? walkthrough
+              ? 'Gold marks the chosen corner. Pink marks the midpoint on the dashed line.'
+              : 'Points accumulate until the plot reaches the selected limit.'
+            : 'Choose Start at center or tap the canvas to place the first point.'}
+        </p>
       </div>
-      <p className="demo-note">
-        {started
-          ? walkthrough
-            ? 'Walkthrough runs automatically: gold vertex, dashed line to that corner, pink midpoint marker. Pause or Keep going anytime.'
-            : 'Click was the first point. Points keep landing at midpoints until the limit.'
-          : 'Choose Start at center or tap the canvas to place the first point. Walkthrough slows each step so you can see the construction.'}
-      </p>
     </div>
   );
 }

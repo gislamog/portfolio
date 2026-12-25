@@ -1,163 +1,159 @@
+/* Education uses the same ink panels and peach accents as Projects (.paper-card, .paper-index and
+   .paper-button, defined in ProjectsPage.css). It has no pictures of its own: size and color set the order. */
+.education-page :is(.education-degrees, .education-focus) {
+  --text: #fcf2eb;
+  --text-soft: #cdbfca;
+  --rule: var(--interior-line);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
 .education-page :where(p, ul) { margin: 0; }
+.education-page :where(ul) { padding: 0; list-style: none; }
+.education-page a:focus-visible { outline: 2px solid var(--interior-peach); outline-offset: 4px; }
 
-.education-degrees,
-.education-focus ul {
-  display: grid;
-  gap: clamp(0.65rem, 1.5vw, 0.95rem);
-}
+/* Only the links in these panels are clickable, so the panels stay put. */
+.education-page .paper-card:is(:hover, :focus-within) { --lift: 0px; }
 
+/* The master's leads. Beside it, the bachelor's and the short certification strip add up to its height. */
 .education-degrees {
-  grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
-  grid-template-areas:
-    'masters bachelors'
-    'masters certificate';
-}
-
-.education-focus ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-.education-degree, .education-certificate {
-  min-width: 0;
-  padding: clamp(0.9rem, 2vw, 1.4rem);
-  scroll-margin-block-start: 1rem;
-}
-
-.education-degree {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.education-degree--masters { grid-area: masters; }
-
-.education-degree--bachelors { grid-area: bachelors; }
-
-.education-degree-mark {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  color: var(--interior-peach);
-  font-size: 0.92rem;
-}
-
-.education-degree-mark svg { font-size: 1.4rem; }
-.education-degree--masters .education-degree-mark svg { font-size: 1.8rem; }
-
-.education-degree--masters .education-degree-copy { margin-block: auto; }
-
-.education-degree h2 {
-  margin: 0.27rem 0 0.25rem;
-  font: 400 clamp(1.45rem, 2.2vw, 1.95rem)/1.04 var(--interior-serif);
-}
-
-.education-degree--masters h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
-.education-level {
-  color: var(--interior-peach);
-  font-size: 0.72rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.education-school { color: var(--interior-muted); }
-.education-honors { color: var(--interior-peach); font-size: 0.84rem; }
-
-.education-degree-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem 0.85rem;
-  color: var(--interior-muted);
-  font-size: 0.83rem;
-}
-
-.education-degree-footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--interior-peach);
-  text-underline-offset: 0.18em;
-}
-
-.education-degree-footer svg { flex: none; }
-
-.education-certificate {
-  grid-area: certificate;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.65rem;
-  align-items: center;
-  padding-block: clamp(0.65rem, 1.4vw, 0.9rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: clamp(1.1rem, 1.6vw, 1.4rem);
 }
 
-.education-certificate :is(.education-level, svg) { color: #ddc3f4; }
-.education-certificate-mark { font-size: 1.25rem; }
-.education-certificate h2 { margin: 0.1rem 0; font-size: 1.1rem; }
-.education-certificate .education-school { font-size: 0.84rem; }
+.education-card { scroll-margin-block-start: 1rem; }
+.education-page .education-card .paper-card-face { padding: 1.25rem 1.4rem 1.35rem; }
 
-.education-focus { margin-block-start: clamp(1.25rem, 2.3vw, 1.85rem); }
+.education-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; }
 
-.education-page .education-focus h2 {
-  margin: 0 0 0.5rem;
+.education-level { color: var(--interior-peach); font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+
+.education-copy h2 {
+  margin: 0.35rem 0 0.5rem;
+  color: var(--text);
+  font: 500 1.35rem/1.16 var(--interior-serif);
+  letter-spacing: -0.01em;
+}
+
+.education-school { color: var(--text); font-size: 0.95rem; line-height: 1.45; }
+.education-school span { display: block; color: var(--text-soft); font-size: 0.88rem; }
+.education-honors { margin-block-start: 0.35rem; color: var(--interior-peach); font-size: 0.92rem; font-weight: 600; }
+
+.education-card--masters { grid-row: span 2; }
+.education-page .education-card--masters .paper-card-face { padding: 1.6rem 1.8rem 1.7rem; }
+.education-card--masters h2 { font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.02; letter-spacing: -0.025em; }
+.education-card--masters .education-school { margin-block-end: 1.2rem; font-size: 1.05rem; }
+
+/* Rank by depth of color: one plum, richest on the master's and quieter with each step. The drawings in the
+   corners (EducationArt.tsx) follow the same order. */
+.education-page .education-card .paper-card-face { border-color: rgb(222 160 178 / 42%); }
+
+.education-page .education-card--masters {
+  --text-soft: #dcc6cd;
+  --rule: rgb(230 165 180 / 45%);
+  --paper-edge: 0 1px 0 #6d465a, 0 2px 0 #211522, 0 3px 0 #59394c, 0 4px 0 #1d131e, 0 5px 0 #4a3042;
+}
+
+.education-page .education-card--masters .paper-card-face { background: linear-gradient(165deg, #613c54, #57364f 50%, #4b2f47); }
+.education-page .education-card--bachelors { --text-soft: #cfbccb; }
+.education-page .education-card--bachelors .paper-card-face { background: linear-gradient(165deg, #45324f, #463350 50%, #573c5b); }
+.education-page .education-card--certificate .paper-card-face { background: linear-gradient(165deg, #3b2c44, #37293f 50%, #33263b); }
+
+/* The report sits at the foot of the card, under a hairline. */
+.education-report { width: min(100%, 39rem); margin-block-start: auto; padding-block-start: 1.1rem; border-block-start: 1px solid var(--rule); }
+.education-report p { max-width: 34rem; margin-block-end: 1rem; color: var(--text); font-size: 1rem; line-height: 1.55; }
+
+.education-page .education-card--certificate .paper-card-face { flex-direction: row; align-items: center; gap: 1rem; padding-block: 0.9rem; }
+.education-card--certificate h2 { margin: 0.15rem 0 0; font-size: 1.2rem; }
+.education-card--certificate h2 span { margin-inline-start: 0.4rem; color: var(--text-soft); font: 400 0.88rem/1.3 'DM Sans', system-ui, sans-serif; letter-spacing: 0; }
+.education-card--certificate .paper-button { flex: none; min-height: 40px; padding: 0.35rem 0.85rem; font-size: 0.86rem; }
+
+/* Areas of focus */
+.education-focus { margin-block-start: clamp(1.8rem, 3vw, 2.6rem); }
+
+.education-focus > h2 {
+  margin: 0 0 1rem;
   font: 400 clamp(1.55rem, 2.5vw, 2.1rem)/1 var(--interior-serif);
+  text-shadow: 0 2px 8px #10111b;
 }
 
-.education-focus ul { padding: 0; list-style: none; }
+.education-focus > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 1.6vw, 1.4rem);
+}
 
-.education-focus li {
-  display: flex;
-  gap: 0.65rem;
-  align-items: flex-start;
+.education-focus .paper-card { margin: 0; }
+.education-focus .paper-card-face { padding: 1.3rem 1.4rem 1.1rem; }
+
+.education-focus h3 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font: 500 1.55rem/1.15 var(--interior-serif);
+  letter-spacing: -0.01em;
+}
+
+.education-focus-summary { max-width: 36rem; color: var(--text); font-size: 0.98rem; line-height: 1.55; }
+
+/* Course projects, side by side, above the courses they came from. */
+.education-focus-projects { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block: 1.1rem 1.3rem; }
+.education-focus-projects li { flex: 1 1 14rem; min-width: 0; margin: 0; }
+
+.education-focus-projects .paper-index {
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  gap: 0.8rem;
+  padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+  border-radius: 0.6rem;
+}
+
+.education-focus-projects .projects-more-visual { grid-area: auto; width: 72px; }
+.education-focus-projects strong { font-size: 0.93rem; font-weight: 600; line-height: 1.3; }
+.education-focus-projects .paper-index > svg { color: var(--interior-peach); }
+
+/* Courses: one per row, as on a transcript: code, name, level. */
+.education-focus-courses h4 {
   margin: 0;
-  padding: clamp(0.85rem, 1.6vw, 1.1rem);
+  padding-block-end: 0.4rem;
+  color: var(--text-soft);
+  font: 600 0.9rem/1.3 'DM Sans', system-ui, sans-serif;
 }
 
-.education-focus svg {
-  flex: none;
-  margin-block-start: 0.13rem;
-  color: var(--interior-peach);
-  font-size: 1.15rem;
+.education-focus-courses li {
+  display: grid;
+  grid-template-columns: 5.9rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: baseline;
+  margin: 0;
+  padding-block: 0.34rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
-.education-focus h3 { margin: 0 0 0.18rem; font-size: 1rem; }
-.education-focus p { color: var(--interior-muted); font-size: 0.9375rem; line-height: 1.45; }
+.education-course-code { color: var(--interior-peach); font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.education-course-level { color: var(--text-soft); font-size: 0.86rem; text-align: end; }
 
-/* Copy fills the card so the project links line up along the bottom. */
-.education-focus li > div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-self: stretch;
-  min-width: 0;
+/* On smaller laptops the strip is narrow, so its button says just "View". */
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .education-button-more { display: none; }
 }
 
-.education-focus-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-block-start: auto;
-  padding-block-start: 0.7rem;
+@media (max-width: 1100px) {
+  .education-degrees, .education-focus > ul { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .education-card--masters { grid-row: auto; }
 }
 
-.education-focus .education-focus-links-label {
-  display: flex;
-  flex-basis: 100%;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0.15rem 0 0;
-  padding-block-start: 0.6rem;
-  border-block-start: 1px solid var(--interior-line);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+@media (max-width: 760px) {
+  .education-page .education-card--masters .paper-card-face { padding: 1.35rem 1.4rem 1.45rem; }
 }
 
-.education-focus .education-focus-links svg { margin: 0; font-size: 0.95rem; }
-
-.education-page a:focus-visible { outline: 2px solid var(--interior-peach); outline-offset: 3px; }
-
-@media (max-width: 650px) {
-  .education-degrees, .education-focus ul { grid-template-columns: minmax(0, 1fr); }
-  .education-degrees { grid-template-areas: 'masters' 'bachelors' 'certificate'; }
+@media (max-width: 480px) {
+  .education-page .education-card--certificate .paper-card-face { flex-direction: column; align-items: flex-start; }
+  .education-focus .paper-card-face { padding-inline: 1.1rem; }
+  .education-focus-courses li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.8rem; }
+  .education-course-code { grid-column: 1 / -1; }
 }

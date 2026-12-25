@@ -1,0 +1,34 @@
+/* The drawings sit in the panels' corners, behind the text. */
+.education-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.education-art svg { position: absolute; right: 0; height: auto; overflow: visible; }
+.art-masters-wave { top: 0; width: 45%; }
+.art-masters-ground { bottom: 0; width: 48.5%; }
+.art-bachelors { bottom: 0; width: 78%; }
+.art-certificate { top: 0; width: 10.5rem; }
+
+/* The master's and the certification move in EducationArt.tsx; the sunrise is a plain transition. */
+
+/* The sun comes up while the pointer is on the panel, and sets again after. */
+.art-sun, .art-glow, .art-cloud { transition: transform 1.6s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 1.6s ease; }
+.art-glow { transform-origin: 303px 50px; opacity: 0.8; }
+.education-card:is(:hover, :focus-within) .art-sun { transform: translateY(-15px); }
+.education-card:is(:hover, :focus-within) .art-glow { transform: translateY(-13px) scale(1.35); opacity: 1; }
+.education-card:is(:hover, :focus-within) .art-cloud { transform: translateX(11px); }
+
+@media (max-width: 760px) {
+  .art-masters-wave { width: 54%; opacity: 0.6; }
+  .art-masters-ground { width: 66%; opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-sun, .art-glow, .art-cloud { transition: none; }
+  .education-card:is(:hover, :focus-within) :is(.art-sun, .art-glow, .art-cloud) { transform: none; }
+}

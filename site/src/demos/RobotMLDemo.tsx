@@ -2,18 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FiCrosshair } from 'react-icons/fi';
 import './Demos.css';
 import { recentRows } from './demoUtils';
+import {
+  W, H, SENSOR_RANGE, SENSOR_ANGLES, ACTION_REPEAT, ROBOT_LEN, ROBOT_WID, type Wall,
+  wallsForArena, distPointSeg, raycast, robotHitsWall, wanderAction,
+} from './robotWorld';
 
-const W = 520;
-const H = 420;
-const SENSOR_RANGE = 140;
-const SENSOR_ANGLES = [66, 33, 0, -33, -66];
-const ACTION_REPEAT = 28;
 // Goal seeking re-decides far more often than data collection does. Committing to an
 // action for 28 frames is fine for wandering, but too coarse to thread the gaps
 // between obstacles, which is what stranded goals behind the closed boxes.
 const SEEK_REPEAT = 16;
-const ROBOT_LEN = 14;
-const ROBOT_WID = 10;
 const MIN_SAMPLES = 80;
 const MIN_COLLISIONS = 12;
 const MIN_TEST = 20;
@@ -27,29 +24,8 @@ const DRIVE_SPEED = 2.2;
 const SPAWN = { x: W / 2, y: H / 2, angle: 0 };
 
 type Sample = { sensors: number[]; action: number; collision: number };
-type Wall = { ax: number; ay: number; bx: number; by: number };
 type PredictFn = (sensors: number[], action: number) => number;
 type Mode = 'idle' | 'collect' | 'test' | 'drive';
-
-function wallsForArena(): Wall[] {
-  const u = 72;
-  const segs: [number, number, number, number][] = [
-    [8, 8, W - 8, 8],
-    [W - 8, 8, W - 8, H - 8],
-    [W - 8, H - 8, 8, H - 8],
-    [8, H - 8, 8, 8],
-    [u, u, u, H - u],
-    [u, H - u, 2 * u, H - u],
-    [2 * u, H - u, 2 * u, u],
-    [2 * u, u, u, u],
-    [W - u, u, W - u, 2 * u],
-    [W - u, 2 * u, W - 2 * u, 2 * u],
-    [W - 2 * u, 2 * u, W - 2 * u, u],
-    [W - 2 * u, u, W - u, u],
-    [W - 2 * u, H, W, H - 2 * u],
-  ];
-  return segs.map(([ax, ay, bx, by]) => ({ ax, ay, bx, by }));
-}
 
 // The arena has fully closed obstacle boxes. A point can sit in open space by every
 // clearance measure and still be sealed inside one, so goals get a reachability test:
@@ -87,43 +63,6 @@ function buildReachable(walls: Wall[]) {
     seen.has(Math.floor(y / step) * cols + Math.floor(x / step));
 }
 
-function distPointSeg(px: number, py: number, w: Wall) {
-  const dx = w.bx - w.ax;
-  const dy = w.by - w.ay;
-  const len2 = dx * dx + dy * dy || 1;
-  let t = ((px - w.ax) * dx + (py - w.ay) * dy) / len2;
-  t = Math.max(0, Math.min(1, t));
-  return Math.hypot(px - (w.ax + t * dx), py - (w.ay + t * dy));
-}
-
-function raycast(x: number, y: number, angleDeg: number, walls: Wall[]) {
-  const rad = (angleDeg * Math.PI) / 180;
-  const dx = Math.cos(rad);
-  const dy = Math.sin(rad);
-  let best = SENSOR_RANGE;
-  for (let d = 0; d < SENSOR_RANGE; d += 2) {
-    const px = x + dx * d;
-    const py = y + dy * d;
-    if (px < 4 || px > W - 4 || py < 4 || py > H - 4) {
-      best = d;
-      break;
-    }
-    for (const wall of walls) {
-      if (distPointSeg(px, py, wall) < 6) {
-        best = d;
-        break;
-      }
-    }
-    if (best < SENSOR_RANGE) break;
-  }
-  return best;
-}
-
-function robotHitsWall(x: number, y: number, walls: Wall[]) {
-  if (x < 18 || x > W - 18 || y < 18 || y > H - 18) return true;
-  return walls.some((w) => distPointSeg(x, y, w) < 12);
-}
-
 const COLUMNS = [
   { key: 's1', help: 'Distance reading from the leftmost sensor' },
   { key: 's2', help: 'Distance reading from the left sensor' },
@@ -133,11 +72,6 @@ const COLUMNS = [
   { key: 'act', help: 'Steering command in effect: -5 hard left to +5 hard right, 0 straight' },
   { key: 'hit', help: '1 if this sample ended in a collision, 0 if not' },
 ];
-
-function wanderAction(step: number) {
-  const n = Math.sin(step * 0.11) + 0.45 * Math.sin(step * 0.031 + 1.7);
-  return Math.max(-5, Math.min(5, Math.round(n * 3.2)));
-}
 
 function rand(a: number, b: number) {
   return a + Math.random() * (b - a);
@@ -699,11 +633,11 @@ export function RobotMLDemo() {
     moveGoal();
     setMode('test');
     const quality = thin
-      ? `Thin data (target ${MIN_SAMPLES}+ samples and ${MIN_COLLISIONS}+ collisions for this hand-driven demo; the original coursework trained on ~11,000). Expect an unreliable model. Collect more, then test again to watch these numbers improve.`
-      : 'Data pool meets the target for this demo, so these numbers should be reasonably stable (the original coursework used a much larger ~11,000-sample dataset).';
+      ? `For a more reliable estimate, aim for at least ${MIN_SAMPLES} samples and ${MIN_COLLISIONS} collisions, then retest.`
+      : 'The dataset meets the sample and collision targets for this demo.';
     setTestResult(
-      `All ${total} samples used: ${trainSize} to train, ${testSize} held back to score it ` +
-      `(${Math.round((trainSize / total) * 100)}/${Math.round((testSize / total) * 100)} split, nothing discarded). ${hits} of the ${total} are collisions. ` +
+      `Used all ${total} samples (${hits} collisions), with ${trainSize} for training and ${testSize} for testing ` +
+      `(${Math.round((trainSize / total) * 100)}/${Math.round((testSize / total) * 100)} split). ` +
       `Accuracy ${stats.accuracy.toFixed(1)}% · Precision ${stats.precision.toFixed(1)}% · Recall ${stats.recall.toFixed(1)}%. ` +
       `False alarms ${stats.fp}, missed collisions ${stats.fn}. ${quality}`
     );
@@ -725,7 +659,7 @@ export function RobotMLDemo() {
     <div className="demo-wrap robot-lab">
       <div className="robot-lab-main">
         <div className="robot-stage">
-          <canvas ref={canvasRef} width={W} height={H} className="demo-canvas robot-canvas" />
+          <canvas ref={canvasRef} width={W} height={H} className="demo-canvas robot-canvas" role="img" aria-label="Simulated robot, distance sensors, and arena walls" />
           {mode === 'test' && (
             <button
               type="button"
@@ -849,34 +783,30 @@ export function RobotMLDemo() {
             </>
           )}
         </div>
+        {mode === 'drive' && (
+          <>
+            <p className="drive-hint">
+              <span className="keycap">W</span><span className="keycap">A</span>
+              <span className="keycap">S</span><span className="keycap">D</span>
+              <span className="keycap">Space</span>
+              Hold a key to drive and see the live risk score. A crash returns the robot to the center.
+            </p>
+            <p className="drive-note">
+              <strong>Try reversing into a wall.</strong> Reversing introduces a distribution shift.
+              The model learned from forward motion, and its inputs omit travel direction, so it can
+              report low risk even near the wall.
+            </p>
+          </>
+        )}
       </div>
-      {mode === 'drive' && (
-        <p className="drive-hint">
-          <span className="keycap">W</span><span className="keycap">A</span>
-          <span className="keycap">S</span><span className="keycap">D</span>
-          <span className="keycap">Space</span>
-          The robot moves only while you hold a key. The trained model scores your collision risk live. Crash and you respawn at center.
-        </p>
-      )}
-      {mode === 'drive' && (
-        <p className="drive-note">
-          <strong>Try reversing into a wall.</strong> The risk score stays low and the robot
-          crashes anyway. Every training sample was collected driving forward, and the action
-          feature only encodes steering, not direction of travel, so reverse is a state the
-          model has never seen and cannot represent. Its confident "safe" reading is
-          confabulation, not knowledge. This is what distribution shift looks like from
-          the inside.
-        </p>
-      )}
       <div className="csv-panel">
-        <p className="csv-title">Collected sensor data</p>
+        <h3 className="csv-title">Collected sensor data</h3>
         <p className="csv-sub">
           <span className={sampleCount < MIN_SAMPLES || collisions < MIN_COLLISIONS ? 'pool-thin' : 'pool-ok'}>
             {sampleCount} samples, {collisions} hits
           </span>
           <span className="csv-target">
-            (recommended: {MIN_SAMPLES}+ samples, {MIN_COLLISIONS}+ hits, for a demo you can hand-drive in a few minutes;
-            the original coursework trained on ~11,000 samples)
+            Aim for at least {MIN_SAMPLES} samples and {MIN_COLLISIONS} collisions.
           </span>
         </p>
         <div className="csv-table-wrap">
@@ -915,8 +845,8 @@ export function RobotMLDemo() {
           <li><strong>act</strong> steering input (−5 left … +5 right)</li>
           <li><strong>hit</strong> 1 if this sample crashed</li>
         </ul>
+        {testResult && <p className="demo-test-result">{testResult}</p>}
       </div>
-      {testResult && <p className="demo-test-result">{testResult}</p>}
     </div>
   );
 }

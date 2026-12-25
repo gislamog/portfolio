@@ -4,14 +4,14 @@ import { PortfolioHome } from './pages/PortfolioHome';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { EducationDocumentPage, EducationPage } from './pages/EducationPage';
 import { ProjectsPage, ProjectStudyPage } from './pages/ProjectsPage';
-import { ExplorePage, ExploreLegacyRedirect } from './pages/ExplorePage';
+import { ExploreRedirect, LegacyRedirect, ProjectSubpageRedirect } from './pages/ProjectDemo';
 import { ContactPage } from './pages/ContactPage';
-import { CloudflareAnalytics } from './components/CloudflareAnalytics';
+import { Analytics } from './components/Analytics';
 
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
-      <CloudflareAnalytics />
+      <Analytics />
       <Layout>
         <Routes>
           <Route path="/" element={<PortfolioHome />} />
@@ -22,9 +22,10 @@ export default function App() {
           <Route path="/education/big-data" element={<EducationDocumentPage id="big-data-cert" />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:projectId" element={<ProjectStudyPage />} />
-          <Route path="/explore/*" element={<ExplorePage />} />
-          <Route path="/demos" element={<ExploreLegacyRedirect section="demos" />} />
-          <Route path="/learning" element={<ExploreLegacyRedirect section="learning" />} />
+          <Route path="/projects/:projectId/*" element={<ProjectSubpageRedirect />} />
+          <Route path="/explore/*" element={<ExploreRedirect />} />
+          <Route path="/demos" element={<LegacyRedirect section="demos" />} />
+          <Route path="/learning" element={<LegacyRedirect section="learning" />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </Layout>

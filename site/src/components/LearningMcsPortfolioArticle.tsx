@@ -55,7 +55,7 @@ function FigureTable({ table }: { table: ReportFigureTable }) {
  * assistive technology and its plain-language `speech` reading is exposed in
  * its place.
  */
-function Formula({ formula }: { formula: ReportFormula }) {
+export function Formula({ formula }: { formula: ReportFormula }) {
   return (
     <div className="report-formula" role="math" aria-label={formula.speech}>
       <p className="report-formula-expression" aria-hidden="true">

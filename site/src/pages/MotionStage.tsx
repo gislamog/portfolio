@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './MotionStage.css';
 
 /**
@@ -25,8 +26,22 @@ export function usePanelActive() {
   }] as const;
 }
 
+/**
+ * A click anywhere on a panel opens `to`, as its own link does: links and buttons inside keep their own action,
+ * and selecting text doesn't count as a click. Keyboard users reach the page through the panel's link.
+ */
+export function usePanelLink(to: string) {
+  const navigate = useNavigate();
+  return (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as Element).closest('a, button, input, select, textarea')) return;
+    if (window.getSelection()?.toString()) return;
+    navigate(to);
+  };
+}
+
 const MOVE_MS = 650;
 const CLICK_MS = 380;
+const START_MS = 120;
 
 function useMedia(query: string) {
   const [matches, setMatches] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(query).matches);
@@ -46,11 +61,13 @@ function useMedia(query: string) {
  * it is when that ends. On touch
  * screens, which cannot hover, it plays while on screen instead. With reduced motion it holds one still frame, `still`.
  */
-export function MotionStage({ beats, label, still = 0, active = false, className = '', children }: {
+export function MotionStage({ beats, label, still = 0, active = false, paused = false, className = '', children }: {
   beats: Beat[];
   label: string;
   still?: number;
   active?: boolean;
+  /** Set by a pause button: holds the current beat even where it would otherwise play, touch screens included. */
+  paused?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -81,19 +98,30 @@ export function MotionStage({ beats, label, still = 0, active = false, className
     return () => observer.disconnect();
   }, []);
 
-  const playing = visible && !reduced && (active || !canHover);
+  const playing = visible && !reduced && !paused && (active || !canHover);
 
   // Stopping only pauses: the next hover carries on from the same beat. Reduced motion holds the still frame.
   useEffect(() => { if (reduced) setBeat(still); }, [reduced, still]);
 
+  const wasPlaying = useRef(false);
+
   useEffect(() => {
     const current = beats[beat];
     if (!playing) {
+      wasPlaying.current = false;
       setApplied(beat);
       setClicking(false);
       return;
     }
     const timers: ReturnType<typeof setTimeout>[] = [];
+    // On hover, go straight on to the next step: the one it paused on is already showing, so waiting out its time
+    // would look like lag.
+    if (!wasPlaying.current) {
+      wasPlaying.current = true;
+      setApplied(beat);
+      timers.push(setTimeout(() => setBeat((beat + 1) % beats.length), START_MS));
+      return () => timers.forEach(clearTimeout);
+    }
     if (current.click) {
       timers.push(setTimeout(() => setClicking(true), MOVE_MS));
       timers.push(setTimeout(() => setApplied(beat), MOVE_MS + 110));

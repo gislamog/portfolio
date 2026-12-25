@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { FiCheckCircle, FiSend } from 'react-icons/fi';
 import { profile } from '../data/profile';
+import { track } from '../utils/analytics';
 import './ContactForm.css';
 
 // EmailJS relays the form to my inbox. These ids are public by design (the
@@ -110,6 +111,7 @@ export function ContactForm({ initialMessage }: { initialMessage?: string }) {
     try {
       const response = await fetch(emailjs.endpoint, { method: 'POST', body: payload });
       if (response.ok) {
+        track('contact_submitted');
         setPrefill('');
         setStatus('sent');
         return;

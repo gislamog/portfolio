@@ -1,231 +1,122 @@
-export interface CaseStage {
-  title: string;
-  text: string;
-}
+import type { ReportFormula } from './mcsPortfolio';
 
+/**
+ * The text of each project page: what I did, in one panel. Everything worth reading goes here,
+ * because nothing sits below the panel except a demo.
+ */
 export interface CaseStudyContent {
   lead: string;
   overview: string;
-  stages: CaseStage[];
-  decisions: CaseStage[];
-  snapshot?: { label: string; input: string; output: string };
+  /** A note in the owner's own words, shown as a quote. Written by the owner, never filled in for them. */
+  note?: string;
   metric?: { value: string; description: string };
+  /** The paper in the MCS Portfolio Report this project became, linked from the text. */
+  report?: 'kmeans-paper' | 'neural-network-paper';
+  /** The rule the project is built on, for a demo project with no report paper to take it from. */
+  formula?: ReportFormula;
+  /** For projects with no animation of their own: the small picture from More projects, with what goes in and comes out. */
+  snapshot?: { label: string; input: string; output: string };
 }
 
 export const caseStudies: Record<string, CaseStudyContent> = {
-  'git-worktrees': {
-    lead: 'Run several branches of a large application side by side, each with its own checkout, hostname and port.',
-    overview: 'I built a Bash operator CLI that automates worktree creation and generates the Caddy, nginx and Docker configuration. Developers can switch between branch previews without manually editing proxy rules or moving the main checkout.',
-    stages: [
-      { title: 'Create the checkout', text: 'Git creates a separate worktree for the requested branch. The registry records its checkout, hostname and upstream port.' },
-      { title: 'Generate the routing', text: 'The CLI allocates a free port and generates proxy configuration from the registry. nginx imports generated configuration fragments through Docker Compose bind mounts.' },
-      { title: 'Open the branch', text: 'Caddy routes to an independent development server or forwards to nginx, which serves the PHP application through its branch-specific mirror.' },
-    ],
-    decisions: [
-      { title: 'Two application types', text: 'Self-contained frontends have independent dev servers and can keep running. Fragment worktrees use nginx and a symlink mirror for the large shared PHP application.' },
-      { title: 'Single source of truth', text: 'One registry records running branches and generates both proxy configurations; nginx configuration is validated before reload.' },
-      { title: 'Shared files and session cookies', text: 'The mirror links to shared files wherever possible and uses branch-specific files for the changed directories. Cookies pass through the proxy on the shared parent domain.' },
-      { title: 'Reusable agent skills', text: 'The self-contained and fragment workflows are documented as worktree-creation-self-contained and worktree-creation-fragment.' },
-    ],
+  'academic-outcome-visualization': {
+    lead: 'Counselors can compare admissions outcomes across academic groups and refine the results by entering a value in an optional filter field.',
+    overview: 'As feature lead, I ran design reviews with leadership, Product, and Support, built the custom DOM-based chart, and verified its figures against the source records.',
+    metric: { value: '78', description: 'Playwright end-to-end tests for data accuracy and chart behavior' },
   },
   'analytics-viz': {
-    lead: 'Moving an existing analytics platform from a legacy PHP application into Nuxt while preserving the accuracy of its reports.',
-    overview: 'As a developer and the QA lead, I worked alongside the senior engineer leading the rebuild. I helped define requirements, develop features, and investigate data and behavior discrepancies across the migration.',
-    stages: [
-      { title: 'Understand the legacy behavior', text: 'Review existing visualizations and establish the expected behavior of the rebuilt experience.' },
-      { title: 'Rebuild and reconcile', text: 'Implement the new analytics experience in Nuxt and resolve discrepancies between the legacy and rebuilt calculations.' },
-      { title: 'Validate the results', text: 'Plan and run QA across visualizations, checking calculation logic with Product Engineering and exercising operational edge cases.' },
-    ],
-    decisions: [
-      { title: 'Reporting accuracy', text: 'Validate that the rebuilt visualizations are consistent, accurate and reliable across varied datasets.' },
-      { title: 'Legacy inconsistencies', text: 'Treat mismatches as an investigation: determine whether the rebuilt logic is wrong or the existing behavior exposes a legacy defect.' },
-      { title: 'Quality ownership', text: 'Contribute implementation work while owning the testing plan and validating the data behind each chart.' },
-    ],
+    lead: 'During our team’s PHP-to-Nuxt rebuild, I developed analytics features, fixed legacy bugs, and corrected discrepancies in the reported results.',
+    overview: 'As QA lead, I planned the tests and worked with Product Engineering to verify the rebuilt charts and calculations against the original platform.',
+  },
+  'departmental-data': {
+    lead: 'Counselors can review admissions results for a single school or program within a university.',
+    overview: 'A shared API carries the selected department through charts, tables, and CSV exports. In one import, the fallback I designed matched every application missing an official mapping to the correct university.',
+    metric: { value: '72', description: 'Vitest unit tests, plus layout checks in Chromium and Firefox' },
+  },
+  'git-worktrees': {
+    lead: 'The Bash CLI I wrote runs multiple branches of the same application locally, each with its own hostname and port.',
+    overview: 'The tool generates Caddy, nginx, and Docker configuration from one registry. Symlinks let branches of a large PHP application share unchanged directories.',
   },
   doremeadow: {
-    lead: 'A free piano-learning site for children ages 4 to 10, where every lesson, song and game teaches real note reading.',
-    overview: 'Children progress from a small set of notes to playing with both hands. I built a paper-cutout meadow around a learning roadmap so practice, games and familiar songs share the same progression.',
-    metric: { value: '5', description: 'Lesson formats and five mini games, each practicing a specific musical skill.' },
-    stages: [
-      { title: 'Learn the note', text: 'Meet a note, find it on the keyboard, distinguish it from another, put it on the staff, and reproduce it by ear.' },
-      { title: 'Play a song', text: 'Songs grouped by difficulty wait for the correct key, encouraging real note recognition rather than timing alone.' },
-      { title: 'Practice through games', text: 'Short games such as Balloon Pop and Seal Chase reinforce individual skills, while lessons unlock in order.' },
-    ],
-    decisions: [
-      { title: 'Progression', text: 'Introduce a few notes first and increase complexity gradually, through to both hands.' },
-      { title: 'Visual identity', text: 'Paper-cutout environments are generated by Node build scripts; the animated character is built in Godot and exported as SVG parts.' },
-      { title: 'Purposeful play', text: 'Each mini game practices a specific musical skill and the song experience waits for the correct note.' },
-    ],
-  },
-  'mcs-collision': {
-    lead: 'Can five distance readings and a steering action predict whether a robot is about to collide?',
-    overview: 'For my MCS portfolio, I trained a supervised PyTorch model on simulated robot motion. A compact neural network takes the range measurements and a steering action as input and scores the risk of collision.',
-    metric: { value: '~11k', description: 'Simulated samples; approximately five non-collisions per collision.' },
-    stages: [
-      { title: 'Collect sensor data', text: 'Five range sensors at ±66°, ±33° and 0° observe nearby obstacles, alongside the robot’s steering action.' },
-      { title: 'Train a predictor', text: 'A neural network with 64- and 32-unit hidden layers, ReLU activations and sigmoid output learns to score collision probability.' },
-      { title: 'Evaluate', text: 'Check predicted outcomes against the held-out simulated cases; the reported 1,000-case evaluation contained one false positive and five missed collisions.' },
-    ],
-    decisions: [
-      { title: 'Class imbalance', text: 'Collisions appear less frequently than non-collisions, so accuracy alone would conceal important errors.' },
-      { title: 'Limited inputs', text: 'The model uses range readings and steering rather than a complete map of the environment.' },
-      { title: 'Interactive companion', text: 'The browser experiment lets visitors collect samples, train a small model and steer a simulated robot.' },
-    ],
-  },
-  'mcs-kmeans': {
-    lead: 'How much does the starting point change the clusters K-Means ultimately finds?',
-    overview: 'My MCS portfolio project compared random centroid initialization with a distance-based variant on the same dataset. I evaluated convergence and cluster quality, and used the Elbow Method to choose the number of clusters.',
-    metric: { value: '300', description: 'Data points, with five clusters selected using the Elbow Method.' },
-    stages: [
-      { title: 'Choose initial centroids', text: 'Compare random initialization with the course variant that selects each new center by average distance from existing centers.' },
-      { title: 'Assign and update', text: 'Assign each point to its nearest center, recompute cluster centroids, and repeat until convergence.' },
-      { title: 'Compare the results', text: 'Evaluate the Elbow Method, convergence behavior and within-cluster loss; the distance-based variant converged faster and produced tighter clusters.' },
-    ],
-    decisions: [
-      { title: 'Initialization matters', text: 'K-Means can settle in different local minima depending on the starting centroids.' },
-      { title: 'Comparability', text: 'Use the same 300-point dataset to evaluate different initialization strategies.' },
-      { title: 'Canonical K-Means++', text: 'The browser companion additionally supports D²-sampling K-Means++ so the report’s distance-based variant can be compared directly.' },
-    ],
+    lead: 'As DoReMeadow’s sole designer and developer, I created a free piano site for children ages 4–10.',
+    overview: 'Children play lessons and games on screen or with a MIDI piano. Parents manage a profile for each child. Node scripts generate the paper-cutout scenery around a character I built in Godot.',
   },
   'ui-refinement-skill': {
-    lead: 'An agent skill that turns an AI coding assistant into a website design partner.',
-    overview: 'I wrote a practical workflow for inspecting a real website, finding improvements a site owner might not know to request, and translating observations into a prioritized roadmap appropriate to the project’s current stage.',
-    stages: [
-      { title: 'Inspect the experience', text: 'Review page purpose, content hierarchy, visual language, components, responsiveness and accessibility.' },
-      { title: 'Plan the changes', text: 'Explain what was observed, what should change and why it helps. Discuss larger design decisions with the owner.' },
-      { title: 'Implement and verify', text: 'Use focused references for audits, microinteractions and WebGL ideas, then check keyboard, mobile and reduced-motion behavior.' },
-    ],
-    decisions: [
-      { title: 'Stage-appropriate recommendations', text: 'The project’s current maturity determines whether page structure, visual design or interaction polish deserves attention first.' },
-      { title: 'Motion hierarchy', text: 'Balance one signature effect with ambient motion, invited interactions and small discoveries.' },
-      { title: 'Evidence-based reviews', text: 'Use inspection and accessibility tools such as WAVE, Lighthouse or axe-core to support specific recommendations.' },
-    ],
+    lead: 'My open-source skill helps site owners plan design changes with an AI coding agent.',
+    overview: 'The review starts with what visitors need to accomplish. The agent examines layout, keyboard navigation, and reduced-motion behavior, then explains which fixes deserve priority.',
   },
   capstone: {
-    lead: 'A shared application for managing healthcare regulatory assessments, replacing a Word-and-email workflow.',
-    overview: 'As capstone lead and primary frontend developer, I set up the React and Spring Boot project, built navigation and scheduling features, and contributed to security testing of the API and authentication flows.',
-    stages: [
-      { title: 'Assign the review', text: 'Administrators use the Agenda to schedule regulatory review tasks for employees.' },
-      { title: 'Validate availability', text: 'Absence tracking and double-booking checks prevent conflicting assignments.' },
-      { title: 'Complete assigned work', text: 'Employees see the tasks assigned to them; administrators retain oversight of the engagement.' },
-    ],
-    decisions: [
-      { title: 'Role-based access', text: 'Auth0, later AWS Cognito, supplied role information on the authentication token to distinguish administrator and employee access.' },
-      { title: 'Scheduling integrity', text: 'Availability and conflict checks are built into the assignment workflow.' },
-      { title: 'API security', text: 'Test authentication and authorization flows alongside frontend implementation.' },
-    ],
-    snapshot: { label: 'Assignment workflow', input: 'Administrator assigns a review', output: 'Conflict-checked task appears in the employee’s schedule' },
+    lead: 'Our capstone team moved clinic assessments from Word and email into a React and Spring Boot application.',
+    overview: 'Reviewers attach photos and notes to each violation and compile findings by department into a report. As frontend lead, I built role-based access with AWS Cognito and tools for assigning reviews, tracking absences, and preventing double-booking.',
+  },
+  'mcs-collision': {
+    lead: 'The PyTorch model I trained estimates collision risk from a simulated robot’s five distance sensors and steering command.',
+    overview: 'The network has two hidden layers of 64 and 32 units. Across 1,000 held-out cases, it missed five collisions and raised one false alarm.',
+    metric: { value: '~11k', description: 'Simulated samples, about five non-collisions per collision' },
+    report: 'neural-network-paper',
+  },
+  'mcs-kmeans': {
+    lead: 'On the same dataset, I compared random K-Means starting centers with the course’s distance-based method.',
+    overview: 'Choosing the point farthest on average from existing centers produced tighter clusters in fewer iterations on this dataset. The demo traces both methods and plots their final loss.',
+    metric: { value: '300', description: 'Data points, with five clusters selected by the elbow method' },
+    report: 'kmeans-paper',
+  },
+  sierpinski: {
+    lead: 'In my browser version of the chaos game, one repeated step draws the Sierpiński triangle.',
+    overview: 'Each new point falls halfway between the previous point and a randomly chosen corner. After a few hundred steps, the triangular pattern emerges.',
+    formula: {
+      parts: [{ text: 'P', italic: true }, { text: 'ₙ₊₁ = ' }, { frac: { num: 'Pₙ + V', den: '2' } }],
+      speech: 'P sub n plus 1 equals P sub n plus V, over 2',
+      legend: [
+        { symbol: 'Pₙ', meaning: 'the current point' },
+        { symbol: 'V', meaning: 'a randomly chosen corner of the triangle' },
+      ],
+    },
+    metric: { value: '20,000', description: 'Points the fast mode can plot' },
+  },
+  'robot-safety-filter': {
+    lead: 'A neural network and LiDAR geometry check a simulated robot’s driving commands together and veto the ones likely to cause a crash.',
+    overview: 'The two methods make different mistakes. Over 500 drives on unseen maps, geometry alone crashed in 7.2%, the network alone in 8.0%, and the two together in 0.6%.',
+    snapshot: { label: 'Checking a command', input: 'LiDAR scan, current speed, and 55 possible commands', output: 'Risky commands vetoed, best safe one driven' },
   },
   'mcs-crypto': {
-    lead: 'Three small experiments make the mechanics of cryptography and steganography visible.',
-    overview: 'This educational companion to Applied Cryptography explores hash collisions, textbook RSA, and hiding a short message in the least significant bits of an image.',
-    stages: [
-      { title: 'Hash', text: 'Truncate a digest and observe how birthday collisions appear as more values are generated.' },
-      { title: 'Encrypt and decrypt', text: 'Follow textbook RSA and the Extended Euclidean Algorithm to calculate the modular inverse used in decryption.' },
-      { title: 'Hide a message', text: 'Embed and recover a message in the least significant bits of image pixels.' },
-    ],
-    decisions: [
-      { title: 'Readable parameters', text: 'Small example parameters make each mathematical step easy to follow; larger primes are documented in the repository.' },
-      { title: 'Different goals', text: 'Hashing, encryption and steganography demonstrate distinct concepts: digest equality, reversible confidentiality and hiding a payload.' },
-    ],
+    lead: 'Three exercises from my cryptography coursework explore hashing, RSA encryption, and image steganography.',
+    overview: 'One exercise follows a message through encryption and decryption. Another stores and retrieves text in an image.',
     snapshot: { label: 'Textbook RSA example', input: 'Plaintext message and public key', output: 'Ciphertext, then plaintext recovered with the private key' },
   },
   'density-classification': {
-    lead: 'Classify handwritten digits using lightweight statistical features and Naïve Bayes.',
-    overview: 'I extracted brightness-related features from handwritten digit images, fitted a probabilistic classifier and evaluated it against held-out test images.',
-    stages: [
-      { title: 'Extract features', text: 'Convert each image into numerical measurements of average brightness and brightness variation.' },
-      { title: 'Estimate distributions', text: 'Fit class-conditional feature distributions using labeled training examples.' },
-      { title: 'Predict the class', text: 'Apply Naïve Bayes and evaluate predictions against the held-out test set.' },
-    ],
-    decisions: [
-      { title: 'Feature representation', text: 'A small set of interpretable measurements is enough to build and evaluate a statistical baseline.' },
-      { title: 'Separate evaluation', text: 'Keep test images outside training to estimate classification performance on unseen examples.' },
-    ],
+    lead: 'My Naïve Bayes classifier recognizes handwritten digits using each image’s mean brightness and the spread of its pixel values.',
+    overview: 'After fitting the model to labeled digits, I measured its accuracy on held-out images.',
     snapshot: { label: 'Feature classification', input: 'Handwritten digit image', output: 'Class probabilities and predicted digit' },
   },
   'property-management': {
-    lead: 'An Excel and VBA application that automates property tracking, access and reporting.',
-    overview: 'I developed role-based access controls for the spreadsheet-driven property management workflow, protecting sensitive data while replacing manual tracking and recurring report preparation.',
-    stages: [
-      { title: 'Identify the user', text: 'The application uses roles to control which property information and operations are available.' },
-      { title: 'Manage property records', text: 'Property and rental records are maintained through the VBA application.' },
-      { title: 'Generate reports', text: 'Automated tracking and reporting produce the operational information that otherwise required manual spreadsheet upkeep.' },
-    ],
-    decisions: [
-      { title: 'Role separation', text: 'Different users have different access to sensitive property records.' },
-      { title: 'Workflow automation', text: 'The familiar Excel environment remains the interface while VBA handles repetitive tasks.' },
-    ],
+    lead: 'My Excel application automates rental tracking and recurring reports.',
+    overview: 'VBA updates the records, and each user’s role determines which property data they see.',
     snapshot: { label: 'Property and reporting workflow', input: 'Authorized user and rental records', output: 'Updated property records and automated reports' },
   },
   'mcs-mnist': {
-    lead: 'Draw a handwritten digit and see how a small browser classifier recognizes its shape.',
-    overview: 'The CSE 575 neural-network lab trained CNNs on MNIST. I built a browser-friendly companion that illustrates image preprocessing and classification with small digit templates.',
-    stages: [
-      { title: 'Draw a digit', text: 'Capture the drawing on a 28 × 28 grid similar to the dimensions used by MNIST.' },
-      { title: 'Downsample', text: 'Reduce the drawing to an 8 × 8 representation suitable for comparison with the templates.' },
-      { title: 'Score similarity', text: 'Compute cosine similarity against the digit templates to rank candidate predictions.' },
-    ],
-    decisions: [
-      { title: 'Browser companion', text: 'The lightweight classifier runs entirely client-side.' },
-      { title: 'Lab versus illustration', text: 'The course lab used trained convolutional networks; the sketchpad illustrates template matching and preprocessing.' },
-    ],
+    lead: 'Draw a digit and my browser sketchpad predicts its label.',
+    overview: 'The original MNIST lab used convolutional networks. The sketchpad matches an 8×8 copy of your drawing to digit templates using cosine similarity.',
     snapshot: { label: 'Pattern recognition', input: '28 × 28 drawing', output: '8 × 8 template similarity and predicted digit' },
   },
   'mcs-matching': {
-    lead: 'Watch a stable resident-to-hospital assignment emerge through the Gale–Shapley algorithm.',
-    overview: 'This visualization makes the Foundations of Algorithms matching procedure observable, showing proposal, acceptance, rejection and replacement steps instead of jumping directly to a result.',
-    stages: [
-      { title: 'Propose', text: 'An unmatched proposer approaches the highest-ranked acceptable option it has not tried yet.' },
-      { title: 'Accept or reconsider', text: 'The receiver keeps its preferred eligible proposal and rejects or replaces another when appropriate.' },
-      { title: 'Reach a stable matching', text: 'Continue until every proposer is matched or has exhausted its preference list.' },
-    ],
-    decisions: [
-      { title: 'Step-by-step visualization', text: 'Exposing each proposal and replacement helps explain why the final matching is stable.' },
-      { title: 'Proposer-optimal solution', text: 'Under the stable-matching assumptions, the proposing side receives its best stable outcome.' },
-    ],
+    lead: 'My Gale–Shapley visualizer matches residents to hospitals one proposal at a time.',
+    overview: 'Each acceptance, rejection, and reassignment shows how both sides’ preferences shape the final stable matching.',
     snapshot: { label: 'Matching example', input: 'Resident and hospital preference lists', output: 'Stable assignments after proposals and replacements' },
   },
   'mcs-lexer': {
-    lead: 'Turn a source-code string into the token stream a compiler can use.',
-    overview: 'Inspired by CSE 340, I wrote an original tokenizer for a tiny language that identifies keywords, identifiers, integers, reals and operators, and exposes invalid input.',
-    stages: [
-      { title: 'Scan the source', text: 'Read characters and identify boundaries between lexical elements, keeping track of the current line.' },
-      { title: 'Classify lexemes', text: 'Recognize a matched string as a keyword, identifier, integer, real or operator.' },
-      { title: 'Emit tokens', text: 'Return the token sequence with line numbers and explicit error tokens for invalid input.' },
-    ],
-    decisions: [
-      { title: 'Live feedback', text: 'Showing tokenization as the source changes makes lexical rules and token boundaries easier to understand.' },
-      { title: 'Original implementation', text: 'The exercise uses an independently written tokenizer for a small language.' },
-    ],
+    lead: 'Inspired by a compilers course, I wrote a Python lexer for a small programming language.',
+    overview: 'It recognizes keywords, identifiers, numbers, and operators, with line numbers for unrecognized input.',
     snapshot: { label: 'Tokenization example', input: 'if x > 42', output: 'KEYWORD · ID · OP · NUM' },
   },
   'mcs-sdn': {
-    lead: 'Explore how a software-defined network controller uses flow rules to filter traffic.',
-    overview: 'These Advanced Computer Network Security exercises focus on packet filters, SDN flow-rule placement and high-level anomaly detection architecture.',
-    stages: [
-      { title: 'Inspect packet fields', text: 'Identify the packet attributes used by a stateless filtering rule.' },
-      { title: 'Select a rule', text: 'Match the packet against allow or deny conditions defined by the network policy.' },
-      { title: 'Enforce the decision', text: 'The SDN controller manages the flow rules that switches use when forwarding or dropping traffic.' },
-    ],
-    decisions: [
-      { title: 'Stateless versus stateful', text: 'Stateless rules examine individual packets; stateful filtering also considers connection state.' },
-      { title: 'Control and data planes', text: 'Separate the controller’s policy decisions from the switch’s packet-handling behavior.' },
-    ],
+    lead: 'In a graduate network security course, I studied packet filtering and anomaly detection.',
+    overview: 'These exercises compare stateful and stateless filters and trace how a software-defined network controller applies forwarding rules.',
     snapshot: { label: 'Packet filtering', input: 'Packet headers and flow policy', output: 'Allow or deny forwarding decision' },
   },
   'ants-sphere': {
-    lead: 'Make random motion visible by watching ants explore a spherical surface.',
-    overview: 'I built a Processing simulation with a textured sphere, a space backdrop and mouse-driven rotation to examine random walks on a curved surface. The underlying question was whether natural paths look like chance-driven movement.',
-    stages: [
-      { title: 'Place the agents', text: 'Position the simulated ants on a spherical surface.' },
-      { title: 'Walk randomly', text: 'Advance each ant through randomized movements along the sphere.' },
-      { title: 'Observe the result', text: 'Rotate the sphere and inspect the evolving paths, comparing their appearance with the idea of natural movement.' },
-    ],
-    decisions: [
-      { title: 'Curved space', text: 'A spherical surface makes the paths visible from multiple perspectives.' },
-      { title: 'Chance as a baseline', text: 'Randomly generated paths provide an intuitive reference for thinking about whether observed paths are random.' },
-    ],
+    lead: 'To study the role of chance in an ant’s path, I simulated random walks on a sphere in Processing.',
+    overview: 'The sphere rotates with the mouse, making it easy to follow the ants. Their paths offer a baseline for comparison with real ant movement.',
     snapshot: { label: 'Random-walk simulation', input: 'Ant positions and random movement', output: 'Evolving paths on a rotating sphere' },
   },
 };

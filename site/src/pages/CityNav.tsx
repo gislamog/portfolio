@@ -1,22 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { FiBookOpen, FiBriefcase, FiChevronRight, FiCompass, FiHome, FiLayers, FiMail, FiMenu } from 'react-icons/fi';
+import { FiBookOpen, FiBriefcase, FiChevronRight, FiHome, FiLayers, FiMail, FiMenu } from 'react-icons/fi';
 import { Link, useLocation } from 'react-router-dom';
 import { startCityNavGlow } from './renderCityNavGlow';
-
-const exploreRoutes = ['/explore', '/learning', '/demos'];
 
 const links = [
   { to: '/', label: 'Home', icon: FiHome },
   { to: '/experience', label: 'Work', icon: FiBriefcase },
   { to: '/education', label: 'Education', icon: FiBookOpen },
   { to: '/projects', label: 'Projects', icon: FiLayers },
-  { to: '/explore', label: 'Explore', icon: FiCompass },
 ];
 
 export function CityNav() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
-  const activeTab = (exploreRoutes.includes(route) || route.startsWith('/explore/')) ? '/explore' : route.startsWith('/projects/') ? '/projects' : route.startsWith('/education/') ? '/education' : route;
+  const activeTab = route.startsWith('/projects/') ? '/projects' : route.startsWith('/education/') ? '/education' : route;
   const glow = useRef<HTMLCanvasElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuId = useId();
@@ -91,7 +88,7 @@ export function CityNav() {
               <Icon className="city-nav-menu-icon" aria-hidden="true" focusable="false" />
               <span className="city-nav-label">
                 {link.label}
-                {link.to === '/explore' && <span className="city-nav-star" aria-hidden="true">✦</span>}
+                {link.to === '/projects' && <span className="city-nav-star" aria-hidden="true">✦</span>}
               </span>
               <FiChevronRight className="city-nav-menu-chevron" aria-hidden="true" focusable="false" />
             </Link>

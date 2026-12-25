@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { FiArrowRight } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import { TagPill } from '../components/technologyIcons';
 import type { Project } from '../data/projects';
 import { DoReMeadowMotion } from './DoReMeadowMotion';
-import { usePanelActive } from './MotionStage';
+import { usePanelActive, usePanelLink } from './MotionStage';
 import './DoReMeadowPanel.css';
 
 const art = `${import.meta.env.BASE_URL}images/projects/doremeadow/storybook/`;
@@ -48,26 +48,31 @@ function DuskScene() {
 
 export function DoReMeadowPanel({ project }: { project: Project }) {
   const [active, panel] = usePanelActive();
+  const openProject = usePanelLink(`/projects/${project.id}`);
   return (
-    <article {...panel} className="meadow-feature" id={project.id} tabIndex={-1} aria-labelledby="doremeadow-title">
+    <article {...panel} onClick={openProject} className="meadow-feature" id={project.id} tabIndex={-1} aria-labelledby="doremeadow-title">
       <DuskScene />
-      <DoReMeadowMotion project={project} active={active} />
-      {/* The garden grows in front of the walkthrough, so the scene reads in layers: sky, hills, screen, plants. */}
-      <div className="meadow-feature__garden" aria-hidden="true">
-        <img className="meadow-feature__flowers meadow-feature__flowers--left" src={art + 'flowers-left.webp'} alt="" />
-        <img className="meadow-feature__sprig" src={art + 'leaves.webp'} alt="" />
-        <img className="meadow-feature__flowers meadow-feature__flowers--right" src={art + 'flowers-right.webp'} alt="" />
+      <div className="meadow-feature__stage">
+        <DoReMeadowMotion project={project} active={active} />
+        {/* The garden grows in front of the walkthrough, so the scene reads in layers: sky, hills, screen, plants. */}
+        <div className="meadow-feature__garden" aria-hidden="true">
+          <img className="meadow-feature__flowers meadow-feature__flowers--left" src={art + 'flowers-left.webp'} alt="" />
+          <img className="meadow-feature__flowers meadow-feature__flowers--right" src={art + 'flowers-right.webp'} alt="" />
+        </div>
       </div>
       <div className="meadow-feature__copy">
         <p className="meadow-feature__label">Personal project</p>
-        <h2 id="doremeadow-title"><img src={project.logo} alt={project.title} width="862" height="180" /></h2>
-        <p className="meadow-feature__intro">A free piano school for ages 4 to 10. Children learn their first notes by ear, play songs that wait for the right key, and practise through five musical mini games.</p>
-        <ul className="projects-tags" aria-label="Technologies and topics">
-          {project.tags.map(tag => <TagPill key={tag} tag={tag} />)}
-        </ul>
-        <div className="meadow-feature__actions">
-          <a className="paper-button paper-button--primary" href={project.liveUrl}>Visit DoReMeadow <FiArrowRight aria-hidden="true" /></a>
-          <Link className="paper-button" to={`/projects/${project.id}`}>View details <FiArrowRight aria-hidden="true" /></Link>
+        <h3 id="doremeadow-title"><img src={project.logo} alt={project.title} width="862" height="180" /></h3>
+        <p className="meadow-feature__intro">Children ages 4–10 progress from single notes to two-handed songs on the free piano site I designed and built independently.</p>
+        <div className="meadow-feature__foot">
+          <ul className="projects-tags" aria-label="Technologies and topics">
+            {project.tags.map(tag => <TagPill key={tag} tag={tag} />)}
+          </ul>
+          <div className="meadow-feature__actions">
+            <a className="paper-button meadow-feature__visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer"
+              aria-label="Visit DoReMeadow (opens in a new tab)">Visit DoReMeadow <FiArrowUpRight aria-hidden="true" /></a>
+            <Link className="paper-button" to={`/projects/${project.id}`}>View details <FiArrowRight aria-hidden="true" /></Link>
+          </div>
         </div>
       </div>
     </article>

@@ -27,6 +27,19 @@ export type GlassScroll = {
 
 export type CityBackground = 'city' | 'work' | 'education';
 
+// The homepage wipes one squiggle by itself per page load, to show that the fog can be wiped.
+let hintShown = false;
+const hintDelay = 1.6;
+const hintDuration = 1.9;
+// A fingertip rather than the full brush, so the wave's loops stay apart.
+const hintBrush = 0.42;
+
+/** A wave across the open right side of the pane, clear of the introduction. */
+function hintPoint(progress: number) {
+  const eased = progress * progress * (3 - 2 * progress);
+  return { x: 0.67 + 0.25 * eased, y: 0.36 - 0.13 * Math.sin(eased * Math.PI * 4) };
+}
+
 export function startGlass(
   canvas: HTMLCanvasElement, images: Record<CityBackground, HTMLImageElement>, mask: SVGMaskElement, maxDpr: number, scroll: GlassScroll,
 ) {
@@ -82,12 +95,13 @@ export function startGlass(
   const cursor = new Vec2(-1, -1);
   let drag: number | undefined;
   let lastWipeTime = -Infinity;
-  const wipeTrail: { x: number; y: number; time: number; mark?: SVGUseElement }[] = [];
+  const wipeTrail: { x: number; y: number; time: number; scale: number; mark?: SVGUseElement }[] = [];
   const wipeHold = 2000;
   const wipeFade = 1600;
   const maskInterval = 1000 / 30;
   let lastMaskUpdate = -Infinity;
   let maskActive = false;
+  let hintStart: number | undefined;
 
   function createMark() {
     const mark = document.createElementNS('http://www.w3.org/2000/svg', 'use');
@@ -98,8 +112,8 @@ export function startGlass(
   const tip = createMark();
   maskMarks.append(tip);
 
-  function placeMark(mark: SVGUseElement, x: number, y: number, opacity: number) {
-    const transform = `translate(${(x * width).toFixed(1)} ${(y * height).toFixed(1)})`;
+  function placeMark(mark: SVGUseElement, x: number, y: number, scale: number, opacity: number) {
+    const transform = `translate(${(x * width).toFixed(1)} ${(y * height).toFixed(1)}) scale(${scale})`;
     if (mark.getAttribute('transform') !== transform) mark.setAttribute('transform', transform);
     const alpha = opacity.toFixed(3);
     if (mark.getAttribute('opacity') !== alpha) mark.setAttribute('opacity', alpha);
@@ -136,7 +150,7 @@ export function startGlass(
     }
     for (const point of wipeTrail) {
       const mark = point.mark ?? createMark();
-      placeMark(mark, point.x, point.y, markOpacity(now, point.time));
+      placeMark(mark, point.x, point.y, point.scale, markOpacity(now, point.time));
       if (!point.mark) {
         maskMarks.append(mark);
         point.mark = mark;
@@ -144,7 +158,7 @@ export function startGlass(
     }
     const last = wipeTrail[wipeTrail.length - 1];
     const tipOpacity = last.x === cursor.x && last.y === cursor.y ? 0 : markOpacity(now, lastWipeTime);
-    placeMark(tip, cursor.x, cursor.y, tipOpacity);
+    placeMark(tip, cursor.x, cursor.y, last.scale, tipOpacity);
   }
 
   function startDrag(event: PointerEvent) {
@@ -155,8 +169,9 @@ export function startGlass(
     const point = panePoint(event);
     if (!point) return;
     const now = performance.now();
+    hintShown = true;
     drag = event.pointerId;
-    wipeTrail.push({ ...point, time: now });
+    wipeTrail.push({ ...point, time: now, scale: 1 });
     cursor.set(point.x, point.y);
     lastWipeTime = now;
   }
@@ -169,24 +184,42 @@ export function startGlass(
     if (drag !== event.pointerId || !scene?.classList.contains('portfolio-home') || (event.buttons & 1) === 0) return;
     const point = panePoint(event);
     if (!point || (point.x === cursor.x && point.y === cursor.y)) return;
+    extendWipe(point, performance.now());
+  }
+
+  function extendWipe(point: { x: number; y: number }, now: number, scale = 1) {
     const last = wipeTrail[wipeTrail.length - 1];
-    const now = performance.now();
     const origin = last ?? cursor;
     const distance = Math.hypot((point.x - origin.x) * width, (point.y - origin.y) * height);
-    if (!last || distance >= 18) {
+    if (!last || distance >= 18 * scale) {
       // Fill gaps within this drag without joining it to the previous stroke.
-      const steps = Math.max(1, Math.min(32, Math.ceil(distance / 22)));
+      const steps = Math.max(1, Math.min(32, Math.ceil(distance / (22 * scale))));
       for (let i = 1; i <= steps; i++) {
         const t = i / steps;
         const x = origin.x + (point.x - origin.x) * t;
         const y = origin.y + (point.y - origin.y) * t;
-        wipeTrail.push({ x, y, time: now });
+        wipeTrail.push({ x, y, time: now, scale });
       }
     } else {
       last.time = now;
     }
     cursor.set(point.x, point.y);
     lastWipeTime = now;
+  }
+
+  function drawHint(now: number) {
+    // Only a mouse can wipe the fog, so touch screens get no hint.
+    if (hintShown || !finePointer.matches || activeBackground !== 'city' || !scene?.classList.contains('portfolio-home')) {
+      hintStart = undefined;
+      return;
+    }
+    hintStart ??= elapsed + hintDelay;
+    const progress = Math.min(1, (elapsed - hintStart) / hintDuration);
+    if (progress < 0) return;
+    const point = hintPoint(progress);
+    if (!wipeTrail.length) wipeTrail.push({ ...point, time: now, scale: hintBrush });
+    extendWipe(point, now, hintBrush);
+    if (progress === 1) hintShown = true;
   }
 
   function visibilityChanged() {
@@ -210,6 +243,7 @@ export function startGlass(
       uniforms.imagePosition.value = work ? scroll.imagePosition : 0.5;
     }
     uniforms.clock.value = elapsed;
+    drawHint(now);
     if (drag !== undefined || maskActive || wipeTrail.length) {
       if (!scene?.classList.contains('portfolio-home')) {
         drag = undefined;

@@ -10,8 +10,10 @@ export function projectHref(id: string) {
   return `/projects#${id}`;
 }
 
+/** A demo runs on its project's page, in the section with id "demo". */
 export function demoHref(demoId: string) {
-  return `/explore/experiments/${demoId}`;
+  const project = projects.find((p) => p.demoId === demoId);
+  return project ? `/projects/${project.id}#demo` : '/projects';
 }
 
 /**
@@ -56,6 +58,8 @@ export interface Project {
   githubUrl?: string;
   /** Anyone can open the repo, so link to it instead of the request-access form. */
   publicRepo?: boolean;
+  /** Public code of an earlier version, when the current version's repo is private. */
+  earlierRepo?: { label: string; url: string };
   /** A short muted loop the card plays on hover. */
   hoverVideo?: string;
   /** Shown in place of the title on the card. */
@@ -79,7 +83,7 @@ export const projects: Project[] = [
   },
   {
     id: 'departmental-data',
-    title: 'Department-Level Reporting',
+    title: 'Admissions Reporting by Department',
     tags: ['Nuxt', 'Vue', 'TypeScript', 'MySQL', 'Vitest'],
     tone: 'teal',
     image: departmentArt,
@@ -117,15 +121,16 @@ export const projects: Project[] = [
       img('projects/doremeadow/songs.jpg'),
     ],
     liveUrl: 'https://doremeadow.com/',
+    earlierRepo: { label: 'Version 1 on GitHub', url: 'https://github.com/gislamog/DoReMeadow-V1-frontend-public' },
     hoverVideo: img('projects/doremeadow/home.webm'),
     logo: img('projects/doremeadow/logo.webp'),
     description:
-      'A free piano-learning site for children ages 4 to 10, set in a meadow made of paper cutouts. Children follow short lessons from their first note to both hands, play songs they may already know, and practice through mini games.',
+      'A free piano-learning site for children ages 4 to 10, set in a meadow made of paper cutouts. Children follow short lessons from their first note to both hands, play songs they may already know, and practice through games.',
     highlights: [
       'Lessons grouped into sections, from C, E, and G to both hands, that unlock in order',
-      'Five kinds of lesson: meet a note, find it, tell two apart, place it on the staff, and copy it by ear',
+      'Lessons that meet a note, find it, tell two apart, and place it on the staff',
       'Songs grouped from three notes to both hands, each waiting for the right key',
-      'Five mini games, such as Balloon Pop and Seal Chase, each built around one skill',
+      'Practice games, such as Balloon Pop and Seal Chase, each built around one skill',
     ],
   },
   {
@@ -134,7 +139,7 @@ export const projects: Project[] = [
     tags: ['AI Agents', 'UX', 'Accessibility'],
     tone: 'violet',
     description:
-      'An agent skill that turns an AI coding agent into a website design partner: it inspects a site, finds improvements the owner may not know to ask for, and plans them with the owner as a short roadmap.',
+      'An agent skill for AI coding agents: it inspects a website, points out improvements the owner may not know to ask for, and plans them with the owner as a short roadmap.',
     highlights: [
       'Starts at the project’s actual stage: page purpose, content, visual language, components, then verification',
       'Reference guides for UI audits, microinteractions, and WebGL ideas with live demos',
@@ -145,7 +150,7 @@ export const projects: Project[] = [
   },
   {
     id: 'git-worktrees',
-    title: 'Git Worktree Workflows',
+    title: 'Git Worktree CLI',
     tags: ['Git', 'nginx', 'Caddy', 'Docker'],
     tone: 'navy',
     image: worktreeArt,
@@ -177,7 +182,7 @@ export const projects: Project[] = [
   {
     id: 'mcs-collision',
     title: 'Robot Collision Predictor',
-    tags: ['PyTorch', 'Machine Learning', 'CSE 571'],
+    tags: ['PyTorch', 'Machine Learning'],
     tone: 'violet',
     images: [
       img('projects/collision-predictor/sensors.png'),
@@ -196,8 +201,8 @@ export const projects: Project[] = [
   },
   {
     id: 'mcs-kmeans',
-    title: 'K-Means vs. K-Means++',
-    tags: ['Python', 'Unsupervised Learning', 'CSE 575'],
+    title: 'Choosing Starting Centers for K-Means',
+    tags: ['Python', 'Unsupervised Learning'],
     tone: 'gold',
     image: img('projects/kmeans-clustering.png'),
     description:
@@ -206,16 +211,31 @@ export const projects: Project[] = [
       'Clustered a 300-point dataset with both K-Means and K-Means++, using the Elbow method to pick the optimal cluster count',
       'Evaluated convergence behavior and local minima risks',
       'Compared random initialization against a max-average-distance K-Means++ variant, which converged faster and produced tighter clusters',
-      'Browser demo adds canonical D^2-sampling K-Means++ and runs both seedings side by side',
+      'Browser demo compares random and course-variant seeding on the same points',
     ],
     demoId: 'kmeans',
     courseCode: 'CSE 575',
     githubUrl: 'https://github.com/gislamog/kmeans-strategy',
   },
   {
+    id: 'robot-safety-filter',
+    title: 'Robot Safety Filter',
+    tags: ['Python', 'PyTorch', 'Robotics'],
+    tone: 'violet',
+    description:
+      'A filter that vetoes risky driving commands for a simulated robot, using a neural network and LiDAR geometry together.',
+    highlights: [
+      'On 500 drives over unseen maps, geometry alone crashed in 7.2% and the combined filter in 0.6%',
+      'Custom simulator with random maps, limited acceleration, and a noisy 36-beam LiDAR',
+      'Training, validation, and test data split by map, with calibrated risk estimates',
+    ],
+    githubUrl: 'https://github.com/gislamog/robot-safety-filter',
+    publicRepo: true,
+  },
+  {
     id: 'mcs-crypto',
     title: 'Applied Cryptography Playground',
-    tags: ['C#', 'RSA', 'CSE 539'],
+    tags: ['C#', 'RSA'],
     tone: 'violet',
     description:
       'Educational rebuild of hashing, RSA with Extended Euclid, and LSB steganography from Applied Cryptography. Small parameters in the browser, large primes documented in the repo.',
@@ -230,7 +250,7 @@ export const projects: Project[] = [
   },
   {
     id: 'density-classification',
-    title: 'Density Estimation and Classification',
+    title: 'Handwritten Digit Classification with Naïve Bayes',
     tags: ['Python', 'Machine Learning', 'Classification'],
     tone: 'gold',
     description:
@@ -243,7 +263,7 @@ export const projects: Project[] = [
   },
   {
     id: 'property-management',
-    title: 'Property Management Application',
+    title: 'Property Tracking and Reporting in Excel',
     tags: ['VBA', 'Excel', 'Automation'],
     tone: 'navy',
     description:
@@ -256,7 +276,7 @@ export const projects: Project[] = [
   {
     id: 'mcs-mnist',
     title: 'Digit Classification Sketchpad',
-    tags: ['Neural Networks', 'CSE 575'],
+    tags: ['Neural Networks'],
     tone: 'gold',
     description:
       'Draw a digit and classify it with 8×8 templates, a browser-friendly companion to the CSE 575 MNIST neural-network lab.',
@@ -270,7 +290,7 @@ export const projects: Project[] = [
   {
     id: 'mcs-matching',
     title: 'Stable Matching Visualizer',
-    tags: ['Algorithms', 'CSE 551'],
+    tags: ['Algorithms'],
     tone: 'coral',
     description:
       'Step through Gale–Shapley for residents and hospitals from Foundations of Algorithms.',
@@ -285,7 +305,7 @@ export const projects: Project[] = [
   {
     id: 'mcs-lexer',
     title: 'Mini Language Lexer',
-    tags: ['Python', 'Compilers', 'CSE 340'],
+    tags: ['Python', 'Compilers'],
     tone: 'teal',
     description:
       'Original Python tokenizer for a tiny language: keywords, identifiers, integers, reals, and operators. Inspired by CSE 340 without publishing course starter files.',
@@ -300,7 +320,7 @@ export const projects: Project[] = [
   {
     id: 'mcs-sdn',
     title: 'SDN Stateless Firewall Exercises',
-    tags: ['Network Security', 'CSE 548'],
+    tags: ['Network Security'],
     tone: 'navy',
     description:
       'High-level exercises on packet filters, SDN flow rules, and anomaly detection from Advanced Computer Network Security. Architecture only, no attack scripts.',
@@ -322,5 +342,18 @@ export const projects: Project[] = [
       'Inspired by asking whether ant paths (and other natural paths) are random',
     ],
     demoId: 'ants-sphere',
+  },
+  {
+    id: 'sierpinski',
+    title: 'Sierpiński’s Triangle',
+    tags: ['TypeScript', 'Canvas', 'Fractals'],
+    tone: 'teal',
+    description:
+      'A browser demo of the chaos game: start from one point, repeatedly move halfway toward a randomly chosen corner, and a Sierpiński triangle appears.',
+    highlights: [
+      'A walkthrough mode that shows each step: the chosen corner, the line to it, and the new midpoint',
+      'A fast mode that plots up to 20,000 points',
+    ],
+    demoId: 'sierpinski',
   },
 ];

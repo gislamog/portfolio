@@ -871,3 +871,35 @@
   inset: 0;
   z-index: 0;
 }
+
+/* A blurred preview hides the scene until its picture, rain, and glass can appear together. */
+.city-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #10101b;
+  transition: opacity 900ms ease, visibility 0s 900ms;
+}
+
+.city-cover > div {
+  position: absolute;
+  inset: -3rem;
+  background: center / cover no-repeat;
+  filter: blur(1.1rem);
+}
+
+.city-cover[data-revealed] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.portfolio-shell { animation: portfolio-arrive 450ms ease-out; }
+
+@keyframes portfolio-arrive {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-shell { animation: none; }
+  .city-cover { transition: none; }
+}

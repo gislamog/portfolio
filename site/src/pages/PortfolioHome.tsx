@@ -26,8 +26,8 @@ export function PortfolioHome() {
         <Link className="portfolio-action portfolio-action-primary" to="/projects">
           Explore My Work <FiArrowUpRight className="portfolio-action-arrow" aria-hidden="true" focusable="false" />
         </Link>
-        <Link className="portfolio-action portfolio-action-secondary" to="/explore">
-          Ideas and Experiments <FiArrowRight className="portfolio-action-arrow" aria-hidden="true" focusable="false" />
+        <Link className="portfolio-action portfolio-action-secondary" to="/contact">
+          Get in Touch <FiArrowRight className="portfolio-action-arrow" aria-hidden="true" focusable="false" />
         </Link>
       </div>
       <ul className="portfolio-tech" aria-label="Technologies">
@@ -48,7 +48,7 @@ export function PortfolioFooter() {
       <ul className="portfolio-contacts">
         {contacts.map(({ label, href, icon: Icon }) => (
           <li key={label}>
-            <a href={href} aria-label={label}>
+            <a href={href} aria-label={label} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
               <span className="portfolio-contact-icon" aria-hidden="true">
                 <Icon focusable="false" />
               </span>

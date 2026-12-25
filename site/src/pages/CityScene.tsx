@@ -1,4 +1,5 @@
-import { useEffect, useId, useLayoutEffect, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { cityPreviews } from './cityPreviews';
 import { rainDefaults } from './rainSettings';
 import { startGlass, type CityBackground, type GlassScroll } from './renderGlass';
 import { startRain } from './renderRain';
@@ -26,6 +27,14 @@ export function CityScene({ streetRain, background, viewport }: {
   const workImage = useRef<HTMLImageElement>(null);
   const educationImage = useRef<HTMLImageElement>(null);
   const initialBackground = useRef(background);
+  const currentBackground = useRef(background);
+  currentBackground.current = background;
+  // The visible picture loads first; the other pages' pictures wait until the scene is showing.
+  const wanted = useRef(new Set<CityBackground>());
+  wanted.current.add(background);
+  const [revealed, setRevealed] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const shouldLoad = (key: CityBackground) => settled || wanted.current.has(key);
   const wipe = useRef<SVGMaskElement>(null);
   const view = useRef<HTMLDivElement>(null);
   const scroll = useRef<GlassScroll>({ top: 0, imagePosition: 0, zoom: workImageZoom });
@@ -97,6 +106,37 @@ export function CityScene({ streetRain, background, viewport }: {
     };
   }, []);
 
+  // Runs after the glass effect, so the glass has drawn the picture by the time the cover lifts.
+  useEffect(() => {
+    const images = { city: cityImage.current, work: workImage.current, education: educationImage.current };
+    let stopped = false;
+
+    async function reveal(key: CityBackground) {
+      const image = images[key];
+      if (!image?.complete || !image.naturalWidth) return;
+      await image.decode().catch(() => undefined);
+      if (!stopped && key === currentBackground.current) requestAnimationFrame(() => setRevealed(true));
+    }
+
+    const listeners = (Object.keys(images) as CityBackground[]).map((key) => {
+      const load = () => void reveal(key);
+      images[key]?.addEventListener('load', load);
+      load();
+      return () => images[key]?.removeEventListener('load', load);
+    });
+    return () => {
+      stopped = true;
+      listeners.forEach((remove) => remove());
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!revealed) return;
+    // Preparing two more large pictures during the fade would make it stutter.
+    const timer = window.setTimeout(() => setSettled(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, [revealed]);
+
   useEffect(() => {
     const surface = canvas.current;
     if (!streetRain || !surface) return;
@@ -157,19 +197,22 @@ export function CityScene({ streetRain, background, viewport }: {
         </svg>
         <div className="city-street">
           <picture>
-            <source media="(max-width: 700px)" srcSet={`${city}-mobile.webp`} />
-            <img ref={cityImage} data-city-image="city" src={`${city}.webp`}
+            <source media="(max-width: 700px)" srcSet={shouldLoad('city') ? `${city}-mobile.webp` : undefined} />
+            <img ref={cityImage} data-city-image="city" src={shouldLoad('city') ? `${city}.webp` : undefined}
               {...fetchPriority(background === 'city' ? 'high' : 'low')} onLoad={syncStaticBackground} alt="" />
           </picture>
-          <img ref={workImage} className="city-work-image" data-city-image="work" src={workBackground}
+          <img ref={workImage} className="city-work-image" data-city-image="work" src={shouldLoad('work') ? workBackground : undefined}
             {...fetchPriority(background === 'work' ? 'high' : 'low')} onLoad={syncStaticBackground} alt="" />
-          <img ref={educationImage} data-city-image="education" src={educationBackground}
+          <img ref={educationImage} data-city-image="education" src={shouldLoad('education') ? educationBackground : undefined}
             {...fetchPriority(background === 'education' ? 'high' : 'low')} onLoad={syncStaticBackground} alt="" />
           {streetRain && <canvas ref={canvas} className="city-rain" aria-hidden="true" />}
         </div>
         <div className="city-fog" aria-hidden="true" />
         <div className="city-hero-fog" aria-hidden="true" />
         <canvas ref={glass} className="city-glass" aria-hidden="true" />
+      </div>
+      <div className="city-cover" data-revealed={revealed || undefined}>
+        <div style={{ backgroundImage: `url(${cityPreviews[initialBackground.current]})` }} />
       </div>
     </div>
   );

@@ -23,11 +23,11 @@ const CLUSTER_COLORS = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '
 type Algo = 'kmeans' | 'kmeanspp';
 
 const ALGOS: { id: Algo; title: string; sub: string }[] = [
-  { id: 'kmeans', title: 'K-Means', sub: 'K random data points as the initial centroids' },
+  { id: 'kmeans', title: 'K-Means', sub: 'Starts with randomly selected data points.' },
   {
     id: 'kmeanspp',
-    title: 'K-Means++',
-    sub: 'First centroid random; each next one is the point with the largest average distance to those already chosen',
+    title: 'K-Means++ (course variant)',
+    sub: 'After a random first center, each new center is farthest on average from the others.',
   },
 ];
 
@@ -680,10 +680,9 @@ export function KMeansDemo() {
       <details className="kmx-methods">
         <summary>Data and convergence criteria</summary>
         <p className="demo-note kmx-note">
-          Data: the 300 two-dimensional samples from the course assignment. <strong>Loss</strong> is the sum of
-          squared distances from every point to its centroid. A run stops when no centroid coordinate moves more
-          than 10<sup>-4</sup> in an iteration, the <code>np.allclose(atol=1e-4)</code> test from the original
-          Python.
+          Each run uses 300 two-dimensional course samples. <strong>Loss</strong> sums the squared distances
+          from points to their assigned centers. A run converges when every center coordinate changes by
+          at most 10<sup>−4</sup> in one iteration.
         </p>
       </details>
     </div>

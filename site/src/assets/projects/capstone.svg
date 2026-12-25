@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="'DM Sans', 'Segoe UI', system-ui, sans-serif">
+  <!-- A drawn assessment app, not the client's: assessments on the left, the reviewers' week on the right.
+       On hover an unassigned review is dragged over a reviewer who is out (refused), then onto an open day. -->
+  <rect width="1600" height="1000" fill="#1d1b28"/>
+  <rect x="70" y="70" width="1460" height="860" rx="28" fill="#2a2637"/>
+  <path d="M98 70H1502A28 28 0 0 1 1530 98V140H70V98A28 28 0 0 1 98 70Z" fill="#332e40"/>
+  <circle cx="112" cy="105" r="9" fill="#f08a7a"/><circle cx="140" cy="105" r="9" fill="#f2c26b"/><circle cx="168" cy="105" r="9" fill="#7fcf9c"/>
+  <text x="210" y="116" font-size="30" font-weight="700" fill="#f3ebe8">Regulatory assessments</text>
+  <rect x="1290" y="84" width="210" height="42" rx="21" fill="#3a3447" stroke="#bca9f5" stroke-width="2"/>
+  <text x="1395" y="113" font-size="22" font-weight="700" fill="#d6c7f7" text-anchor="middle">Administrator</text>
+
+  <!-- Assessments -->
+  <rect x="110" y="180" width="520" height="710" rx="20" fill="#24212f"/>
+  <text x="145" y="238" font-size="30" font-weight="700" fill="#f3ebe8">Assessments</text>
+  <g font-size="26" fill="#f3ebe8">
+    <rect x="135" y="268" width="470" height="120" rx="14" fill="#2f2a3c"/>
+    <text x="165" y="318" font-weight="700">Clinic A</text>
+    <text x="165" y="356" font-size="21" fill="#b9adb0">Annual review</text>
+    <rect x="445" y="304" width="134" height="40" rx="20" fill="#8ee0c5" opacity=".2"/>
+    <text x="512" y="331" font-size="20" font-weight="700" fill="#8ee0c5" text-anchor="middle">In review</text>
+
+    <rect x="135" y="408" width="470" height="120" rx="14" fill="#2f2a3c"/>
+    <text x="165" y="458" font-weight="700">Clinic B</text>
+    <text x="165" y="496" font-size="21" fill="#b9adb0">Certification</text>
+    <rect x="445" y="444" width="134" height="40" rx="20" fill="#bca9f5" opacity=".2"/>
+    <text x="512" y="471" font-size="20" font-weight="700" fill="#d6c7f7" text-anchor="middle">Assigned</text>
+
+    <rect x="135" y="548" width="470" height="120" rx="14" fill="#2f2a3c" stroke="#f6b896" stroke-width="2" stroke-opacity=".55"/>
+    <text x="165" y="598" font-weight="700">Clinic C</text>
+    <text x="165" y="636" font-size="21" fill="#b9adb0">Readiness check</text>
+    <g class="cap-status-open">
+      <rect x="430" y="584" width="149" height="40" rx="20" fill="#f6b896" opacity=".2"/>
+      <text x="504" y="611" font-size="20" font-weight="700" fill="#f6b896" text-anchor="middle">Unassigned</text>
+    </g>
+    <g class="cap-status-set">
+      <rect x="445" y="584" width="134" height="40" rx="20" fill="#bca9f5" opacity=".2"/>
+      <text x="512" y="611" font-size="20" font-weight="700" fill="#d6c7f7" text-anchor="middle">Assigned</text>
+    </g>
+
+    <rect x="135" y="688" width="470" height="120" rx="14" fill="#2f2a3c"/>
+    <text x="165" y="738" font-weight="700">Clinic D</text>
+    <text x="165" y="776" font-size="21" fill="#b9adb0">Follow-up</text>
+    <rect x="471" y="724" width="108" height="40" rx="20" fill="#5d5468" opacity=".45"/>
+    <text x="525" y="751" font-size="20" font-weight="700" fill="#cfc4c6" text-anchor="middle">Draft</text>
+  </g>
+
+  <!-- Agenda -->
+  <rect x="670" y="180" width="820" height="710" rx="20" fill="#24212f"/>
+  <text x="705" y="238" font-size="30" font-weight="700" fill="#f3ebe8">Agenda</text>
+  <text x="1455" y="236" font-size="21" fill="#b9adb0" text-anchor="end">This week</text>
+  <g font-size="21" font-weight="700" fill="#b9adb0" text-anchor="middle">
+    <text x="929" y="290">Mon</text><text x="1047" y="290">Tue</text><text x="1165" y="290">Wed</text><text x="1283" y="290">Thu</text><text x="1401" y="290">Fri</text>
+  </g>
+  <g stroke="#3a3447" stroke-width="2">
+    <path d="M870 310H1460M870 440H1460M870 570H1460M870 700H1460M870 830H1460"/>
+    <path d="M870 310V830M988 310V830M1106 310V830M1224 310V830M1342 310V830M1460 310V830"/>
+  </g>
+  <g font-size="22" font-weight="700" fill="#f3ebe8">
+    <text x="705" y="384">Reviewer A</text>
+    <text x="705" y="514">Reviewer B</text>
+    <text x="705" y="644">Reviewer C</text>
+    <text x="705" y="774">Reviewer D</text>
+  </g>
+  <g font-size="20" font-weight="700" text-anchor="middle">
+    <!-- A: Clinic A on Monday; Wednesday is open. -->
+    <rect x="878" y="320" width="102" height="110" rx="10" fill="#8ee0c5" opacity=".85"/>
+    <text x="929" y="382" fill="#1d1b28">Clinic A</text>
+    <rect class="cap-slot" x="1114" y="320" width="102" height="110" rx="10" fill="none" stroke="#f6b896" stroke-width="3" stroke-dasharray="8 8"/>
+    <!-- B: out Tuesday and Wednesday. -->
+    <rect x="996" y="450" width="220" height="110" rx="10" fill="#3a3447"/>
+    <path d="M1006 550L1096 460M1046 550L1136 460M1086 550L1176 460M1126 550L1206 470" stroke="#4a4258" stroke-width="10"/>
+    <text x="1106" y="512" fill="#cfc4c6">Out</text>
+    <rect x="1232" y="450" width="102" height="110" rx="10" fill="#bca9f5" opacity=".85"/>
+    <text x="1283" y="512" fill="#1d1b28">Clinic B</text>
+    <!-- C and D. -->
+    <rect x="1350" y="580" width="102" height="110" rx="10" fill="#8ee0c5" opacity=".85"/>
+    <text x="1401" y="642" fill="#1d1b28">Clinic A</text>
+    <rect x="878" y="710" width="102" height="110" rx="10" fill="#bca9f5" opacity=".85"/>
+    <text x="929" y="772" fill="#1d1b28">Clinic B</text>
+    <rect x="1232" y="710" width="102" height="110" rx="10" fill="#8ee0c5" opacity=".85"/>
+    <text x="1283" y="772" fill="#1d1b28">Clinic D</text>
+  </g>
+
+  <!-- Refused: Reviewer B is out that day. -->
+  <g class="cap-warn">
+    <rect x="1110" y="446" width="110" height="118" rx="12" fill="none" stroke="#f08a7a" stroke-width="4"/>
+    <rect x="1040" y="576" width="250" height="46" rx="12" fill="#f08a7a"/>
+    <text x="1165" y="606" font-size="20" font-weight="700" fill="#1d1b28" text-anchor="middle">Reviewer is out</text>
+  </g>
+
+  <!-- The review being assigned. At rest it sits on Reviewer A's Wednesday. -->
+  <g class="cap-task">
+    <rect x="1114" y="320" width="102" height="110" rx="10" fill="#f6b896"/>
+    <text x="1165" y="382" font-size="20" font-weight="700" fill="#1d1b28" text-anchor="middle">Clinic C</text>
+  </g>
+</svg>

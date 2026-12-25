@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const FLASH_CLASS = 'hash-flash';
@@ -13,9 +13,9 @@ function flash(el: HTMLElement) {
   window.setTimeout(() => el.classList.remove(FLASH_CLASS), FLASH_MS);
 }
 
-function jumpTo(el: HTMLElement) {
+function jumpTo(el: HTMLElement, behavior?: ScrollBehavior) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  el.scrollIntoView({ behavior: behavior ?? (reduce ? 'instant' : 'smooth'), block: 'start' });
 }
 
 /**
@@ -34,20 +34,26 @@ function jumpTo(el: HTMLElement) {
  */
 export function useHashScrollFlash() {
   const { hash } = useLocation();
+  const arrived = useRef(false);
 
   useEffect(() => {
     if (!hash) return;
     const el = document.querySelector(hash);
     if (!(el instanceof HTMLElement)) return;
 
+    // Arriving from another page, land on the target at once: a smooth scroll
+    // started while the new page is still settling is cut off and stays at the top.
+    // A later hash change on the same page scrolls smoothly as usual.
+    const behavior: ScrollBehavior | undefined = arrived.current ? undefined : 'instant';
     const raf = requestAnimationFrame(() => {
-      jumpTo(el);
+      arrived.current = true;
+      jumpTo(el, behavior);
       flash(el);
     });
     // A webfont swap after that jump (fonts load with display: swap) can
     // reflow the page and throw off the scroll above; correct it once fonts
     // have settled.
-    document.fonts?.ready.then(() => jumpTo(el));
+    if (!arrived.current) document.fonts?.ready.then(() => jumpTo(el, 'instant'));
 
     return () => cancelAnimationFrame(raf);
   }, [hash]);
